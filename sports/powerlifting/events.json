@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "series": {
+    "jbp-classic": {
+      "name": "全日本ベンチプレス選手権大会",
+      "official_name": "全日本ベンチプレス選手権大会（クラシック部門／ジャパンクラシックベンチプレス選手権大会）",
+      "official_url": "https://www.jpa-powerlifting.or.jp/championships.php",
+      "category": "ベンチプレス"
+    },
+    "jpl-classic": {
+      "name": "全日本パワーリフティング選手権大会",
+      "official_name": "全日本パワーリフティング選手権大会（クラシック部門・サブジュニア・ジュニア クラシック部門）",
+      "official_url": "https://www.jpa-powerlifting.or.jp/championships.php",
+      "category": "パワーリフティング"
+    },
+    "jbp-equipped": {
+      "name": "全日本ベンチプレス選手権大会",
+      "official_name": "全日本ベンチプレス選手権大会（エクイップ部門）",
+      "official_url": "https://www.jpa-powerlifting.or.jp/championships.php",
+      "category": "ベンチプレス"
+    }
+  },
+  "venues": [
+    {
+      "id": "izumiotsu-sogo-gym",
+      "name": "泉大津総合体育館",
+      "region": "大阪",
+      "area": "大阪府泉大津市"
+    },
+    {
+      "id": "shimizu-koen-gym",
+      "name": "清水公園総合体育館",
+      "region": "鹿児島",
+      "area": "鹿児島県大島郡"
+    },
+    {
+      "id": "zip-arena-okayama",
+      "name": "ジップアリーナ岡山",
+      "region": "岡山",
+      "area": "岡山県岡山市"
+    }
+  ],
+  "teams": [],
+  "leagues": [],
+  "events": [
+    {
+      "id": "jcbp28-osaka",
+      "series": "jbp-classic",
+      "category": "ベンチプレス",
+      "round": "第28回クラシック部門",
+      "region": "大阪",
+      "venue_id": "izumiotsu-sogo-gym",
+      "date": "2027-01-23",
+      "date_end": "2027-01-24",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本パワーリフティング協会 大会情報",
+          "url": "https://www.jpa-powerlifting.or.jp/championships.php"
+        },
+        {
+          "label": "大会要項（PDF）",
+          "url": "https://ros-cdn.s3.ap-northeast-1.amazonaws.com/hp/img/ros_keiyaku/18309/jcb28_yoko_270123.pdf"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "summary": "ノーギア（クラシック）のベンチプレスの全国大会。主管は大阪府パワーリフティング協会。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会情報で日程・会場を確認）"
+        }
+      ]
+    },
+    {
+      "id": "jcpl31-kagoshima",
+      "series": "jpl-classic",
+      "category": "パワーリフティング",
+      "round": "第31回クラシック部門",
+      "region": "鹿児島",
+      "venue_id": "shimizu-koen-gym",
+      "date": "2027-02-05",
+      "date_end": "2027-02-07",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本パワーリフティング協会 大会情報",
+          "url": "https://www.jpa-powerlifting.or.jp/championships.php"
+        },
+        {
+          "label": "大会要項（PDF）",
+          "url": "https://ros-cdn.s3.ap-northeast-1.amazonaws.com/hp/img/ros_keiyaku/18309/jcp31_yoko_270205_v2.pdf"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "summary": "スクワット・ベンチプレス・デッドリフトの3種目で競うノーギア（クラシック）の全国大会。第32回サブジュニア・ジュニア クラシック部門も同時に開催。主管は鹿児島県パワーリフティング協会。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会情報で日程・会場を確認）"
+        }
+      ]
+    },
+    {
+      "id": "jbp39-okayama",
+      "series": "jbp-equipped",
+      "category": "ベンチプレス",
+      "round": "第39回エクイップ部門",
+      "region": "岡山",
+      "venue_id": "zip-arena-okayama",
+      "date": "2027-02-20",
+      "date_end": "2027-02-21",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本パワーリフティング協会 大会情報",
+          "url": "https://www.jpa-powerlifting.or.jp/championships.php"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "summary": "補助ギアを着用するエクイップ部門のベンチプレスの全国大会。主管は岡山県パワーリフティング協会。",
+      "review_notes": "大会要項は 2026-11-30 時点で未掲載。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会情報で日程・会場を確認）"
+        }
+      ]
+    }
+  ]
+}
