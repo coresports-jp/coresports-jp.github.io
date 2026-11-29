@@ -55,10 +55,16 @@ def tracking_tags(site):
 def main():
     site = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
-    form = site.get("contact_form_embed", "").strip()
-    if form and not form.startswith("https://docs.google.com/forms/"):
-        raise SystemExit("contact_form_embed は Google フォームの埋め込みURL（https://docs.google.com/forms/...）にしてください")
-    site["contact_form_block"] = ('<iframe class="form-frame" src="%s" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>' % html.escape(form)) if form \
+    # お問い合わせフォームは埋め込まず、外部のフォームページへのリンクにする
+    # （ページを開いただけでは外部サービスに情報が送られないように。送られるのはリンクを押した人だけ）
+    form = site.get("contact_form_url", "").strip()
+    if form and not form.startswith("https://"):
+        raise SystemExit("contact_form_url は https:// で始まるフォームページのURLにしてください")
+    if "embedded=true" in form:
+        raise SystemExit("contact_form_url は埋め込み用ではなく、通常のフォームページのURLにしてください")
+    site["contact_form_block"] = (
+        '<div class="form-link"><a class="form-btn" href="%s" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く</a>'
+        '<p>%sのページが新しいタブで開きます。</p></div>' % (html.escape(form), html.escape(site.get("contact_form_service", "外部サービス")))) if form \
         else '<p class="note">お問い合わせフォームは準備中です。</p>'
     asset_v = hashlib.sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]
     pages = sorted((SRC / "pages").glob("*.html"))
