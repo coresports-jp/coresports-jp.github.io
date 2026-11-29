@@ -1,101 +1,70 @@
 #!/usr/bin/env python3
-"""coresports.jp（入口ページと全競技共通のページ）を生成する。標準ライブラリのみ。
+"""coresports.jp 全体（入口・共通ページ＋各競技）を dist/ に生成する。標準ライブラリのみ（Python 3.9 以上）。
 
-  python3 build.py      # src/pages/*.html → index.html, <slug>/index.html
+  python3 build.py                     # 全部
+  python3 build.py --sport lacrosse    # 入口とラクロスだけ
+  python3 build.py --drafts            # 下書き記事も含める（確認用。公開には使わない）
+  python3 build.py --today 2026-12-06  # 基準日（日本時間）を指定（確認用）
+  python3 build.py --serve             # 生成後 http://localhost:8000/ で配信
 
-GitHub Pages はリポジトリ直下をそのまま公開するので、生成した HTML もコミットする。
-本文中の {{operator}} {{address}} {{postal_code}} {{policy_date}} などは src/site.json の値に置き換わる。
+競技は sports/<slug>/（site.json があるフォルダ）。公開URLは coresports.jp/<slug>/。
+各競技は engine/sitegen.py を、環境変数 CORESPORTS_SPORT_DIR に競技フォルダを入れて別プロセスで実行する。
 """
-import hashlib
-import html
-import json
-import re
+import argparse
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / "src"
+DIST = ROOT / "dist"
 
 
-
-TRACKING_FORMATS = {"ga4": r"G-[A-Z0-9]{4,}", "google_ads": r"AW-\d{6,}", "meta_pixel": r"\d{10,20}"}
-
-
-def tracking_tags(site):
-    """site.json の tracking に ID があるタグだけを <head> に出す（空なら何も出さない）。
-    ga4: Google アナリティクス（G-...）、google_ads: Google 広告（AW-...）、meta_pixel: Meta ピクセル（数字）。
-    プライバシーポリシー（https://coresports.jp/privacy/ の「外部送信」）に載っているサービスだけを入れる。"""
-    import re as _re
-    t = site.get("tracking", {})
-    for k, v in t.items():
-        if k not in TRACKING_FORMATS:
-            raise SystemExit("site.json tracking.%s は未対応です（%s）" % (k, " / ".join(TRACKING_FORMATS)))
-        if v and not _re.fullmatch(TRACKING_FORMATS[k], v):
-            raise SystemExit("site.json tracking.%s の形式が違います: %r" % (k, v))
-    disclosed = set(site.get("tracking_disclosed", []))
-    for k, v in t.items():
-        if v and k not in disclosed:
-            raise SystemExit("site.json tracking.%s に ID がありますが、tracking_disclosed にありません。先にプライバシーポリシー"
-                             "（https://coresports.jp/privacy/ の外部送信）にこのサービスを記載し、公開してから tracking_disclosed に %s を追加してください" % (k, k))
-    out = []
-    gtag_ids = [x for x in (t.get("ga4"), t.get("google_ads")) if x]
-    if gtag_ids:
-        out.append('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
-                   "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());%s</script>"
-                   % (gtag_ids[0], "".join("gtag('config','%s');" % x for x in gtag_ids)))
-    if t.get("meta_pixel"):
-        out.append("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
-                   "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
-                   "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
-                   "fbq('init','%s');fbq('track','PageView');</script>\n"
-                   '<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=%s&amp;ev=PageView&amp;noscript=1"></noscript>'
-                   % (t["meta_pixel"], t["meta_pixel"]))
-    return "\n".join(out)
+def sports(only=None):
+    found = sorted(p.parent for p in (ROOT / "sports").glob("*/site.json"))
+    if only:
+        found = [p for p in found if p.name in only]
+        missing = set(only) - {p.name for p in found}
+        if missing:
+            raise SystemExit("競技が見つかりません: %s" % ", ".join(sorted(missing)))
+    return found
 
 
-def main():
-    site = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
-    layout = (SRC / "layout.html").read_text(encoding="utf-8")
-    # お問い合わせフォームは埋め込まず、外部のフォームページへのリンクにする
-    # （ページを開いただけでは外部サービスに情報が送られないように。送られるのはリンクを押した人だけ）
-    form = site.get("contact_form_url", "").strip()
-    if form and not form.startswith("https://"):
-        raise SystemExit("contact_form_url は https:// で始まるフォームページのURLにしてください")
-    if "embedded=true" in form:
-        raise SystemExit("contact_form_url は埋め込み用ではなく、通常のフォームページのURLにしてください")
-    site["contact_form_block"] = (
-        '<div class="form-link"><a class="form-btn" href="%s" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く</a>'
-        '<p>%sのページが新しいタブで開きます。</p></div>' % (html.escape(form), html.escape(site.get("contact_form_service", "外部サービス")))) if form \
-        else '<p class="note">お問い合わせフォームは準備中です。</p>'
-    asset_v = hashlib.sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]
-    pages = sorted((SRC / "pages").glob("*.html"))
-    for p in pages:
-        text = p.read_text(encoding="utf-8")
-        m = re.match(r"<!--\s*title:\s*(.+?)\ndescription:\s*(.+?)\n-->\n", text, re.S)
-        if not m:
-            raise SystemExit("%s: 先頭に <!-- title: ... description: ... --> が必要です" % p.name)
-        title, desc, body = m.group(1).strip(), m.group(2).strip(), text[m.end():]
-        slug = p.stem
-        out = ROOT / ("index.html" if slug == "index" else "%s/index.html" % slug)
-        root = "" if slug == "index" else "../"
-        values = {"title": html.escape(title), "description": html.escape(desc), "content": body,
-                  "canonical": site["base_url"] + ("" if slug == "index" else slug + "/"), "root": root, "asset_v": asset_v}
-        values["tracking_tags"] = tracking_tags(site)
-        for k in ("about", "contact"):
-            values["nav_" + k] = ' aria-current="page"' if slug == k else ""
-        out_html = layout
-        for k, v in values.items():
-            out_html = out_html.replace("{{%s}}" % k, v)
-        out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"])
-        for k, v in site.items():
-            if isinstance(v, str):
-                out_html = out_html.replace("{{%s}}" % k, html.escape(v))
-        out_html = out_html.replace("{{root}}", root)
-        if "{{" in out_html:
-            raise SystemExit("%s: 置き換えられていない {{...}} があります: %s" % (p.name, re.findall(r"\{\{[^}]+\}\}", out_html)))
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(out_html, encoding="utf-8")
-        print("生成: %s" % out.relative_to(ROOT))
+def run_sport(sport_dir, extra):
+    env = dict(os.environ, CORESPORTS_SPORT_DIR=str(sport_dir))
+    return subprocess.run([sys.executable, str(ROOT / "engine" / "sitegen.py")] + extra, env=env).returncode
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--sport", action="append", help="この競技だけ生成（複数指定可）")
+    p.add_argument("--drafts", action="store_true")
+    p.add_argument("--today")
+    p.add_argument("--ads-preview", action="store_true")
+    p.add_argument("--serve", action="store_true")
+    p.add_argument("--port", type=int, default=8000)
+    args = p.parse_args(argv)
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir()
+    sys.path.insert(0, str(ROOT / "portal"))
+    import build_portal
+    build_portal.main()
+    extra = (["--drafts"] if args.drafts else []) + (["--today", args.today] if args.today else []) \
+        + (["--ads-preview"] if args.ads_preview else [])
+    for sd in sports(args.sport):
+        if run_sport(sd, extra) != 0:
+            raise SystemExit("競技 %s の生成に失敗しました" % sd.name)
+    (DIST / "CNAME").write_text("coresports.jp\n", encoding="utf-8")
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    if args.serve:
+        import functools
+        import http.server
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
+        print("http://localhost:%d/ で配信中（Ctrl+C で終了）" % args.port)
+        http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler).serve_forever()
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
