@@ -337,6 +337,12 @@ def validate_dist(dist):
     if not dist.exists():
         err("dist/ がありません。先に python3 build.py を実行してください")
         return
+    # カレンダー登録用の .ics に必須の項目があるか（UID・DTSTAMP・DTSTART）
+    for ics in dist.rglob("*.ics"):
+        lines = ics.read_text(encoding="utf-8").replace("\r", "").split("\n")
+        for key in ("UID:", "DTSTAMP:", "DTSTART"):
+            if not any(l.startswith(key) for l in lines):
+                err("%s: %s がありません（カレンダーに登録できません）" % (ics.relative_to(dist), key.rstrip(":")))
     pages = {}
     for p in dist.rglob("*.html"):
         lp = LinkParser()
