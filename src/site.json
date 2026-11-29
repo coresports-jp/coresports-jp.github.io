@@ -1,0 +1,23 @@
+{
+  "_comment": "運営者情報と全ページ共通の設定。ここを直して python3 build.py を実行する。",
+  "brand": "CoreSports",
+  "base_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "postal_code": "141-0031",
+  "address": "東京都品川区西五反田8丁目4番13号 五反田JPビルディング2F co-lab 五反田 with JPRE",
+  "established": "2026年11月",
+  "policy_date": "2026年11月29日",
+  "contact_form_embed": "https://docs.google.com/forms/d/e/1FAIpQLSe1ICejwpXGVJLk42xl4i4RLoFBT46pvOEQVNrM1go2awv5Og/viewform?embedded=true",
+  "sports": [
+    {
+      "name": "ラクロス",
+      "path": "lacrosse/",
+      "status": "公開中"
+    }
+  ],
+  "tracking": {
+    "ga4": "",
+    "google_ads": "",
+    "meta_pixel": ""
+  }
+}
