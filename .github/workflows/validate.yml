@@ -1,0 +1,22 @@
+name: validate
+# PR と main への push で、src/ から生成した HTML がコミット済みのものと一致するか、内部リンクが切れていないかを確かめる。
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 生成
+        run: python3 build.py
+      - name: 生成済みの HTML がコミットされているか
+        run: git diff --exit-code || (echo "src/ を直したら python3 build.py を実行し、生成された HTML もコミットしてください"; exit 1)
+      - name: リンクの確認
+        run: python3 scripts/check.py

@@ -5,8 +5,11 @@
 ## 編集のしかた
 
 ```bash
-python3 build.py     # src/ から index.html と <ページ>/index.html を生成（生成物もコミットする）
+python3 build.py           # src/ から index.html と <ページ>/index.html を生成（生成物もコミットする）
+python3 scripts/check.py   # 未置換の {{ }}・内部リンク・アンカーの確認（PR の validate でも実行）
 ```
+
+main はブランチ保護あり（PR 必須・validate の合格が必須）。作業ブランチで直して PR を作り、validate が通ったらマージする。マージすると GitHub Pages に公開される。
 
 | ファイル | 内容 |
 |---|---|
