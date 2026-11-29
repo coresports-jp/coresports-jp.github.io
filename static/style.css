@@ -54,7 +54,11 @@ footer p{max-width:640px;margin:0 0 8px}
 .info tr:first-child th,.info tr:first-child td{border-top:0}
 .info th{width:9em;color:var(--muted);font-weight:700;background:#fafaf7}
 .note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:14px}
-.form-frame{width:100%;min-height:1100px;border:0;background:#fff;border-radius:16px}
+.form-link{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;text-align:center;margin-top:28px}
+.form-btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 24px;white-space:nowrap;max-width:100%;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.form-btn:after{content:"↗"}
+.form-btn:hover{background:#17705f;color:#fff}
+.form-link p{margin:12px 0 0;font-size:13px;color:var(--muted)}
 .policy-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px}
 .policy-links a{color:#fff;text-decoration:none;font-weight:700;font-size:13px}
 .policy-links a:hover{color:var(--lime)}
