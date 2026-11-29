@@ -3,6 +3,8 @@
   "brand": "CoreSports",
   "base_url": "https://coresports.jp/",
   "operator": "株式会社オクノテ",
+  "representative": "清水覚",
+  "head_office": "東京都大田区",
   "postal_code": "141-0031",
   "address": "東京都品川区西五反田8丁目4番13号 五反田JPビルディング2F co-lab 五反田 with JPRE",
   "established": "2026年11月",
@@ -19,5 +21,6 @@
     "ga4": "",
     "google_ads": "",
     "meta_pixel": ""
-  }
+  },
+  "tracking_disclosed": []
 }

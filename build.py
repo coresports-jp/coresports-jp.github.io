@@ -31,6 +31,11 @@ def tracking_tags(site):
             raise SystemExit("site.json tracking.%s は未対応です（%s）" % (k, " / ".join(TRACKING_FORMATS)))
         if v and not _re.fullmatch(TRACKING_FORMATS[k], v):
             raise SystemExit("site.json tracking.%s の形式が違います: %r" % (k, v))
+    disclosed = set(site.get("tracking_disclosed", []))
+    for k, v in t.items():
+        if v and k not in disclosed:
+            raise SystemExit("site.json tracking.%s に ID がありますが、tracking_disclosed にありません。先にプライバシーポリシー"
+                             "（https://coresports.jp/privacy/ の外部送信）にこのサービスを記載し、公開してから tracking_disclosed に %s を追加してください" % (k, k))
     out = []
     gtag_ids = [x for x in (t.get("ga4"), t.get("google_ads")) if x]
     if gtag_ids:
