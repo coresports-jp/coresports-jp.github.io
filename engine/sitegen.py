@@ -230,8 +230,9 @@ def ics_text(ev, ctx):
     desc = "\\n".join(["%s %s %s" % (g["division"], g.get("start", ""), g["matchup"]) for g in ev.get("games", [])]
                        + ["公式案内: %s" % ev["sources"][0]["url"], "最新情報は公式案内を確認してください（%s）" % ctx["site"]["title"]])
     esc = lambda x: x.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+    # UID は登録済みカレンダーとの重複を防ぐため、ブランド変更後も @laxfield のまま変えない
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//%s//JA" % ctx["site"]["title"], "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
-             "UID:%s@laxfield" % ev["id"],  # 登録済みカレンダーとの重複を防ぐため、ブランド変更後も UID は変えない "DTSTAMP:%sT000000Z" % ctx["today"].strftime("%Y%m%d"), dtstart,
+             "UID:%s@laxfield" % ev["id"], "DTSTAMP:%sT000000Z" % ctx["today"].strftime("%Y%m%d"), dtstart,
              "SUMMARY:%s" % esc(event_title(ev, ctx["series"])), "LOCATION:%s" % esc(vname(ev, ctx)),
              "DESCRIPTION:%s" % esc(desc).replace("\\\\n", "\\n"), "URL:%s" % ev["sources"][0]["url"]]
     if ev["status"] == "cancelled":
