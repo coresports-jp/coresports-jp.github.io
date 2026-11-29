@@ -45,7 +45,22 @@ python3 sport.py lacrosse factsheet --suggest
 
 ## 競技を追加するとき
 
-`sports/<slug>/` を作り、`site.json`（ブランド・競技名・`base_url`・`org_url`・`operator`・`tracking`・`image_credit`）、`sport.json`（区分・男女・順位表の項目）、`events.json`、`sources.json`、`ads.json`、`articles/`、`static/img`・`static/illust` を置く。入口ページ（`portal/pages/index.html`）の競技一覧とメニュー（`portal/layout.html`）にリンクを足す。
+`sports/<slug>/` に次を置く。
+
+| ファイル | 内容 |
+|---|---|
+| `site.json` | ブランド・競技名（`sport_name`・`sport_en`）・`title`・`base_url`・`org_url`・`operator`・`tracking`・`image_credit` |
+| `sport.json` | 区分・チームの種別・男女・順位表の項目 |
+| `copy.json` | 競技ごとの文言（トップの見出し・各ページのリード文と説明）とメニュー（`nav`・`tabbar`、表示名の上書きは `nav_labels`）。必須の項目は `engine/scripts/validate.py` の `COPY_REQUIRED` |
+| `guide.html` | 「はじめての観戦」ページの本文。`{{illust:ファイル名}}` でイラストを差し込める |
+| `events.json` | 大会データ。複数日の大会は `date_end`、個人競技など結果を載せない大会は公式の結果ページを `results_links`（`[{label, url}]`）に |
+| `sources.json`・`ads.json`・`articles/` | 監視先・広告枠・記事 |
+| `static/img`・`static/illust` | 画像（AI生成なら `site.json` の `image_credit`）・イラスト |
+| `CLAUDE.md`・`routines/` | 競技固有のルールと定期実行の手順 |
+
+チーム・リーグのデータがない競技は、チーム・順位のページを作らない（メニューに入れると検証エラー）。入口ページ（`portal/pages/index.html`）の競技一覧とメニュー（`portal/layout.html`）にリンクを足す。
+
+`dist/sitemap.xml` と `dist/robots.txt` はビルドが全ページから作る（Search Console にはサイトマップの URL を登録する）。
 
 ## 移行メモ
 

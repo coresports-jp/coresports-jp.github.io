@@ -14,15 +14,15 @@
 
   var today = todayJST();
 
-  function whenOf(date) {
+  function whenOf(date, end) {
     if (date > today) return "upcoming";
-    if (date === today) return "today";
+    if (today <= (end || date)) return "today";
     return "finished";
   }
 
   // ビルド後に日付が進んでも、表示が日本時間の今日に合うよう更新する
   document.querySelectorAll("[data-date]").forEach(function (el) {
-    var w = whenOf(el.getAttribute("data-date"));
+    var w = whenOf(el.getAttribute("data-date"), el.getAttribute("data-date-end"));
     el.classList.remove("when-upcoming", "when-today", "when-finished");
     el.classList.add("when-" + w);
     el.setAttribute("data-when", w);

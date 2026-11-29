@@ -110,12 +110,13 @@ def load_articles(directory=ARTICLES_DIR):
 
 
 def event_when(event, today=None):
-    """日本時間の今日を基準に upcoming / today / finished を返す。"""
+    """日本時間の今日を基準に upcoming / today / finished を返す。複数日の大会は date〜date_end の間を today とする。"""
     today = today or today_jst()
     d = parse_date(event["date"])
+    end = parse_date(event["date_end"]) if event.get("date_end") else d
     if d > today:
         return "upcoming"
-    if d == today:
+    if d <= today <= end:
         return "today"
     return "finished"
 
@@ -139,6 +140,17 @@ def fmt_date(value, with_year=True):
     d = parse_date(value) if isinstance(value, str) else value
     s = "%d月%d日（%s）" % (d.month, d.day, WEEKDAYS[d.weekday()])
     return ("%d年" % d.year + s) if with_year else s
+
+
+def fmt_event_date(event, with_year=True):
+    """大会の開催日。複数日なら「1月23日（土）〜24日（日）」「1月31日（土）〜2月1日（日）」の形。"""
+    start = fmt_date(event["date"], with_year)
+    if not event.get("date_end") or event["date_end"] == event["date"]:
+        return start
+    a, b = parse_date(event["date"]), parse_date(event["date_end"])
+    end = ("%d日（%s）" % (b.day, WEEKDAYS[b.weekday()])) if (a.year, a.month) == (b.year, b.month) \
+        else fmt_date(b, with_year and a.year != b.year)
+    return start + "〜" + end
 
 
 NUM_RE = re.compile(r"\d+")
