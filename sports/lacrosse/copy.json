@@ -59,5 +59,10 @@
     "leagues",
     "teams"
   ],
-  "results_links_note": "選手個人の結果・記録は公式発表でご確認ください。"
+  "results_links_note": "選手個人の結果・記録は公式発表でご確認ください。",
+  "title_strip": [
+    "ラクロス",
+    "大会"
+  ],
+  "venue_illust": "field.svg"
 }

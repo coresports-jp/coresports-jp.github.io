@@ -42,14 +42,16 @@ def asset_version():
 
 def short_name(series):
     name = re.sub(r"^第\d+回", "", series["name"])
-    return name.replace(SPORT_NAME, "").replace("大会", "")
+    for word in TITLE_STRIP:
+        name = name.replace(word, "")
+    return name
 
 
 def event_title(ev, series):
     return "%s %s" % (short_name(series[ev["series"]]), ev["round"])
 
 
-SPORT_NAME = ""   # site.json の sport_name（大会名の短縮に使う）
+TITLE_STRIP = []   # 大会名の短縮で消す語（copy.json の title_strip。例 ["ラクロス", "大会"]）
 
 
 def page(out_path, title, content, ctx, description=None, kind="page", nav=None, og_type="website"):
@@ -760,7 +762,7 @@ def build_event_pages(ctx):
                 ("会場", venue_html(ev, ctx) + ('<small>%s</small>' % e(ev["venue_note"]) if ev.get("venue_note") else "")),
                 ("開催地", e(ev["region"])),
                 ("大会", e(series["official_name"])),
-                ("ラウンド", e(ev["round"]))]
+                (ctx["copy"].get("round_label", "ラウンド"), e(ev["round"]))]
         if ev.get("games"):
             rows.append(("試合", '<ul class="games">%s</ul>' % "".join(game_line(g, ctx) for g in ev["games"])))
         else:
@@ -965,7 +967,7 @@ def build_venues(ctx):
   <div class="fixtures">%s</div>
   <p class="fine">会場の設備・交通・駐車場の最新情報は、施設と各大会の公式案内を確認してください。</p>
   %s
-</section>""" % (e(v["region"]), e(v["name"]), illust("field.svg"), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), x) for k, x in info),
+</section>""" % (e(v["region"]), e(v["name"]), illust(ctx["copy"]["venue_illust"]) if ctx["copy"].get("venue_illust") else "", "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), x) for k, x in info),
                  ('<h2 class="group-h">アクセス・来場の注意</h2><ul class="plain">%s</ul>' % "".join(notes)) if notes else "",
                  "\n".join(fixture(ev, ctx) for ev in evs), ad_slot("venue-bottom", ctx))
         page("venues/%s/index.html" % v["id"], "%s｜会場｜%s" % (v["name"], ctx["site"]["title"]), content, ctx,
@@ -1118,10 +1120,10 @@ def build_data_json(ctx):
 
 
 def build(today=None, drafts=False, events_path=None, ads_preview=False):
-    global SITE_IMAGE_CREDIT, SPORT_NAME
+    global SITE_IMAGE_CREDIT, TITLE_STRIP
     site = L.load_site()
     SITE_IMAGE_CREDIT = site.get("image_credit", "")
-    SPORT_NAME = site["sport_name"]
+    TITLE_STRIP = L.load_json(ROOT / "copy.json").get("title_strip", [site["sport_name"], "大会"])
     data = L.load_events(events_path or L.EVENTS_FILE)
     events = sorted(data["events"], key=lambda ev: (ev["date"], ev["id"]))
     articles = [a for a in L.load_articles() if a.get("status") == "published" or (drafts and a.get("status") == "draft")]
