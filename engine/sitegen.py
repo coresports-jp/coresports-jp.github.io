@@ -54,7 +54,13 @@ def event_title(ev, series):
 TITLE_STRIP = []   # 大会名の短縮で消す語（copy.json の title_strip。例 ["ラクロス", "大会"]）
 
 
+def VT(ctx):
+    """会場ページの名前（copy.json の venues_title。例「コート・施設」。既定「会場」）。"""
+    return ctx["copy"].get("venues_title", "会場")
+
+
 def page(out_path, title, content, ctx, description=None, kind="page", nav=None, og_type="website"):
+    content = content.replace("VENUESTITLE", e(VT(ctx))).replace("VENUEWORD", e(ctx["copy"].get("venue_word", "会場")))
     depth = len(Path(out_path).parts) - 1
     root = "../" * depth
     site = ctx["site"]
@@ -159,7 +165,13 @@ def menus(ctx):
             html = re.sub(r">([^<>]+)</a>$", ">%s</a>" % labels[key], html)
         return html
     nav = "\n".join("      " + relabel(NAV_ITEMS[k], k) for k in c["nav"])
-    tab = "\n".join("  " + relabel(TAB_ITEMS[k], k) for k in c["tabbar"])
+    tab_labels = c.get("tab_labels", {})   # スマートフォンのタブだけ短い名前にしたいとき
+
+    def relabel_tab(html, key):
+        if key in tab_labels:
+            return re.sub(r">([^<>]+)</a>$", ">%s</a>" % tab_labels[key], html)
+        return relabel(html, key)
+    tab = "\n".join("  " + relabel_tab(TAB_ITEMS[k], k) for k in c["tabbar"])
     footer = "".join('<a href="{{root}}%s/">%s</a>' % (k, re.search(r">([^<>]+)</a>$", relabel(NAV_ITEMS[k], k)).group(1))
                      for k in c["nav"])
     return nav, tab, footer
@@ -943,11 +955,11 @@ def build_venues(ctx):
         groups.append('<h2 class="group-h">%s</h2><div class="note-grid">%s</div>' % (e(r), "".join(cards)))
     content = """<section class="wrap section page-head">
   <p class="eyebrow">( VENUES )</p>
-  <h1>会場</h1>
+  <h1>VENUESTITLE</h1>
   <p class="lead">%s</p>
 </section>
 <section class="wrap section">%s</section>""" % (C(ctx, "venues_lead"), "".join(groups))
-    page("venues/index.html", "会場｜%s" % ctx["site"]["title"], content, ctx, kind="venues", nav="venues",
+    page("venues/index.html", "%s｜%s" % (VT(ctx), ctx["site"]["title"]), content, ctx, kind="venues", nav="venues",
          description=C(ctx, "venues_description"))
 
     for v in venues:
@@ -962,20 +974,21 @@ def build_venues(ctx):
         if v.get("url"):
             info.append(("施設の公式案内", ext_link(v["url"], v["name"])))
         content = """<section class="wrap section page-head">
-  <p class="crumbs"><a href="{{root}}venues/">会場</a> / %s</p>
+  <p class="crumbs"><a href="{{root}}venues/">VENUESTITLE</a> / %s</p>
   <div class="venue-head"><h1>%s</h1><div class="venue-art">%s</div></div>
 </section>
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
   %s
-  <h2 class="group-h">この会場の大会</h2>
+  <h2 class="group-h">このVENUEWORDの大会</h2>
   <div class="fixtures">%s</div>
   <p class="fine">会場の設備・交通・駐車場の最新情報は、施設と各大会の公式案内を確認してください。</p>
   %s
 </section>""" % (e(v["region"]), e(v["name"]), illust(ctx["copy"]["venue_illust"]) if ctx["copy"].get("venue_illust") else "", "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), x) for k, x in info),
                  ('<h2 class="group-h">アクセス・来場の注意</h2><ul class="plain">%s</ul>' % "".join(notes)) if notes else "",
-                 "\n".join(fixture(ev, ctx) for ev in evs), ad_slot("venue-bottom", ctx))
-        page("venues/%s/index.html" % v["id"], "%s｜会場｜%s" % (v["name"], ctx["site"]["title"]), content, ctx,
+                 "\n".join(fixture(ev, ctx) for ev in evs) or ('<p class="empty">%s</p>' % e(ctx["copy"].get("venue_no_events", "この会場で開かれる大会は、いま掲載していません。"))),
+                 ad_slot("venue-bottom", ctx))
+        page("venues/%s/index.html" % v["id"], "%s｜%s｜%s" % (v["name"], VT(ctx), ctx["site"]["title"]), content, ctx,
              description=C(ctx, "venue_description") % (v["name"], v.get("area") or v["region"]),
              kind="venue", nav="venues")
 

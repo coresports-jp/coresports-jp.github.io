@@ -15,7 +15,7 @@
 | `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーの確認 |
 | `dist/` | 生成物（git 管理外） |
 
-競技: `lacrosse`（CoreSports ラクロス）、`powerlifting`（CoreSports パワーリフティング）。追加予定: パデル、オリエンテーリング。
+競技: `lacrosse`（CoreSports ラクロス）、`powerlifting`（CoreSports パワーリフティング）、`padel`（CoreSports パデル）。追加予定: オリエンテーリング。
 
 ## よく使うコマンド
 
@@ -51,7 +51,7 @@ python3 sport.py lacrosse factsheet --suggest
 |---|---|
 | `site.json` | ブランド・競技名（`sport_name`・`sport_en`）・`title`・`base_url`・`org_url`・`operator`・`tracking`・`image_credit` |
 | `sport.json` | 区分・チームの種別・男女・順位表の項目 |
-| `copy.json` | 競技ごとの文言（トップの見出し・各ページのリード文と説明）とメニュー（`nav`・`tabbar`、表示名の上書きは `nav_labels`。フッターのメニューも `nav` から作る）。ほかに `title_strip`（大会名の短縮で消す語）、`round_label`（「ラウンド」の表示名）、`venue_illust`、`wordmark_size`（長い英字の競技名の文字の大きさ）。必須の項目は `engine/scripts/validate.py` の `COPY_REQUIRED` |
+| `copy.json` | 競技ごとの文言（トップの見出し・各ページのリード文と説明）とメニュー（`nav`・`tabbar`、表示名の上書きは `nav_labels`。フッターのメニューも `nav` から作る）。スマートフォンのタブだけ短い名前にするときは `tab_labels`。ほかに `title_strip`（大会名の短縮で消す語）、`round_label`（「ラウンド」の表示名）、`venue_illust`、`venue_no_events`（大会のない会場ページの文言）、`wordmark_size`（長い英字の競技名の文字の大きさ）。必須の項目は `engine/scripts/validate.py` の `COPY_REQUIRED` |
 | `guide.html` | 「はじめての観戦」ページの本文。`{{illust:ファイル名}}` でイラストを差し込める |
 | `events.json` | 大会データ。複数日の大会は `date_end`、個人競技など結果を載せない大会は公式の結果ページを `results_links`（`[{label, url}]`）に |
 | `sources.json`・`ads.json`・`articles/` | 監視先・広告枠・記事 |
