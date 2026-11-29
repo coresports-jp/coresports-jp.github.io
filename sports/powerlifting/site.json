@@ -1,0 +1,21 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "パワーリフティング",
+  "sport_en": "POWERLIFTING",
+  "title": "CoreSports パワーリフティング",
+  "tagline": "全国大会の観戦ガイド",
+  "description": "パワーリフティング・ベンチプレスの全国大会を、日程と会場で探せる独立系の観戦ガイド。",
+  "base_url": "https://coresports.jp/powerlifting/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本パワーリフティング協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [],
+  "image_credit": "AI生成イメージ"
+}

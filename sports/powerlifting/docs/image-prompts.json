@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for a strength sports magazine. Deep teal green and near-black color palette with a single lime-yellow accent. Soft film grain, shallow depth of field, cinematic side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no team names, no brand marks, no jersey numbers. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Not a real stadium, not a real team",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "Close-up of chalk-dusted hands gripping a knurled steel barbell loaded with colored competition plates on a lifting platform, chalk dust floating in a beam of light, dark arena background with soft bokeh"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of a dark rubber gym floor with a faint chalk smudge, absolutely no people, no equipment, no objects, very dark teal, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Empty competition platform in a quiet sports hall before a meet, a loaded barbell resting on the floor, rows of empty spectator chairs in soft focus"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Stacks of colored competition weight plates and a chalk bowl at the side of a lifting platform, anticipation, teal-toned"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "After the meet: a barbell resting on the platform under a single spotlight, scattered chalk, empty hall, dramatic top light"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Macro detail of steel barbell knurling and a collar clamp against colored plates, orange rim light, dark background"
+    }
+  },
+  "article_alt": "パワーリフティングの会場のイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "A barbell resting on a competition platform after the lifts, spotlight, empty hall",
+    "preview": "Loaded barbell on an empty competition platform before a meet, anticipation",
+    "standings": "Rows of empty spectator chairs facing a lifting platform, long shadows",
+    "memo": "Spectator's view of a lifting platform in a sports hall, blurred distant figures",
+    "feature": "Detail of lifting equipment, barbell knurling and chalk, dramatic light"
+  }
+}

@@ -162,6 +162,7 @@ select{min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding
 .fixture{display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;position:relative;overflow:hidden}
 .fixture:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--teal-2)}
 .fx-date{display:flex;flex-direction:column;font-family:var(--display);font-size:42px;line-height:1;color:var(--ink);letter-spacing:.01em}
+.fx-range{font-size:.5em;letter-spacing:0;margin-left:1px}
 .fx-date small{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:700;color:var(--muted);margin-top:6px;letter-spacing:0}
 .fx-main h3{margin:2px 0;font-size:19px}
 .fx-main h3 a{color:var(--ink);text-decoration:none}
@@ -367,6 +368,9 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
   .site-header nav{display:none}
   .nav{min-height:50px;justify-content:space-between}
   .nav-cta{display:inline-flex;padding:6px 14px;font-size:13px}
+  .nav{gap:8px;padding-left:14px}
+  .logo{font-size:21px}
+  .logo-sport{font-size:10px;padding:1px 5px;margin-left:5px;vertical-align:4px}
   .hero{margin-top:-58px;padding-top:58px}
   .hero-inner{padding-top:28px;padding-bottom:36px}
   .hero-coord{display:none}

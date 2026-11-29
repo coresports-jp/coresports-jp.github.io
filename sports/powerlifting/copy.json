@@ -1,0 +1,61 @@
+{
+  "title_strip": [
+    "大会"
+  ],
+  "round_label": "部門",
+  "venue_illust": "",
+  "hero_html": "<h1>パワーリフティングを、<br>観に行こう。</h1>\n        <p class=\"intro\">スクワット、ベンチプレス、デッドリフト。全国大会の日程と会場、配信の案内を公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会日程を見る</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめての観戦</a></div>",
+  "statement_html": "公式発表だけで、<span>全国大会の観戦予定が立つ。</span>",
+  "home_guide_heading_html": "はじめてのパワーリフティング観戦<span>4つのステップ</span>",
+  "home_guide_link": "観戦ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "大会を探す",
+      "種目と開催地で絞り込み",
+      "calendar/"
+    ],
+    [
+      "guide-check.svg",
+      "入場と配信を確認",
+      "公式の要項とライブ配信",
+      "guide/#step-2"
+    ],
+    [
+      "guide-go.svg",
+      "会場へ行く",
+      "全国の体育館",
+      "venues/"
+    ],
+    [
+      "guide-lift.svg",
+      "試技を見る",
+      "3回の挑戦と判定",
+      "guide/#step-3"
+    ]
+  ],
+  "calendar_lead": "日本パワーリフティング協会が主催する全国大会を、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "掲載対象は、編集部が公式発表を確認した全国大会です。地方大会は、情報源を確認でき次第追加します。<a href=\"https://www.jpa-powerlifting.or.jp/championships.php\" rel=\"noopener\" target=\"_blank\">日本パワーリフティング協会 大会情報</a>",
+  "calendar_description": "パワーリフティング・ベンチプレスの全国大会の日程、会場、要項と配信の公式案内。",
+  "venues_lead": "掲載している大会の会場です。会場ごとの開催予定と、各大会の公式案内にあるアクセス情報をまとめています。",
+  "venues_description": "パワーリフティング・ベンチプレスの全国大会の会場ごとの開催予定。",
+  "venue_description": "%s（%s）で開催されるパワーリフティング・ベンチプレスの大会。",
+  "notes_description": "パワーリフティングの観戦メモと大会のまとめ。",
+  "guide_title": "はじめてのパワーリフティング観戦",
+  "guide_description": "パワーリフティングをはじめて観に行く人向けに、大会の探し方、入場と配信の確認、試技の見どころを紹介します。",
+  "results_links_note": "選手個人の結果・記録は公式発表でご確認ください。",
+  "nav": [
+    "calendar",
+    "notes",
+    "venues",
+    "guide"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "notes",
+    "venues",
+    "guide"
+  ],
+  "wordmark_size": "clamp(40px,12.5vw,185px)"
+}

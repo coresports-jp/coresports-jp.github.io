@@ -16,6 +16,11 @@
       "name": "ラクロス",
       "path": "lacrosse/",
       "status": "公開中"
+    },
+    {
+      "name": "パワーリフティング",
+      "path": "powerlifting/",
+      "status": "公開中"
     }
   ],
   "tracking": {

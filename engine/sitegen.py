@@ -79,8 +79,8 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     values["site_title"] = e(site["title"])
     values["asset_v"] = ctx.setdefault("asset_v", asset_version())
     values["tracking_tags"] = tracking_tags(site)
-    nav_html, tab_html = menus(ctx)
-    out = TEMPLATE.replace("{{nav_links}}", nav_html).replace("{{tab_links}}", tab_html)
+    nav_html, tab_html, footer_html = menus(ctx)
+    out = TEMPLATE.replace("{{nav_links}}", nav_html).replace("{{tab_links}}", tab_html).replace("{{footer_links}}", footer_html)
     for k, v in values.items():
         out = out.replace("{{%s}}" % k, v)
     target = DIST / out_path
@@ -160,7 +160,9 @@ def menus(ctx):
         return html
     nav = "\n".join("      " + relabel(NAV_ITEMS[k], k) for k in c["nav"])
     tab = "\n".join("  " + relabel(TAB_ITEMS[k], k) for k in c["tabbar"])
-    return nav, tab
+    footer = "".join('<a href="{{root}}%s/">%s</a>' % (k, re.search(r">([^<>]+)</a>$", relabel(NAV_ITEMS[k], k)).group(1))
+                     for k in c["nav"])
+    return nav, tab, footer
 
 
 def ext_link(url, label, cls=""):
@@ -300,7 +302,7 @@ def range_suffix(ev):
     if not ev.get("date_end") or ev["date_end"] == ev["date"]:
         return ""
     a, b = L.parse_date(ev["date"]), L.parse_date(ev["date_end"])
-    return ("–%02d" % b.day) if a.month == b.month else ("–%d.%02d" % (b.month, b.day))
+    return '<span class="fx-range">%s</span>' % (("–%02d" % b.day) if a.month == b.month else ("–%d.%02d" % (b.month, b.day)))
 
 
 def times_text(ev):
@@ -617,7 +619,7 @@ def next_card(ctx):
       <ul class="nc-games">%s</ul>
       <p class="nc-count" data-countdown aria-live="off">%s</p>
     </div>""" % (nm["date"], (' data-start="%s"' % iso) if iso else "", nm["id"], e(event_title(nm, ctx["series"])),
-                 iso or nm["date"], e(L.fmt_date(nm["date"], with_year=False)), (" " + st) if st else "",
+                 iso or nm["date"], e(L.fmt_event_date(nm, with_year=False)), (" " + st) if st else "",
                  e(vname(nm, ctx)), games, "開始時刻は公式発表を確認中" if not st else "")
 
 
@@ -681,7 +683,7 @@ def build_index(ctx):
   <img class="hero-bg" src="{{root}}%s" alt="" fetchpriority="high">%s
   <div class="wrap hero-inner">
     <div class="hero-top">%s<p class="hero-coord">JAPAN ・ {{sport_en}} ・ SPECTATOR GUIDE</p></div>
-    <p class="wordmark" aria-hidden="true">{{sport_en}}<span>.</span></p>
+    <p class="wordmark" aria-hidden="true"WMSTYLE>{{sport_en}}<span>.</span></p>
     <div class="hero-grid">
       <div class="hero-copy">
         HEROHTML
@@ -715,6 +717,8 @@ def build_index(ctx):
 </section>""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), img_credit(), bracket("( %s ・ %s GUIDE )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])), lead_mini, next_card(ctx), ticker(ctx),
                   bracket("( WHY %s )" % ctx["site"]["brand"].upper()), stats_row(ctx), bracket("( NEXT MATCHES )"), up_html, feat_html, results_html,
                   ad_slot("home-mid", ctx), leaders_html, img_credit(), bracket("( FIRST GAME )"), steps_html)
+    wm = ctx["copy"].get("wordmark_size")   # 長い英字の競技名は copy.json で文字の大きさを指定（例 "clamp(40px,12.5vw,185px)"）
+    content = content.replace("WMSTYLE", (' style="font-size:%s"' % e(wm)) if wm else "")
     content = (content.replace("HEROHTML", C(ctx, "hero_html")).replace("STATEMENT", C(ctx, "statement_html"))
                .replace("GUIDEHEAD", C(ctx, "home_guide_heading_html")).replace("GUIDELINK", C(ctx, "home_guide_link")))
     page("index.html", "%s｜%s" % (ctx["site"]["title"], ctx["site"]["tagline"]), content, ctx, kind="home", nav="home")
