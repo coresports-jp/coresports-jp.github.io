@@ -1,5 +1,6 @@
 name: validate
-# PR と main への push で、src/ から生成した HTML がコミット済みのものと一致するか、内部リンクが切れていないかを確かめる。
+# PR と main への push で、入口・共通ページと全競技をビルドし、データ・記事・リンクを検証する。
+# main のブランチ保護で、このジョブ（validate）の合格をマージの条件にしている。
 on:
   pull_request:
   push:
@@ -11,12 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 生成
+      - name: データ・記事の検証
+        run: python3 validate.py --data-only
+      - name: 既存IDの削除チェック
+        if: github.event_name == 'pull_request'
+        run: python3 validate.py --data-only --base-ref "origin/${{ github.base_ref }}"
+      - name: ビルド
         run: python3 build.py
-      - name: 生成済みの HTML がコミットされているか
-        run: git diff --exit-code || (echo "src/ を直したら python3 build.py を実行し、生成された HTML もコミットしてください"; exit 1)
-      - name: リンクの確認
-        run: python3 scripts/check.py
+      - name: 生成ページの検証（リンク・タイトル・置き換え漏れ）
+        run: python3 validate.py
