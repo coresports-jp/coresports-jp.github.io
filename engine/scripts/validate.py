@@ -146,6 +146,14 @@ def validate_events(data, base=None):
             check_date(where + ".date", ev["date"])
         if ev.get("original_date"):
             check_date(where + ".original_date", ev["original_date"])
+        if ev.get("date_end"):
+            check_date(where + ".date_end", ev["date_end"])
+            if ev.get("date") and ev["date_end"] < ev["date"]:
+                err("%s: date_end は date 以降にしてください" % where)
+        for j, x in enumerate(ev.get("results_links", [])):
+            if not x.get("label"):
+                err("%s.results_links[%d]: label がありません" % (where, j))
+            check_url("%s.results_links[%d].url" % (where, j), x.get("url"))
         if ev.get("checked_at"):
             c = check_date(where + ".checked_at", ev["checked_at"])
             if c and c > today:
@@ -401,6 +409,42 @@ def validate_ads(path):
                 err("%s: 画像 %s がありません" % (where, it["image"]))
 
 
+COPY_REQUIRED = ["hero_html", "statement_html", "home_guide_heading_html", "home_guide_link", "home_steps",
+                 "calendar_lead", "calendar_fine_html", "calendar_description", "venues_lead", "venues_description",
+                 "venue_description", "notes_description", "guide_title", "guide_description", "nav", "tabbar"]
+NAV_NEEDS = {"teams": "teams", "leagues": "leagues"}   # このデータがないとページを作らないメニュー
+
+
+def validate_copy(path, data):
+    """copy.json（競技ごとの文言とメニュー）と guide.html。"""
+    try:
+        c = L.load_json(path)
+    except Exception as ex:
+        err("copy.json を読めません: %s" % ex)
+        return
+    for k in COPY_REQUIRED:
+        if k not in c:
+            err("copy.json: %s がありません" % k)
+    if data.get("teams"):
+        for k in ("teams_lead", "teams_description", "team_description"):
+            if k not in c:
+                err("copy.json: チームがあるので %s が必要です" % k)
+    if data.get("leagues"):
+        for k in ("leagues_lead", "leagues_description", "home_leaders_heading_html"):
+            if k not in c:
+                err("copy.json: リーグがあるので %s が必要です" % k)
+    if any(ev.get("results_links") for ev in data.get("events", [])) and "results_links_note" not in c:
+        err("copy.json: results_links を使うので results_links_note が必要です")
+    for menu in ("nav", "tabbar"):
+        for k in c.get(menu, []):
+            if k in NAV_NEEDS and not data.get(NAV_NEEDS[k]):
+                err("copy.json %s: %s のページはデータがないため作られません（メニューから外してください）" % (menu, k))
+    if len(c.get("tabbar", [])) > 5:
+        err("copy.json tabbar: スマートフォンのタブは5つまでです")
+    if not (L.ROOT / "guide.html").exists():
+        err("guide.html（はじめての観戦ガイド）がありません")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-only", action="store_true")
@@ -423,6 +467,7 @@ def main(argv=None):
         articles = []
     validate_articles(articles, by_id, data)
     validate_ads(L.ROOT / "ads.json")
+    validate_copy(L.ROOT / "copy.json", data)
     if not args.data_only:
         validate_dist(Path(args.dist))
     for w in warnings:

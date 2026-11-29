@@ -1,0 +1,63 @@
+{
+  "guide_title": "はじめてのラクロス観戦",
+  "guide_description": "ラクロスをはじめて観に行く人向けに、大会の選び方、チケットと会場の確認、試合の見どころを紹介します。",
+  "home_leaders_heading_html": "地区リーグの1位<span>星取表の最新</span>",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "試合を探す",
+      "区分と開催地で絞り込み",
+      "calendar/"
+    ],
+    [
+      "guide-check.svg",
+      "チケットを確認",
+      "公式の購入先と配信",
+      "guide/#step-2"
+    ],
+    [
+      "guide-go.svg",
+      "会場へ行く",
+      "アクセスと来場の注意",
+      "venues/"
+    ],
+    [
+      "guide-watch.svg",
+      "ボールを追う",
+      "はじめての見どころ",
+      "guide/#step-3"
+    ]
+  ],
+  "hero_html": "<h1>ラクロスを、<br>観に行こう。</h1>\n        <p class=\"intro\">大学・クラブの全国大会と地区リーグ。いつ、どこで観られるかを公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会日程を見る</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめての観戦</a></div>",
+  "statement_html": "公式発表だけで、<span>週末の観戦予定が立つ。</span>",
+  "home_guide_heading_html": "はじめてのラクロス観戦<span>4つのステップ</span>",
+  "home_guide_link": "観戦ガイドを読む",
+  "calendar_lead": "大学・クラブの全国大会を開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "掲載対象は編集部が公式発表を確認した大会です。地区大会は情報源を確認でき次第追加します。<a href=\"https://www.lacrosse.gr.jp/national_top/\" rel=\"noopener\" target=\"_blank\">日本ラクロス協会 全国大会一覧</a>",
+  "calendar_description": "大学・クラブのラクロス全国大会の日程、会場、チケット・配信の公式案内。",
+  "teams_lead": "掲載している大会に出場したチームです。試合予定と結果は各大会の公式発表から表示しています。",
+  "teams_description": "ラクロスの大学・クラブチームごとの試合予定と結果。",
+  "team_description": "%s（%s）のラクロスの試合予定と結果。",
+  "venues_lead": "掲載している大会の会場です。会場ごとに開催予定と、各大会の公式案内にあるアクセス情報をまとめています。",
+  "venues_description": "ラクロスの大会会場ごとの開催予定とアクセス情報。",
+  "venue_description": "%s（%s）で開催されるラクロスの大会とアクセス情報。",
+  "leagues_lead": "日本ラクロス協会が公開している各地区リーグの星取表から、最上位の部の順位を掲載しています。",
+  "leagues_description": "ラクロスの地区学生リーグ・クラブリーグの順位表（日本ラクロス協会の星取表より）。",
+  "notes_description": "ラクロスの観戦メモ、大会プレビュー、試合レポート、リーグ戦のまとめ。",
+  "nav": [
+    "calendar",
+    "notes",
+    "leagues",
+    "teams",
+    "venues",
+    "guide"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "notes",
+    "leagues",
+    "teams"
+  ],
+  "results_links_note": "選手個人の結果・記録は公式発表でご確認ください。"
+}

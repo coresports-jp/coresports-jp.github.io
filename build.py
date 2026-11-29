@@ -31,6 +31,27 @@ def sports(only=None):
     return found
 
 
+BASE_URL = "https://coresports.jp/"
+
+
+def write_sitemap(drafts=False):
+    """dist/ の全ページ（404 を除く）を sitemap.xml に、robots.txt にその場所を書く。下書きを含むビルドでは作らない。"""
+    if drafts:
+        return
+    import datetime as dt
+    from xml.sax.saxutils import escape
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+    urls = []
+    for f in sorted(DIST.rglob("index.html")):
+        rel = f.parent.relative_to(DIST).as_posix()
+        urls.append(BASE_URL + ("" if rel == "." else rel + "/"))
+    body = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (escape(u), today) for u in urls)
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body,
+                                      encoding="utf-8")
+    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE_URL, encoding="utf-8")
+
+
 def run_sport(sport_dir, extra):
     env = dict(os.environ, CORESPORTS_SPORT_DIR=str(sport_dir))
     return subprocess.run([sys.executable, str(ROOT / "engine" / "sitegen.py")] + extra, env=env).returncode
@@ -56,6 +77,7 @@ def main(argv=None):
     for sd in sports(args.sport):
         if run_sport(sd, extra) != 0:
             raise SystemExit("競技 %s の生成に失敗しました" % sd.name)
+    write_sitemap(args.drafts)
     (DIST / "CNAME").write_text("coresports.jp\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     if args.serve:
