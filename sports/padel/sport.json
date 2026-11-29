@@ -1,0 +1,15 @@
+{
+  "sport": "パデル",
+  "categories": [
+    "全日本選手権",
+    "オープン",
+    "チャレンジ",
+    "フューチャー"
+  ],
+  "team_kinds": [],
+  "divisions": [
+    "男子",
+    "女子"
+  ],
+  "standings_columns": []
+}

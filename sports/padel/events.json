@@ -1,0 +1,411 @@
+{
+  "schema_version": 2,
+  "series": {
+    "jpc10": {
+      "name": "第10回ダンロップ全日本パデル選手権",
+      "official_name": "第10回ダンロップ全日本パデル選手権",
+      "category": "全日本選手権",
+      "official_url": "https://players.japanpadel.com/#/tournament/1482"
+    },
+    "chigasaki-future-2": {
+      "name": "第2回CHIGASAKIフューチャー",
+      "official_name": "【女子】第2回 CHIGASAKI フューチャー",
+      "category": "フューチャー",
+      "official_url": "https://players.japanpadel.com/#/tournament/1484"
+    },
+    "chiba-future-2026-2": {
+      "name": "千葉フューチャー2026 2nd",
+      "official_name": "【女子】千葉フューチャー 2026 2nd",
+      "category": "フューチャー",
+      "official_url": "https://players.japanpadel.com/#/tournament/1487"
+    },
+    "chigasaki-open-2": {
+      "name": "第2回CHIGASAKIオープン",
+      "official_name": "【男子】第2回 CHIGASAKI オープン",
+      "category": "オープン",
+      "official_url": "https://players.japanpadel.com/#/tournament/1485"
+    },
+    "chigasaki-challenge-2": {
+      "name": "第2回CHIGASAKIチャレンジ",
+      "official_name": "【女子】第2回 CHIGASAKI チャレンジ",
+      "category": "チャレンジ",
+      "official_url": "https://players.japanpadel.com/#/tournament/1486"
+    }
+  },
+  "venues": [
+    {
+      "id": "padel-plus-niseko",
+      "name": "PADEL+ Niseko",
+      "region": "北海道",
+      "area": "北海道虻田郡倶知安町",
+      "url": "https://padelplusniseko.playbypoint.com/"
+    },
+    {
+      "id": "padel-tokyo",
+      "name": "パデル東京（善福寺公園テニスクラブ内）",
+      "region": "東京",
+      "area": "東京都練馬区",
+      "url": "https://www.padelasia.jp/place/padel_tokyo"
+    },
+    {
+      "id": "padel-tokyo-mizumachi",
+      "name": "パデル東京ミズマチ",
+      "region": "東京",
+      "area": "東京都墨田区",
+      "url": "https://www.padelasia.jp/place/padel_tokyomizumachi"
+    },
+    {
+      "id": "tsubasa-padel-chofu",
+      "name": "キャプテン翼パデル調布",
+      "region": "東京",
+      "area": "東京都調布市",
+      "url": "https://tsubasapadel.com/"
+    },
+    {
+      "id": "padel-one-tokorozawa",
+      "name": "パデルワンところざわ",
+      "region": "埼玉",
+      "area": "埼玉県所沢市",
+      "url": "https://tokorozawafp.com/PADEL/"
+    },
+    {
+      "id": "assemble-omiya",
+      "name": "アッセンブル大宮",
+      "region": "埼玉",
+      "area": "埼玉県さいたま市",
+      "url": "https://assemble-omiya.com/"
+    },
+    {
+      "id": "harenochihare",
+      "name": "パデル＆フットサル晴れのち晴れ",
+      "region": "千葉",
+      "area": "千葉県千葉市",
+      "url": "https://harenochihare.jp/"
+    },
+    {
+      "id": "giardino",
+      "name": "GIARDINO",
+      "region": "千葉",
+      "area": "千葉県千葉市"
+    },
+    {
+      "id": "padel-academia-sakura",
+      "name": "パデルアカデミア佐倉",
+      "region": "千葉",
+      "area": "千葉県佐倉市",
+      "url": "https://www.sport-academia-sakura.com/padel/"
+    },
+    {
+      "id": "chigasaki-padel-club",
+      "name": "CHIGASAKI PADEL CLUB",
+      "region": "神奈川",
+      "area": "神奈川県茅ヶ崎市",
+      "url": "https://chigasaki-padel.com/"
+    },
+    {
+      "id": "padel-nagoya",
+      "name": "パデル名古屋",
+      "region": "愛知",
+      "area": "愛知県名古屋市",
+      "url": "https://www.padelasia.jp/place/padel_nagoya"
+    },
+    {
+      "id": "solana-padel-school",
+      "name": "ソラナパデルスクール",
+      "region": "三重",
+      "area": "三重県鈴鹿市",
+      "url": "https://padel-school.com/"
+    },
+    {
+      "id": "ariel-padel-club",
+      "name": "アリエルパデルクラブ",
+      "region": "三重",
+      "area": "三重県名張市",
+      "url": "https://www.arielpadelclub.com/"
+    },
+    {
+      "id": "padel-kuwana",
+      "name": "パデル桑名",
+      "region": "三重",
+      "area": "三重県桑名市",
+      "url": "https://padelquwana.com/"
+    },
+    {
+      "id": "yokkaichi-padel-330",
+      "name": "四日市パデル330",
+      "region": "三重",
+      "area": "三重県四日市市",
+      "url": "https://padel330.com/"
+    },
+    {
+      "id": "ys-sports-garden",
+      "name": "Y'sスポーツガーデン",
+      "region": "京都",
+      "area": "京都府京都市"
+    },
+    {
+      "id": "padel-one-kunijima",
+      "name": "パデルワンくにじま",
+      "region": "大阪",
+      "area": "大阪府大阪市",
+      "url": "https://www.kunijima-tennis-sports.com/padel/"
+    },
+    {
+      "id": "padel-one-shinkana",
+      "name": "パデルワンしんかな",
+      "region": "大阪",
+      "area": "大阪府堺市",
+      "url": "https://www.padelone.jp/shinkana/"
+    },
+    {
+      "id": "padel-osaka",
+      "name": "パデル大阪",
+      "region": "大阪",
+      "area": "大阪府大阪市",
+      "url": "https://www.padel-osaka.com/"
+    },
+    {
+      "id": "padel-one-hoshida",
+      "name": "パデルワンほしだ",
+      "region": "大阪",
+      "area": "大阪府交野市",
+      "url": "https://padelone.jp/hoshida/"
+    },
+    {
+      "id": "padel-kobe-plus",
+      "name": "パデル神戸プラス",
+      "region": "兵庫",
+      "area": "兵庫県神戸市",
+      "url": "https://www.padel-kobe.net/"
+    },
+    {
+      "id": "padel-dojo",
+      "name": "PADEL DOJO",
+      "region": "兵庫",
+      "area": "兵庫県尼崎市",
+      "url": "https://padeldojo.jp/ja"
+    },
+    {
+      "id": "padelvista-imabari",
+      "name": "Padelvista imabari",
+      "region": "愛媛",
+      "area": "愛媛県今治市",
+      "url": "https://padelvista-imabari.com/"
+    },
+    {
+      "id": "padel-fukuoka",
+      "name": "パデル福岡",
+      "region": "福岡",
+      "area": "福岡県福岡市",
+      "url": "https://padelfukuoka.com/"
+    }
+  ],
+  "teams": [],
+  "leagues": [],
+  "events": [
+    {
+      "id": "jpc10-q-amagasaki",
+      "series": "jpc10",
+      "category": "全日本選手権",
+      "round": "予選",
+      "region": "兵庫",
+      "venue_id": "padel-dojo",
+      "date": "2026-12-05",
+      "date_end": "2026-12-06",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（Padel Players System）",
+          "url": "https://players.japanpadel.com/#/tournament/1482"
+        },
+        {
+          "label": "日本パデル協会 ニュース",
+          "url": "https://www.japanpadel.com/news/"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "games": [
+        {
+          "division": "男子",
+          "matchup": "男子ダブルス 予選"
+        },
+        {
+          "division": "女子",
+          "matchup": "女子ダブルス 予選"
+        }
+      ],
+      "summary": "全日本選手権の予選。勝ち上がったペアが本戦に進む。試合の順番（ドロー・OOP）は公式に発表される。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        }
+      ],
+      "review_notes": "男子の大会ページ（PPS）は開催施設が空欄。会場は女子の大会ページの記載（予選・本戦とも PADEL DOJO）と大会概要による。"
+    },
+    {
+      "id": "jpc10-main-amagasaki",
+      "series": "jpc10",
+      "category": "全日本選手権",
+      "round": "本戦",
+      "region": "兵庫",
+      "venue_id": "padel-dojo",
+      "date": "2026-12-10",
+      "date_end": "2026-12-13",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（Padel Players System）",
+          "url": "https://players.japanpadel.com/#/tournament/1482"
+        },
+        {
+          "label": "日本パデル協会 ニュース",
+          "url": "https://www.japanpadel.com/news/"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "games": [
+        {
+          "division": "男子",
+          "matchup": "男子ダブルス 本戦"
+        },
+        {
+          "division": "女子",
+          "matchup": "女子ダブルス 本戦"
+        }
+      ],
+      "summary": "パデルの日本一を決める全日本選手権の本戦。大会ページでは観客の観戦は「あり」となっている。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        }
+      ],
+      "review_notes": "観戦は PPS の大会ページの「観客の観戦：あり」による。入場料・配信は未確認。"
+    },
+    {
+      "id": "chigasaki-future2-w",
+      "series": "chigasaki-future-2",
+      "category": "フューチャー",
+      "round": "女子ダブルス",
+      "region": "神奈川",
+      "venue_id": "chigasaki-padel-club",
+      "date": "2026-12-19",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（Padel Players System）",
+          "url": "https://players.japanpadel.com/#/tournament/1484"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "games": [
+        {
+          "division": "女子",
+          "start": "12:30",
+          "matchup": "女子ダブルス"
+        }
+      ],
+      "summary": "ジャパンパデルツアーのフューチャー大会（女子）。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        }
+      ]
+    },
+    {
+      "id": "chiba-future2026-2-w",
+      "series": "chiba-future-2026-2",
+      "category": "フューチャー",
+      "round": "女子ダブルス",
+      "region": "千葉",
+      "venue_id": "harenochihare",
+      "date": "2026-12-20",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（Padel Players System）",
+          "url": "https://players.japanpadel.com/#/tournament/1487"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "games": [
+        {
+          "division": "女子",
+          "start": "14:00",
+          "matchup": "女子ダブルス"
+        }
+      ],
+      "summary": "ジャパンパデルツアーのフューチャー大会（女子）。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        }
+      ]
+    },
+    {
+      "id": "chigasaki-open2-m",
+      "series": "chigasaki-open-2",
+      "category": "オープン",
+      "round": "男子ダブルス",
+      "region": "神奈川",
+      "venue_id": "chigasaki-padel-club",
+      "date": "2026-12-27",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（Padel Players System）",
+          "url": "https://players.japanpadel.com/#/tournament/1485"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "games": [
+        {
+          "division": "男子",
+          "start": "12:30",
+          "matchup": "男子ダブルス"
+        }
+      ],
+      "summary": "ジャパンパデルツアーのオープン大会（男子）。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        }
+      ]
+    },
+    {
+      "id": "chigasaki-challenge2-w",
+      "series": "chigasaki-challenge-2",
+      "category": "チャレンジ",
+      "round": "女子ダブルス",
+      "region": "神奈川",
+      "venue_id": "chigasaki-padel-club",
+      "date": "2026-12-28",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（Padel Players System）",
+          "url": "https://players.japanpadel.com/#/tournament/1486"
+        }
+      ],
+      "checked_at": "2026-11-30",
+      "games": [
+        {
+          "division": "女子",
+          "start": "12:00",
+          "matchup": "女子ダブルス"
+        }
+      ],
+      "summary": "ジャパンパデルツアーのチャレンジ大会（女子）。",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        }
+      ]
+    }
+  ]
+}

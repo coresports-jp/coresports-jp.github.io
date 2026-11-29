@@ -1,0 +1,70 @@
+{
+  "title_strip": [],
+  "round_label": "種別",
+  "venue_illust": "",
+  "hero_html": "<h1>パデルを、<br>観て、やってみよう。</h1>\n        <p class=\"intro\">壁に囲まれたコートで4人で打ち合う、ダブルスのラケットスポーツ。全日本選手権やジャパンパデルツアーの日程と、全国のコート・施設を公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会日程を見る</a><a class=\"secondary\" href=\"{{root}}venues/\">コート・施設を探す</a></div>",
+  "statement_html": "大会を観に行く。<span>近くのコートで、やってみる。</span>",
+  "home_guide_heading_html": "はじめてのパデル<span>観る・やってみる</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "大会を探す",
+      "グレードと開催地で絞り込み",
+      "calendar/"
+    ],
+    [
+      "guide-go.svg",
+      "コートを探す",
+      "全国のパデル施設",
+      "venues/"
+    ],
+    [
+      "guide-check.svg",
+      "観戦を確認",
+      "公式の大会ページ",
+      "guide/#step-1"
+    ],
+    [
+      "guide-racket.svg",
+      "やってみる",
+      "ルールの基本",
+      "guide/#step-3"
+    ]
+  ],
+  "calendar_lead": "日本パデル協会が公式に発表している大会を、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "週末の大会は、中止や変更が多くあります。出かける前に、各大会ページの公式案内で最新の情報を確認してください。<a href=\"https://players.japanpadel.com/#/calendar\" rel=\"noopener\" target=\"_blank\">日本パデル協会 大会カレンダー</a>",
+  "calendar_description": "パデルの全日本選手権・ジャパンパデルツアーの日程、施設、公式の大会ページ。",
+  "venues_lead": "日本パデル協会のコート一覧に掲載されている、全国のパデル施設です。所在地と施設の公式サイト、この施設で開かれる大会をまとめています。料金・予約・体験レッスンは、各施設の公式サイトで確認してください。",
+  "venues_description": "全国のパデルコート・施設の一覧（所在地・公式サイト・開催大会）。",
+  "venue_description": "%s（%s）のパデルコート。施設の公式サイトと開催される大会。",
+  "venue_no_events": "この施設で開かれる大会は、いま掲載していません。施設の公式サイトでイベントや体験レッスンの案内を確認できます。",
+  "notes_description": "パデルの大会と施設のまとめ。",
+  "guide_title": "はじめてのパデル",
+  "guide_description": "パデルの大会の観方、全国のコートの探し方、ルールの基本を紹介します。",
+  "results_links_note": "選手個人の結果・ランキングは公式発表でご確認ください。",
+  "nav": [
+    "calendar",
+    "notes",
+    "venues",
+    "guide"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "notes",
+    "venues",
+    "guide"
+  ],
+  "nav_labels": {
+    "venues": "コート・施設",
+    "guide": "はじめてのパデル"
+  },
+  "tab_labels": {
+    "venues": "施設",
+    "guide": "ガイド"
+  },
+  "venue_directory": true,
+  "venues_title": "コート・施設",
+  "venue_word": "施設"
+}

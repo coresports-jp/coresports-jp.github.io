@@ -1,0 +1,21 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "パデル",
+  "sport_en": "PADEL",
+  "title": "CoreSports パデル",
+  "tagline": "大会とコートのガイド",
+  "description": "パデルの全国大会の日程と、全国のパデルコート・施設をまとめた独立系のガイド。",
+  "base_url": "https://coresports.jp/padel/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本パデル協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [],
+  "image_credit": "AI生成イメージ"
+}

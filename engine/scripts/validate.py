@@ -207,8 +207,11 @@ def validate_events(data, base=None):
     for tid in sorted(set(teams) - used_teams):
         if not any(r.get("team") == tid for lg in leagues.values() for r in lg.get("standings", [])):
             warn("teams(%s): どの試合・順位表にも使われていません" % tid)
+    copy_path = L.ROOT / "copy.json"
+    venue_directory = copy_path.exists() and L.load_json(copy_path).get("venue_directory")   # 施設ガイドとして大会のない会場も載せる競技
     for vid in sorted(set(venues) - used_venues):
-        warn("venues(%s): どの大会にも使われていません" % vid)
+        if not venue_directory:
+            warn("venues(%s): どの大会にも使われていません" % vid)
     if base is not None:
         old_ids = {ev["id"] for ev in base.get("events", [])}
         for gone in sorted(old_ids - set(seen)):

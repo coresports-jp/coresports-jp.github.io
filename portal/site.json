@@ -21,6 +21,11 @@
       "name": "パワーリフティング",
       "path": "powerlifting/",
       "status": "公開中"
+    },
+    {
+      "name": "パデル",
+      "path": "padel/",
+      "status": "公開中"
     }
   ],
   "tracking": {
