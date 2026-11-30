@@ -1,31 +1,35 @@
-<!-- title: CoreSports｜マイナースポーツの観戦ガイド
-description: CoreSports は、マイナースポーツを観に行く人のための独立系メディアです。大会の日程、結果、順位表を公式発表からまとめています。
+<!-- title: CoreSports｜スポーツの熱狂は、ひとつじゃない。
+description: CoreSports は、さまざまなスポーツの魅力と、そこに集う人々をつなぐ独立系スポーツメディアです。ラクロス、パワーリフティング、パデル、オリエンテーリングの大会・体験会の日程と、はじめての人へのガイドを公式発表からまとめています。
 -->
   <section class="hero"><div class="wrap">
-    <p class="eyebrow">( MINOR SPORTS ・ SPECTATOR GUIDE )</p>
+    <p class="eyebrow">( DISCOVER. PLAY. SUPPORT. )</p>
     <p class="wordmark" aria-hidden="true">CoreSports<i>.</i></p>
-    <h1>まだ知られていないスポーツを、<br>観に行こう。</h1>
-    <p class="lead">CoreSports は、マイナースポーツを観に行く人のための独立系メディアです。大会の日程、結果、順位表を公式発表からまとめ、はじめての観戦に必要なことを競技ごとに紹介します。</p>
+    <h1>スポーツの熱狂は、<br>ひとつじゃない。</h1>
+    <p class="sub">知る。観る。プレーする。応援する。</p>
+    <p class="lead">CoreSports は、さまざまなスポーツの魅力と、そこに集う人々をつなぐ独立系スポーツメディアです。大会・体験会の日程や結果を公式発表からまとめ、はじめての人が観に行く・やってみるための情報を競技ごとに紹介します。</p>
+    <div class="hero-actions"><a class="btn-primary" href="#sports">競技を探す</a><a class="btn-secondary" href="events/">大会・体験会を探す</a></div>
   </div></section>
-  <section class="sports"><div class="wrap">
-    <h2>競技を選ぶ<span>Choose a sport</span></h2>
+{{block:weekend}}
+  <section class="sports" id="sports"><div class="wrap">
+    <div class="block-head"><div><p class="eyebrow">( SPORTS )</p><h2>競技を選ぶ<span>大会の日程から、はじめての一歩まで</span></h2></div></div>
     <div class="grid">
-      <a class="card" href="lacrosse/">
-        <div class="cover"><img src="static/lacrosse.jpg" alt="" loading="lazy"><b>LACROSSE</b><small class="img-credit">AI生成イメージ</small></div>
-        <div class="body"><span class="chip">公開中</span><h3>CoreSports ラクロス</h3><p>大学・クラブの全国大会と地区リーグの日程、結果、順位表、観戦ガイド。</p></div>
-      </a>
-      <a class="card" href="powerlifting/">
-        <div class="cover"><img src="static/powerlifting.jpg" alt="" loading="lazy"><b>POWERLIFTING</b><small class="img-credit">AI生成イメージ</small></div>
-        <div class="body"><span class="chip">公開中</span><h3>CoreSports パワーリフティング</h3><p>パワーリフティング・ベンチプレスの全国大会の日程、会場、配信の案内、観戦ガイド。</p></div>
-      </a>
-      <a class="card" href="padel/">
-        <div class="cover"><img src="static/padel.jpg" alt="" loading="lazy"><b>PADEL</b><small class="img-credit">AI生成イメージ</small></div>
-        <div class="body"><span class="chip">公開中</span><h3>CoreSports パデル</h3><p>全日本選手権・ジャパンパデルツアーの日程と、全国のパデルコート・施設のガイド。</p></div>
-      </a>
-      <a class="card" href="orienteering/">
-        <div class="cover"><img src="static/orienteering.jpg" alt="" loading="lazy"><b>ORIENTEERING</b><small class="img-credit">AI生成イメージ</small></div>
-        <div class="body"><span class="chip">公開中</span><h3>CoreSports オリエンテーリング</h3><p>体験会・初心者歓迎の大会・全日本大会の日程と、はじめての参加ガイド。</p></div>
-      </a>
+{{block:sport_cards}}
       <div class="soon">次の競技を準備中です</div>
     </div>
+  </div></section>
+{{block:latest}}
+{{block:community}}
+  <section class="block" id="first-step"><div class="wrap">
+    <div class="block-head"><div><p class="eyebrow">( FIRST STEP )</p><h2>はじめての方へ<span>観る・やってみるためのガイド</span></h2></div></div>
+    <div class="fs-grid">
+{{block:first_step}}
+    </div>
+  </div></section>
+  <section class="block block-lime" id="join"><div class="wrap join">
+    <div>
+      <p class="eyebrow">( JOIN US )</p>
+      <h2>あなたの大会・チーム・施設を、<br>CoreSports に。</h2>
+      <p>大会の主催者、チーム・クラブ、施設の方からの情報をお待ちしています。体験会や新入生・メンバーの募集、施設の紹介など、競技に関わる人の活動を掲載します。いただいた情報は、編集部が公式の案内と照らして確認したうえで掲載します。</p>
+    </div>
+    <a class="btn-dark" href="submit/" data-track="click_submit_content">情報掲載について</a>
   </div></section>

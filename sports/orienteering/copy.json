@@ -3,10 +3,10 @@
   "round_label": "種目",
   "venue_illust": "",
   "wordmark_size": "clamp(40px,12vw,180px)",
-  "hero_coord": "PARTICIPANT GUIDE",
+  "hero_coord": "EXPLORE THE FIELD",
   "nav_cta": "大会を探す",
   "title_with_round": false,
-  "hero_html": "<h1>地図を持って、<br>走ってみよう。</h1>\n        <p class=\"intro\">地図とコンパスでチェックポイントを順に回り、ゴールまでの速さを競うオリエンテーリング。初心者歓迎の大会や体験会、全日本大会の日程を、各大会の申込ページと公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会・体験会を探す</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめての参加ガイド</a></div>",
+  "hero_html": "<h1>地図を持って、<br>走ってみよう。</h1>\n        <p class=\"intro\">地図とコンパスでチェックポイントを順に回り、ゴールまでの速さを競うオリエンテーリング。初心者歓迎の大会や体験会、全日本大会の日程を、各大会の申込ページと公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/?cat=体験会・練習会\">体験会を探す</a><a class=\"secondary\" href=\"{{root}}calendar/\">大会を探す</a></div>",
   "statement_html": "地図を読んで、自分でルートを選ぶ。<span>はじめての一歩は、体験会から。</span>",
   "home_guide_heading_html": "はじめてのオリエンテーリング<span>探す・申し込む・走る</span>",
   "home_guide_link": "ガイドを読む",
@@ -64,7 +64,6 @@
   ],
   "nav_labels": {
     "calendar": "大会・体験会",
-    "guide": "はじめての参加",
     "venues": "開催地"
   },
   "tab_labels": {
@@ -81,5 +80,26 @@
   "event_official_button": "申込ページ",
   "event_fine": "日程・開催地・主催は、申込ページで確認できた内容だけを掲載しています。大会の地図や会場の詳細は掲載しません。最新情報は申込ページと要項を確認してください。",
   "event_description_tail": "日程、開催地、申込ページの案内。",
-  "list_venue_word": "開催地"
+  "list_venue_word": "開催地",
+  "home_sections": [
+    "beginner",
+    "upcoming",
+    "stories",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_beginner_categories": [
+    "体験会・練習会",
+    "パークO"
+  ],
+  "home_beginner_heading_html": "まずは体験会から<span>体験会・練習会・パークO</span>",
+  "home_beginner_link": "体験会を探す",
+  "home_upcoming_heading_html": "大会カレンダー<span>日本時間で自動更新</span>",
+  "home_upcoming_link": "すべての大会",
+  "portal_pitch": "体験会・初心者歓迎の大会・全日本大会の日程と、はじめての参加ガイド。",
+  "portal_theme": "新しいフィールドへ出かける",
+  "join_heading": "大会・体験会・地域クラブの情報を掲載しませんか",
+  "join_text": "体験会・練習会の案内や地域クラブの紹介など、主催者・クラブからの情報をお待ちしています。大会の地図やコースなど、事前の公開が制限される情報は掲載しません。"
 }

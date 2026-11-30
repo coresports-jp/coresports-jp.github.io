@@ -28,10 +28,10 @@
       "guide/#step-3"
     ]
   ],
-  "hero_html": "<h1>ラクロスを、<br>観に行こう。</h1>\n        <p class=\"intro\">大学・クラブの全国大会と地区リーグ。いつ、どこで観られるかを公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会日程を見る</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめての観戦</a></div>",
+  "hero_html": "<h1>ラクロスを、<br>もっと近くで。</h1>\n        <p class=\"intro\">大学・クラブの全国大会と地区リーグ。試合の日程と結果、リーグの順位、チームのページを公式発表からまとめています。観に行く人も、チームを応援する人も。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">試合を探す</a><a class=\"secondary\" href=\"{{root}}teams/\">チームを探す</a></div>",
   "statement_html": "公式発表だけで、<span>週末の観戦予定が立つ。</span>",
   "home_guide_heading_html": "はじめてのラクロス観戦<span>4つのステップ</span>",
-  "home_guide_link": "観戦ガイドを読む",
+  "home_guide_link": "ガイドを読む",
   "calendar_lead": "大学・クラブの全国大会を開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
   "calendar_fine_html": "掲載対象は編集部が公式発表を確認した大会です。地区大会は情報源を確認でき次第追加します。<a href=\"https://www.lacrosse.gr.jp/national_top/\" rel=\"noopener\" target=\"_blank\">日本ラクロス協会 全国大会一覧</a>",
   "calendar_description": "大学・クラブのラクロス全国大会の日程、会場、チケット・配信の公式案内。",
@@ -46,23 +46,41 @@
   "notes_description": "ラクロスの観戦メモ、大会プレビュー、試合レポート、リーグ戦のまとめ。",
   "nav": [
     "calendar",
-    "notes",
     "leagues",
     "teams",
+    "notes",
     "venues",
     "guide"
   ],
   "tabbar": [
     "home",
     "calendar",
-    "notes",
     "leagues",
-    "teams"
+    "teams",
+    "notes"
   ],
   "results_links_note": "選手個人の結果・記録は公式発表でご確認ください。",
   "title_strip": [
     "ラクロス",
     "大会"
   ],
-  "venue_illust": "field.svg"
+  "venue_illust": "field.svg",
+  "hero_coord": "SUPPORT YOUR TEAM",
+  "nav_cta": "試合を探す",
+  "site_purpose": "ラクロスを観る人・応援する人",
+  "home_sections": [
+    "upcoming",
+    "results",
+    "stories",
+    "standings",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_upcoming_heading_html": "直近の試合・大会<span>日本時間で自動更新</span>",
+  "portal_pitch": "大学・クラブの全国大会と地区リーグの日程、結果、順位表、チームのページ。",
+  "portal_theme": "チームを知る・応援する",
+  "join_heading": "チームの情報を掲載しませんか",
+  "join_text": "チーム紹介、活動拠点、公式サイト・SNS、新入生・メンバーの募集など、チームからの情報をチームのページに掲載します。編集部が公式の情報と照らして確認したうえで掲載します。"
 }

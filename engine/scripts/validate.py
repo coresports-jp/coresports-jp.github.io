@@ -202,6 +202,8 @@ def validate_events(data, base=None):
                 err("%s.games[%d]: start は HH:MM 形式: %r" % (where, j, g["start"]))
         for j, h in enumerate(ev.get("history") or []):
             check_date("%s.history[%d]" % (where, j), h.get("date"))
+        if "beginner" in ev and not isinstance(ev["beginner"], bool):
+            err("%s: beginner は true / false（公式に「初心者歓迎」などと案内されている大会だけ true）" % where)
         # 開催日（複数日なら最終日）から2日以上たっても結果が入っていない試合：公式の結果を確認する合図（推測では埋めない）
         end = ev.get("date_end") or ev.get("date")
         if ev.get("status") == "scheduled" and isinstance(end, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", end) \

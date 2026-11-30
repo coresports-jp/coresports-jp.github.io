@@ -43,6 +43,8 @@ def write_sitemap(drafts=False):
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     urls = []
     for f in sorted(DIST.rglob("index.html")):
+        if 'name="robots" content="noindex"' in f.read_text(encoding="utf-8"):
+            continue   # 中身のないページ（記事0本の一覧など）は登録しない
         rel = f.parent.relative_to(DIST).as_posix()
         urls.append(BASE_URL + ("" if rel == "." else rel + "/"))
     body = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (escape(u), today) for u in urls)
@@ -69,14 +71,15 @@ def main(argv=None):
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
-    sys.path.insert(0, str(ROOT / "portal"))
-    import build_portal
-    build_portal.main()
     extra = (["--drafts"] if args.drafts else []) + (["--today", args.today] if args.today else []) \
         + (["--ads-preview"] if args.ads_preview else [])
     for sd in sports(args.sport):
         if run_sport(sd, extra) != 0:
             raise SystemExit("競技 %s の生成に失敗しました" % sd.name)
+    # 入口は各競技のあとに作る（各競技が書き出した dist/_feeds/ の大会・記事を、トップの「今週末」「新着記事」に使う）
+    sys.path.insert(0, str(ROOT / "portal"))
+    import build_portal
+    build_portal.main(today=args.today)
     write_sitemap(args.drafts)
     (DIST / "CNAME").write_text("coresports.jp\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")

@@ -1,6 +1,6 @@
 # CoreSports — リポジトリ全体のガイド
 
-マイナースポーツの観戦メディア **CoreSports**（https://coresports.jp/、運営：株式会社オクノテ）。入口・全サイト共通のページと、競技ごとのサイトを、このリポジトリ1つで生成・公開する。Python（標準ライブラリのみ、3.9以上）。
+さまざまなスポーツの魅力と、そこに集う人々をつなぐ独立系スポーツメディア **CoreSports**（https://coresports.jp/、運営：株式会社オクノテ）。入口・全サイト共通のページと、競技ごとのサイトを、このリポジトリ1つで生成・公開する。Python（標準ライブラリのみ、3.9以上）。
 
 ## 構成
 
@@ -9,7 +9,7 @@
 | `build.py` | 全体のビルド。`dist/` に入口（`/`）と各競技（`/<slug>/`）を生成 |
 | `validate.py` | 全体の検証（入口のリンク確認＋各競技のデータ・記事・ページ） |
 | `sport.py` | 競技を指定してエンジンのスクリプトを実行（`python3 sport.py lacrosse factsheet --suggest` など） |
-| `portal/` | 入口ページと全競技共通のページ（運営者情報・編集方針・広告掲載ポリシー・プライバシーポリシー・免責事項・お問い合わせ）。`site.json` に運営者情報・フォームURL・計測タグ |
+| `portal/` | 入口ページと全競技共通のページ（運営者情報・編集方針・広告掲載ポリシー・プライバシーポリシー・免責事項・お問い合わせ・情報掲載について）と、全競技の大会・イベント（`/events/`）・記事（`/articles/`）の一覧。`site.json` に運営者情報・フォームURL・計測タグ・競技の一覧（ヘッダーの競技切り替えにも使う）。ページ内の `{{block:名前}}` は `build_portal.py` が各競技のデータから作る（今週末・競技カード・新着記事など） |
 | `engine/` | 競技サイトの共通エンジン：`sitegen.py`（生成）、`corelib.py`（データ・記事の読み込み）、`templates/`、`static/`（CSS・JS）、`scripts/`（validate・factsheet・diff_events・fetch_sources・gen_images・make_visuals） |
 | `sports/<slug>/` | 競技ごとのデータ・記事・画像・設定・手順書。`<slug>` が公開URLのパスになる。ルールは各フォルダの `CLAUDE.md` |
 | `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーの確認 |
@@ -51,16 +51,18 @@ python3 sport.py lacrosse factsheet --suggest
 |---|---|
 | `site.json` | ブランド・競技名（`sport_name`・`sport_en`）・`title`・`base_url`・`org_url`・`operator`・`tracking`・`image_credit` |
 | `sport.json` | 区分・チームの種別・男女・順位表の項目 |
-| `copy.json` | 競技ごとの文言（トップの見出し・各ページのリード文と説明）とメニュー（`nav`・`tabbar`、表示名の上書きは `nav_labels`。フッターのメニューも `nav` から作る）。スマートフォンのタブだけ短い名前にするときは `tab_labels`。ほかに `title_strip`（大会名の短縮で消す語）、`round_label`（「ラウンド」の表示名）、`venue_illust`、`venue_no_events`（大会のない会場ページの文言）、`wordmark_size`（長い英字の競技名の文字の大きさ）。参加型の競技向けに、`hero_coord`（トップの英字の添え書き）、`nav_cta`（ヘッダーのボタン）、`title_with_round`（大会名の後ろに種目を付けるか）、`event_entry`（大会ページの開始時刻・チケット・配信の代わりに申込の案内）、`event_venue_label`・`event_region_label`・`list_venue_word`・`event_title_suffix`・`event_official_button`・`event_fine`・`event_description_tail`・`site_purpose`・`notes_lead` で文言を変えられる（未指定なら観戦向けの既定の文言）。必須の項目は `engine/scripts/validate.py` の `COPY_REQUIRED` |
+| `copy.json` | 競技ごとの文言（トップの見出し・各ページのリード文と説明）とメニュー（`nav`・`tabbar`、表示名の上書きは `nav_labels`。フッターのメニューも `nav` から作る）。スマートフォンのタブだけ短い名前にするときは `tab_labels`。ほかに `title_strip`（大会名の短縮で消す語）、`round_label`（「ラウンド」の表示名）、`venue_illust`、`venue_no_events`（大会のない会場ページの文言）、`wordmark_size`（長い英字の競技名の文字の大きさ）。参加型の競技向けに、`hero_coord`（トップの英字の添え書き）、`nav_cta`（ヘッダーのボタン）、`title_with_round`（大会名の後ろに種目を付けるか）、`event_entry`（大会ページの開始時刻・チケット・配信の代わりに申込の案内）、`event_venue_label`・`event_region_label`・`list_venue_word`・`event_title_suffix`・`event_official_button`・`event_fine`・`event_description_tail`・`site_purpose`・`notes_lead` で文言を変えられる（未指定なら観戦向けの既定の文言）。トップのセクションの順番は `home_sections`（`upcoming`・`beginner`・`stories`・`results`・`standings`・`venues`・`statement`・`ad`・`guide`・`join`。データがないセクションは出ない）、見出しは `home_upcoming_heading_html`・`home_beginner_heading_html`・`home_venues_heading_html` など、`home_beginner_categories`（トップの「体験会」欄に出す区分）、`join_heading`・`join_text`（情報掲載の募集）、`nav_cta_href`（ヘッダーのボタンの行き先）、`calendar_title`。入口の競技カードには `portal_pitch`（説明）と `portal_theme`（テーマ）。必須の項目は `engine/scripts/validate.py` の `COPY_REQUIRED` |
 | `guide.html` | 「はじめての観戦」ページの本文。`{{illust:ファイル名}}` でイラストを差し込める |
-| `events.json` | 大会データ。複数日の大会は `date_end`、個人競技など結果を載せない大会は公式の結果ページを `results_links`（`[{label, url}]`）に |
+| `events.json` | 大会データ。複数日の大会は `date_end`、個人競技など結果を載せない大会は公式の結果ページを `results_links`（`[{label, url}]`）に。公式に「初心者歓迎」と案内されている大会は `beginner: true`（一覧に「初心者歓迎」が付き、絞り込める） |
 | `sources.json`・`ads.json`・`articles/` | 監視先・広告枠・記事 |
 | `static/img`・`static/illust` | 画像（AI生成なら `site.json` の `image_credit`）・イラスト |
 | `CLAUDE.md`・`routines/` | 競技固有のルールと定期実行の手順 |
 
 チーム・リーグのデータがない競技は、チーム・順位のページを作らない（メニューに入れると検証エラー）。入口ページ（`portal/pages/index.html`）の競技一覧とメニュー（`portal/layout.html`）にリンクを足す。
 
-`dist/sitemap.xml` と `dist/robots.txt` はビルドが全ページから作る（Search Console にはサイトマップの URL を登録する）。
+`dist/sitemap.xml` と `dist/robots.txt` はビルドが全ページから作る（`noindex` のページ＝記事0本の一覧などは除く。Search Console にはサイトマップの URL を登録する）。ビルドは各競技を先に作り、入口を最後に作る（各競技が `dist/_feeds/<slug>.json` に書いた大会・記事の要約を入口のトップに使い、使ったあと削除する）。
+
+記事が0本の競技は、メニューに「記事」を出さず、記事一覧を検索エンジンに登録しない（`noindex`）。開催日から2日たっても `games` に結果がない試合は検証で警告する（公式の結果を確認する合図）。
 
 ## 移行メモ
 

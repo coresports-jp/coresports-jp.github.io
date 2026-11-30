@@ -1,3 +1,22 @@
+// アクセス解析のイベント（GA4 を導入したときだけ送る。gtag がなければ何もしない。個人情報は送らない）
+function track(name, params) {
+  try {
+    if (typeof window.gtag !== "function") return;
+    var p = Object.assign({ sport: (location.pathname.split("/")[1] || "portal"), source_page: location.pathname }, params || {});
+    window.gtag("event", name, p);
+  } catch (e) { /* 計測の失敗で画面を止めない */ }
+}
+document.addEventListener("click", function (ev) {
+  var el = ev.target.closest && ev.target.closest("[data-track]");
+  if (!el) return;
+  track(el.getAttribute("data-track"), {
+    content_id: el.getAttribute("data-event") || el.getAttribute("data-content") || "",
+    event_id: el.getAttribute("data-event") || "",
+    link_type: el.getAttribute("data-link-type") || (el.host && el.host !== location.host ? "external" : "internal"),
+    sport_target: el.getAttribute("data-sport") || ""
+  });
+});
+
 // 日本時間の今日を基準に「本日／終了」表示を更新し、大会日程を絞り込む。
 (function () {
   "use strict";
@@ -42,24 +61,32 @@
     if (empty) empty.hidden = visible > 0;
   });
 
-  // 大会日程の絞り込み
+  // 大会日程の絞り込み（区分・開催地・開催状況・時期・初心者歓迎。条件はURLに残す）
   var list = document.getElementById("events");
   if (!list) return;
   var region = document.getElementById("region");
   var when = document.getElementById("when");
+  var month = document.getElementById("month");
+  var beginner = document.getElementById("beginner");
   var empty = document.getElementById("empty");
   var count = document.getElementById("result-count");
   var catButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter="cat"]'));
-  var state = { cat: "", region: "", when: "upcoming" };
+  var DEFAULT = { cat: "", region: "", when: "upcoming", month: "", beginner: "" };
+  var state = Object.assign({}, DEFAULT);
+  var WHEN_LABEL = { upcoming: "開催予定", finished: "開催終了", "": "すべての期間" };
 
   var params = new URLSearchParams(location.search);
-  ["cat", "region", "when"].forEach(function (k) { if (params.has(k)) state[k] = params.get(k); });
+  Object.keys(DEFAULT).forEach(function (k) { if (params.has(k)) state[k] = params.get(k); });
+  // 時期を選んだときは、開催予定・終了をまたいで探せるようにする
+  if (params.has("month") && !params.has("when")) state.when = "";
 
   function apply(push) {
     var shown = 0;
     list.querySelectorAll(".fixture").forEach(function (f) {
       var ok = (!state.cat || f.dataset.category === state.cat) &&
         (!state.region || f.dataset.region === state.region) &&
+        (!state.month || (f.dataset.date || "").slice(0, 7) === state.month) &&
+        (!state.beginner || f.dataset.beginner === "1") &&
         (!state.when ||
           (state.when === "upcoming" && f.dataset.when !== "finished") ||
           (state.when === "finished" && f.dataset.when === "finished"));
@@ -67,17 +94,24 @@
       if (ok) shown++;
     });
     empty.hidden = shown !== 0;
-    count.textContent = shown + "件の大会";
+    var cond = [WHEN_LABEL[state.when] || ""];
+    if (state.cat) cond.push(state.cat);
+    if (state.region) cond.push(state.region);
+    if (state.month) cond.push(state.month.slice(0, 4) + "年" + parseInt(state.month.slice(5), 10) + "月");
+    if (state.beginner) cond.push("初心者歓迎");
+    count.textContent = cond.join("・") + "：" + shown + "件";
     catButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.value === state.cat)); });
     region.value = state.region;
     when.value = state.when;
+    if (month) month.value = state.month;
+    if (beginner) beginner.checked = !!state.beginner;
     if (push) {
       var q = new URLSearchParams();
-      if (state.cat) q.set("cat", state.cat);
-      if (state.region) q.set("region", state.region);
-      if (state.when !== "upcoming") q.set("when", state.when);
+      Object.keys(DEFAULT).forEach(function (k) { if (state[k] !== DEFAULT[k]) q.set(k, state[k]); });
+      if (state.when === "upcoming" && state.month) q.set("when", "upcoming");
       var s = q.toString();
       history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+      track("filter_events", { content_type: "calendar", link_type: Object.keys(DEFAULT).filter(function (k) { return state[k] !== DEFAULT[k]; }).join(",") });
     }
   }
 
@@ -86,8 +120,10 @@
   });
   region.addEventListener("change", function () { state.region = region.value; apply(true); });
   when.addEventListener("change", function () { state.when = when.value; apply(true); });
+  if (month) month.addEventListener("change", function () { state.month = month.value; apply(true); });
+  if (beginner) beginner.addEventListener("change", function () { state.beginner = beginner.checked ? "1" : ""; apply(true); });
   document.getElementById("reset").addEventListener("click", function () {
-    state = { cat: "", region: "", when: "upcoming" }; apply(true);
+    state = Object.assign({}, DEFAULT); apply(true);
   });
   apply(false);
 })();
@@ -119,6 +155,7 @@
   document.querySelectorAll("[data-share]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var data = { title: document.title, url: location.href };
+      track("share_content", { content_type: document.body.getAttribute("data-page") || "" });
       if (navigator.share) { navigator.share(data).catch(function () {}); return; }
       if (navigator.clipboard) {
         navigator.clipboard.writeText(location.href).then(function () {
@@ -185,4 +222,57 @@
   }
   window.addEventListener("scroll", update, { passive: true });
   update();
+})();
+
+// 横に流れる帯の一時停止（動きを止める手段。タッチ端末でも止められるようにボタンで切り替える）
+(function () {
+  "use strict";
+  document.querySelectorAll("[data-ticker-toggle]").forEach(function (btn) {
+    var box = btn.closest(".ticker");
+    btn.addEventListener("click", function () {
+      var paused = !box.classList.contains("is-paused");
+      box.classList.toggle("is-paused", paused);
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.lastChild.textContent = paused ? "再生" : "停止";
+    });
+  });
+})();
+
+// 競技切り替え：外側をクリック・Esc で閉じる
+(function () {
+  "use strict";
+  var sw = document.querySelector(".sport-switch");
+  if (!sw) return;
+  document.addEventListener("click", function (ev) { if (sw.open && !sw.contains(ev.target)) sw.open = false; });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && sw.open) { sw.open = false; sw.querySelector("summary").focus(); } });
+})();
+
+// チーム一覧：名前・区分・男女で絞り込み
+(function () {
+  "use strict";
+  var q = document.getElementById("team-q");
+  if (!q) return;
+  var kind = document.getElementById("team-kind"), div = document.getElementById("team-div");
+  var count = document.getElementById("team-count"), empty = document.getElementById("team-empty");
+  var timer;
+  function apply() {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    document.querySelectorAll("#team-groups .team-group").forEach(function (g) {
+      var n = 0;
+      g.querySelectorAll(".team-card").forEach(function (c) {
+        var ok = (!term || c.dataset.name.indexOf(term) >= 0) && (!kind.value || c.dataset.kind === kind.value) &&
+          (!div || !div.value || (" " + c.dataset.divs + " ").indexOf(" " + div.value + " ") >= 0);
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      g.hidden = n === 0;
+      shown += n;
+    });
+    count.textContent = shown + "チーム";
+    empty.hidden = shown !== 0;
+  }
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { apply(); track("filter_events", { content_type: "teams" }); }, 250); });
+  kind.addEventListener("change", apply);
+  if (div) div.addEventListener("change", apply);
+  apply();
 })();

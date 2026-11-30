@@ -2,7 +2,7 @@
   "title_strip": [],
   "round_label": "種別",
   "venue_illust": "",
-  "hero_html": "<h1>パデルを、<br>観て、やってみよう。</h1>\n        <p class=\"intro\">壁に囲まれたコートで4人で打ち合う、ダブルスのラケットスポーツ。全日本選手権やジャパンパデルツアーの日程と、全国のコート・施設を公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会日程を見る</a><a class=\"secondary\" href=\"{{root}}venues/\">コート・施設を探す</a></div>",
+  "hero_html": "<h1>パデルを、<br>観て、やってみよう。</h1>\n        <p class=\"intro\">壁に囲まれたコートで4人で打ち合う、ダブルスのラケットスポーツ。全国のコート・施設と、全日本選手権やジャパンパデルツアーの日程を公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}venues/\">コートを探す</a><a class=\"secondary\" href=\"{{root}}calendar/\">大会を探す</a></div>",
   "statement_html": "大会を観に行く。<span>近くのコートで、やってみる。</span>",
   "home_guide_heading_html": "はじめてのパデル<span>観る・やってみる</span>",
   "home_guide_link": "ガイドを読む",
@@ -44,21 +44,20 @@
   "guide_description": "パデルの大会の観方、全国のコートの探し方、ルールの基本を紹介します。",
   "results_links_note": "選手個人の結果・ランキングは公式発表でご確認ください。",
   "nav": [
+    "venues",
     "calendar",
     "notes",
-    "venues",
     "guide"
   ],
   "tabbar": [
     "home",
+    "venues",
     "calendar",
     "notes",
-    "venues",
     "guide"
   ],
   "nav_labels": {
-    "venues": "コート・施設",
-    "guide": "はじめてのパデル"
+    "venues": "コート・施設"
   },
   "tab_labels": {
     "venues": "施設",
@@ -66,5 +65,24 @@
   },
   "venue_directory": true,
   "venues_title": "コート・施設",
-  "venue_word": "施設"
+  "venue_word": "施設",
+  "hero_coord": "FIND A COURT",
+  "nav_cta": "コートを探す",
+  "nav_cta_href": "venues/",
+  "site_purpose": "パデルを観る人・プレーする人",
+  "home_sections": [
+    "venues",
+    "upcoming",
+    "stories",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_venues_en": "COURTS",
+  "home_venues_heading_html": "近くのコートを探す<span>地域ごとの掲載数</span>",
+  "portal_pitch": "全国のパデルコート・施設と、全日本選手権・ジャパンパデルツアーの日程。",
+  "portal_theme": "プレーする場所を見つける",
+  "join_heading": "コート・施設の情報を掲載しませんか",
+  "join_text": "施設の紹介、予約ページ、初心者向けレッスンや体験会の案内など、施設からの情報をお待ちしています。料金・営業時間は公式サイトで確認できる内容だけを掲載します。"
 }

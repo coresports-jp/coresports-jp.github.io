@@ -4,10 +4,10 @@
   ],
   "round_label": "部門",
   "venue_illust": "",
-  "hero_html": "<h1>パワーリフティングを、<br>観に行こう。</h1>\n        <p class=\"intro\">スクワット、ベンチプレス、デッドリフト。全国大会の日程と会場、配信の案内を公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会日程を見る</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめての観戦</a></div>",
+  "hero_html": "<h1>パワーリフティングを、<br>観る。挑む。</h1>\n        <p class=\"intro\">スクワット、ベンチプレス、デッドリフト。全国大会の日程と会場、配信の案内を公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会を探す</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめての方へ</a></div>",
   "statement_html": "公式発表だけで、<span>全国大会の観戦予定が立つ。</span>",
   "home_guide_heading_html": "はじめてのパワーリフティング観戦<span>4つのステップ</span>",
-  "home_guide_link": "観戦ガイドを読む",
+  "home_guide_link": "ガイドを読む",
   "home_steps": [
     [
       "guide-find.svg",
@@ -57,5 +57,20 @@
     "venues",
     "guide"
   ],
-  "wordmark_size": "clamp(40px,12.5vw,185px)"
+  "wordmark_size": "clamp(40px,12.5vw,185px)",
+  "hero_coord": "LIFT. COMPETE. WATCH.",
+  "nav_cta": "大会を探す",
+  "site_purpose": "パワーリフティングを観る人・競技する人",
+  "home_sections": [
+    "upcoming",
+    "stories",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "portal_pitch": "パワーリフティング・ベンチプレスの全国大会の日程、会場、配信の案内。",
+  "portal_theme": "大会に出る・観る",
+  "join_heading": "大会・ジムの情報を掲載しませんか",
+  "join_text": "大会の主催者、ジム・練習施設の方からの情報をお待ちしています。編集部が公式の情報と照らして確認したうえで掲載します。"
 }
