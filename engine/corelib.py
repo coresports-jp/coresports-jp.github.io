@@ -194,3 +194,120 @@ def article_facts(article, data):
             for v in r.values():
                 add_text(v)
     return {"numbers": numbers, "scores": scores, "teams": teams, "games": games, "leagues": lgs}
+
+
+# ---------- 提供情報・読者の投稿（sports/<slug>/submissions.json） ----------
+# 投稿フォーム（Google フォーム）で受け付け、編集部が承認したものだけを import_submissions.py で書き出す。
+# ここには公開する項目だけを置く。メールアドレス・投稿者と団体の関係などの非公開の項目は、リポジトリにもビルド成果物にも入れない。
+
+SUBMISSIONS_FILE = ROOT / "submissions.json"
+SUBMISSION_TYPES = {
+    "team_profile": {"label": "チーム紹介", "provider": "team", "needs": ["related_team_id"]},
+    "venue_profile": {"label": "施設紹介", "provider": "venue", "needs": ["related_venue_id"]},
+    "event_listing": {"label": "大会・イベント", "provider": "organizer", "needs": []},
+    "report": {"label": "観戦・参加レポート", "provider": "reader", "needs": ["related_event_id"]},
+}
+PROVIDER_LABELS = {"official": "公式情報ベース", "team": "チーム提供", "venue": "施設提供", "organizer": "主催者提供", "reader": "読者の投稿"}
+SUBMISSION_PUBLIC_KEYS = {"submission_id", "type", "title", "body", "author_display_name", "related_event_id", "related_team_id",
+                          "related_venue_id", "source_url", "permission_confirmed", "moderation_status", "submitted_at", "reviewed_at",
+                          "published_at", "updated_at", "fields"}
+SUBMISSION_FIELDS = {   # 種類ごとの追加項目（fields）。値はすべて公開される
+    "team_profile": {"base_area", "activities", "website", "sns", "recruiting", "recruiting_url"},
+    "venue_profile": {"website", "booking_url", "indoor", "lessons", "trial", "rental"},
+    "event_listing": {"category", "event_kind", "date", "date_end", "start_time", "region", "venue_name", "organizer", "target",
+                      "beginner_ok", "spectators_ok", "fee", "deadline", "official_url", "entry_url"},
+    "report": {"kind"},
+}
+SUB_ID_RE = re.compile(r"^s\d{8}-\d{2,6}$")          # 例 s20261201-102345（受付日と時刻。import_submissions.py が付ける）
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+PHONE_RE = re.compile(r"(?<!\d)0\d{1,4}[-ー－ ]?\d{1,4}[-ー－ ]?\d{3,4}(?!\d)")
+URL_RE = re.compile(r"^https?://[^\s<>\"']+$")
+
+
+def load_submissions(path=None):
+    """公開中（moderation_status が published）の投稿だけを返す。ファイルがなければ空。"""
+    p = Path(path) if path else SUBMISSIONS_FILE
+    if not p.exists():
+        return []
+    data = load_json(p)
+    return [s for s in data.get("submissions", []) if s.get("moderation_status") == "published"]
+
+
+def personal_info_in(text):
+    """公開する文字列にメールアドレス・電話番号らしいものがあれば、その種類を返す。"""
+    if not isinstance(text, str):
+        return None
+    if EMAIL_RE.search(text):
+        return "メールアドレス"
+    if PHONE_RE.search(text):
+        return "電話番号"
+    return None
+
+
+def check_submission(s, events=None, teams=None, venues=None, categories=None):
+    """投稿1件の検証。エラーの文字列のリスト。"""
+    errs = []
+    sid = s.get("submission_id", "?")
+    extra = set(s) - SUBMISSION_PUBLIC_KEYS
+    if extra:
+        errs.append("%s: 公開しない項目があります（%s）。メールアドレスなどはリポジトリに入れません" % (sid, ", ".join(sorted(extra))))
+    if not SUB_ID_RE.match(str(s.get("submission_id", ""))):
+        errs.append("%s: submission_id は s<受付日8桁>-<時刻など>（例 s20261201-102345）" % sid)
+    t = s.get("type")
+    if t not in SUBMISSION_TYPES:
+        errs.append("%s: type は %s のいずれか" % (sid, " / ".join(SUBMISSION_TYPES)))
+        return errs
+    for k in ("title", "body", "reviewed_at", "published_at", "submitted_at"):
+        if not s.get(k):
+            errs.append("%s: %s が必要です" % (sid, k))
+    if t == "report" and not s.get("author_display_name"):
+        errs.append("%s: レポートには表示名（author_display_name）が必要です" % sid)
+    if s.get("permission_confirmed") is not True:
+        errs.append("%s: 掲載の許諾（permission_confirmed: true）がありません" % sid)
+    if s.get("moderation_status") not in ("published",):
+        errs.append("%s: moderation_status は published だけを置きます（非公開・却下はファイルから削除）" % sid)
+    for k in ("submitted_at", "reviewed_at", "published_at", "updated_at"):
+        if s.get(k):
+            try:
+                parse_date(s[k])
+            except ValueError:
+                errs.append("%s: %s は YYYY-MM-DD" % (sid, k))
+    for k in SUBMISSION_TYPES[t]["needs"]:
+        if not s.get(k):
+            errs.append("%s: %s が必要です" % (sid, k))
+    if events is not None and s.get("related_event_id") and s["related_event_id"] not in events:
+        errs.append("%s: related_event_id %s が大会データにありません" % (sid, s["related_event_id"]))
+    if teams is not None and s.get("related_team_id") and s["related_team_id"] not in teams:
+        errs.append("%s: related_team_id %s がチームにありません" % (sid, s["related_team_id"]))
+    if venues is not None and s.get("related_venue_id") and s["related_venue_id"] not in venues:
+        errs.append("%s: related_venue_id %s が会場にありません" % (sid, s["related_venue_id"]))
+    f = s.get("fields") or {}
+    bad = set(f) - SUBMISSION_FIELDS[t]
+    if bad:
+        errs.append("%s: fields に使えない項目があります（%s）" % (sid, ", ".join(sorted(bad))))
+    if t == "event_listing":
+        for k in ("category", "date", "region", "venue_name", "organizer", "official_url"):
+            if not f.get(k):
+                errs.append("%s: 大会・イベントには fields.%s が必要です" % (sid, k))
+        if categories is not None and f.get("category") and f["category"] not in categories:
+            errs.append("%s: fields.category は %s のいずれか" % (sid, categories))
+        for k in ("date", "date_end"):
+            if f.get(k):
+                try:
+                    parse_date(f[k])
+                except ValueError:
+                    errs.append("%s: fields.%s は YYYY-MM-DD" % (sid, k))
+    if t == "report" and f.get("kind") not in ("観戦", "参加"):
+        errs.append("%s: レポートの fields.kind は 観戦 か 参加" % sid)
+    # URL と、公開する文字列の個人情報
+    urls = [s.get("source_url")] + [f.get(k) for k in ("website", "booking_url", "official_url", "entry_url", "recruiting_url")] + list(f.get("sns") or [])
+    for u in urls:
+        if u and not URL_RE.match(u):
+            errs.append("%s: URL の形式が違います: %r" % (sid, u))
+    texts = [s.get("title"), s.get("body"), s.get("author_display_name")] + [v for v in f.values() if isinstance(v, str)]
+    for x in texts:
+        kind = personal_info_in(x)
+        if kind:
+            errs.append("%s: 公開する文章に%sらしいものがあります。削除してから掲載してください" % (sid, kind))
+            break
+    return errs

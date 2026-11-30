@@ -178,9 +178,24 @@ def block_latest(feeds, root):
 </div></section>""" % (root, cards)
 
 
-def block_community(root):
-    """みんなの投稿。承認・公開した投稿が一定数たまるまでは出さない（投稿の受付は準備中。下の「情報掲載」で募集する）。"""
-    return ""
+COMMUNITY_MIN = 3   # 全競技で公開中のレポートがこの件数に達するまで、トップに「みんなの投稿」を出さない
+
+
+def block_community(feeds, root):
+    """みんなの投稿（全競技の観戦・参加レポート）。件数が少ないあいだは出さない（下の「情報掲載」で募集する）。"""
+    reps = [dict(r, sport=f["sport_name"], slug=f["slug"]) for f in feeds for r in f.get("reports", [])]
+    if len(reps) < COMMUNITY_MIN:
+        return ""
+    reps.sort(key=lambda r: (r["date"], r["id"]), reverse=True)
+    cards = "".join("""<article class="post rep">
+  <div class="post-body"><p class="post-meta"><span class="chip chip-sport">%s</span><span class="chip chip-reader">読者の投稿</span><span>%s</span><time datetime="%s">%s</time></p>
+  <h3><a href="%s%s/community/%s/" data-track="click_related_content">%s</a></h3><p>%s…</p><p class="rep-by">%s</p></div>
+</article>""" % (e(r["sport"]), e(r["kind"]), r["date"], r["date"].replace("-", "."), root, r["slug"], r["id"], e(r["title"]), e(r["excerpt"]), e(r["author"]))
+                    for r in reps[:6])
+    return """<section class="block" id="community"><div class="wrap">
+  <div class="block-head"><div><p class="eyebrow">( COMMUNITY )</p><h2>みんなの投稿<span>観戦・参加レポート</span></h2></div><a class="pill" href="%ssubmit/#report">レポートを投稿する</a></div>
+  <div class="posts">%s</div>
+</div></section>""" % (root, cards)
 
 
 def block_first_step(feeds, root):
@@ -217,7 +232,7 @@ def dynamic_blocks(site, today, root):
     feeds = load_feeds(site)
     return {
         "weekend": block_weekend(feeds, today, root), "sport_cards": block_sports(feeds, root), "latest": block_latest(feeds, root),
-        "community": block_community(root), "first_step": block_first_step(feeds, root),
+        "community": block_community(feeds, root), "first_step": block_first_step(feeds, root),
         "all_events": block_all_events(feeds, root), "all_articles": block_all_articles(feeds, root),
     }
 

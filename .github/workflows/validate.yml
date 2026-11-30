@@ -22,6 +22,8 @@ jobs:
       - name: 既存IDの削除チェック
         if: github.event_name == 'pull_request'
         run: python3 validate.py --data-only --base-ref "origin/${{ github.base_ref }}"
+      - name: 投稿の取り込み〜公開〜非公開化のテスト
+        run: python3 engine/tests/test_submissions.py
       - name: ビルド
         run: python3 build.py
       - name: 生成ページの検証（リンク・タイトル・置き換え漏れ）

@@ -506,6 +506,23 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
   .logo-sport{font-size:11px;padding:1px 5px}
 }
 
+
+/* ---------- 提供情報・読者の投稿 ---------- */
+.chip-provided{background:#e8f0ff;color:#1d3f8a;margin-right:6px}
+.chip-reader{background:#fde9f1;color:#8a1d4b}
+.badge-provided{background:#e8f0ff;color:#1d3f8a;margin-left:4px}
+.provided{margin-top:28px}
+.provided .group-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.provided .group-h .chip{font-size:12px}
+.provided .prose{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 22px;margin-bottom:12px}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.report-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.report-card h3{font-size:17px;margin:6px 0 2px}
+.report-card h3 a{color:var(--ink);text-decoration:none}
+.report-card h3 a:hover{text-decoration:underline}
+.report-card p{margin:0;font-size:14px;color:var(--ink-2)}
+.report-card .rc-by{font-size:13px;font-weight:700;margin:0 0 6px}
+
 /* ---------- dark mode ---------- */
 @media (prefers-color-scheme:dark){
   :root{--ink:#eef1ef;--ink-2:#b9c2be;--muted:#8c9692;--line:#262d2b;--paper:#0b0d0c;--card:#141917;--link:#d4ff3f;--chip:#212826;--thead:#1a201e;
@@ -529,5 +546,7 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
   .ad-empty{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.03) 10px 20px)}
   .big-two-tone span,.section-heading h2 span{color:#5d6662}
   .badge-beginner{background:#123b30;color:#bdf0dc}
+  .chip-provided,.badge-provided{background:#16264a;color:#c4d6ff}
+  .chip-reader{background:#3d1527;color:#ffc6dc}
   .join-card .btn{background:#0c0f0e;color:#fff}
 }
