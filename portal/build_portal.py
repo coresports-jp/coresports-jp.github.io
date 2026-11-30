@@ -236,6 +236,13 @@ def main(today=None):
         '<div class="form-link"><a class="form-btn" href="%s" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く</a>'
         '<p>%sのページが新しいタブで開きます。</p></div>' % (html.escape(form), html.escape(site.get("contact_form_service", "外部サービス")))) if form \
         else '<p class="note">お問い合わせフォームは準備中です。</p>'
+    sub = site.get("submit_form_url", "").strip()   # 情報掲載・投稿のフォーム（法人の Google フォーム）。空のあいだはお問い合わせフォームに案内する
+    if sub and (not sub.startswith("https://") or "embedded=true" in sub):
+        raise SystemExit("submit_form_url は https:// で始まる、埋め込み用でないフォームページのURLにしてください")
+    site["submit_form_block"] = (
+        '<div class="form-link"><a class="form-btn" href="%s" target="_blank" rel="noopener noreferrer" data-track="click_submit_content">投稿フォームを開く</a>'
+        '<p>%sのページが新しいタブで開きます。このページを開いただけでは、外部に情報は送信されません。</p></div>' % (html.escape(sub), html.escape(site.get("contact_form_service", "外部サービス")))) if sub \
+        else '<p class="note">投稿フォームは準備中です。それまでは<a href="../contact/">お問い合わせフォーム</a>から、掲載のご依頼であることと下の項目をご記入のうえお送りください（観戦・参加レポートは、投稿フォームの公開後に受け付けます）。</p>'
     import shutil
     import datetime as dt
     today_date = dt.date.fromisoformat(today) if today else dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
@@ -261,7 +268,7 @@ def main(today=None):
         out_html = layout
         for k, v in values.items():
             out_html = out_html.replace("{{%s}}" % k, v)
-        out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"])
+        out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"]).replace("{{submit_form_block}}", site["submit_form_block"])
         if "{{block:" in out_html:
             blocks = dynamic_blocks(site, today_date, root)
             out_html = re.sub(r"\{\{block:(\w+)\}\}", lambda m: blocks[m.group(1)], out_html)
