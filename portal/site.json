@@ -26,6 +26,11 @@
       "name": "パデル",
       "path": "padel/",
       "status": "公開中"
+    },
+    {
+      "name": "オリエンテーリング",
+      "path": "orienteering/",
+      "status": "公開中"
     }
   ],
   "tracking": {

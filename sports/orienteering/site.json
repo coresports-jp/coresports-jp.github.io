@@ -1,0 +1,21 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "オリエンテーリング",
+  "sport_en": "ORIENTEERING",
+  "title": "CoreSports オリエンテーリング",
+  "tagline": "大会に出てみるためのガイド",
+  "description": "オリエンテーリングの体験会・初心者歓迎の大会・全日本大会の日程と、参加の始め方をまとめた独立系のガイド。",
+  "base_url": "https://coresports.jp/orienteering/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本オリエンテーリング協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [],
+  "image_credit": "AI生成イメージ"
+}

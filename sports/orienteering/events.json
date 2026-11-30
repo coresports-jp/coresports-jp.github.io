@@ -1,0 +1,1680 @@
+{
+ "schema_version": 2,
+ "series": {
+  "miespo2026": {
+   "name": "みえスポーツフェスティバル オリエンテーリング大会",
+   "official_name": "2026みえスポーツフェスティバル オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2574"
+  },
+  "tomin-sporec38": {
+   "name": "第38回都民スポレクふれあい大会",
+   "official_name": "第38回都民スポレクふれあい大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2660"
+  },
+  "iruma-taiken-2612": {
+   "name": "彩の森入間公園オリエンテーリング体験会",
+   "official_name": "彩の森入間公園オリエンテーリング体験会及び茶の里入間ロゲイニング",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2724"
+  },
+  "nishio-yatsuomote": {
+   "name": "西尾八ツ面オリエンテーリング大会",
+   "official_name": "西尾八ツ面オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2615"
+  },
+  "azao13": {
+   "name": "あざおOLC 13周年記念大会",
+   "official_name": "あざおOLC 13周年記念大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2389"
+  },
+  "kosc2026": {
+   "name": "ノックアウトスプリント選手権大会2026 in 筑波大学",
+   "official_name": "ノックアウトスプリント選手権大会2026 in 筑波大学",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2631"
+  },
+  "nagoya-parko": {
+   "name": "名古屋パークオリエンテーリング大会",
+   "official_name": "名古屋パークオリエンテーリング大会",
+   "category": "パークO",
+   "official_url": "https://japan-o-entry.com/event/view/2685"
+  },
+  "kola-shinshun42": {
+   "name": "第42回KOLA新春オリエンテーリング大会",
+   "official_name": "第42回KOLA新春オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2393"
+  },
+  "waseda-oc50": {
+   "name": "早大OC50周年記念大会",
+   "official_name": "早大OC50周年記念大会兼第46回早大OC大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2085"
+  },
+  "iruma-taiken-2701": {
+   "name": "彩の森入間公園オリエンテーリング体験会",
+   "official_name": "彩の森入間公園オリエンテーリング体験会及び茶の里入間ロゲイニング",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2725"
+  },
+  "parko-kansai-hyogo": {
+   "name": "パークO in 関西 兵庫大会",
+   "official_name": "パークO in 関西 兵庫大会",
+   "category": "パークO",
+   "official_url": "https://japan-o-entry.com/event/view/2754"
+  },
+  "shizuoka-sporec33": {
+   "name": "第33回静岡県民スポーツ・レクリエーション祭オリエンテーリング大会",
+   "official_name": "第33回静岡県民スポーツ・レクリエーション祭オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2804"
+  },
+  "wanderers-honmoku": {
+   "name": "OCワンダラーズ大会 in 本牧山頂公園",
+   "official_name": "OCワンダラーズ大会 in 本牧山頂公園",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2753"
+  },
+  "sans-souci45": {
+   "name": "第45回サン・スーシ大会",
+   "official_name": "第45回サン・スーシ大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2423"
+  },
+  "kitakyushu-mini": {
+   "name": "ミニオリエンテーリング大会（北九州）",
+   "official_name": "ミニオリエンテーリング大会",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2813"
+  },
+  "iruma-olc-winter": {
+   "name": "入間市OLC冬の公開練習会",
+   "official_name": "入間市OLC冬の公開練習会",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2777"
+  },
+  "fuefukigawa-sprint": {
+   "name": "笛吹川スプリント練習会",
+   "official_name": "笛吹川スプリント練習会",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2790"
+  },
+  "ageo-olc132": {
+   "name": "第132回上尾OLC大会 in 古河公方",
+   "official_name": "第132回上尾OLC大会in古河公方",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2416"
+  },
+  "jsoc19": {
+   "name": "第19回全日本オリエンテーリング選手権大会（スプリント）",
+   "official_name": "第19回全日本オリエンテーリング選手権大会(スプリント競技部門)",
+   "category": "全日本・公認",
+   "official_url": "https://japan-o-entry.com/event/view/2747"
+  },
+  "nara-pref2026": {
+   "name": "奈良県オリエンテーリング大会・パークOツアー in 関西 奈良大会",
+   "official_name": "令和8年度奈良県オリエンテーリング大会兼パークOツアーin関西2026奈良大会",
+   "category": "パークO",
+   "official_url": "https://japan-o-entry.com/event/view/2688"
+  },
+  "okayama-kenmin-yuga": {
+   "name": "岡山県民オリエンテーリング大会（由加山）",
+   "official_name": "令和8年度岡山県民オリエンテーリング大会(由加山)",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2773"
+  },
+  "hanshinna7": {
+   "name": "第7回阪神奈大会",
+   "official_name": "第7回阪神奈大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2635"
+  },
+  "iruma-taiken-2702": {
+   "name": "彩の森入間公園オリエンテーリング体験会",
+   "official_name": "彩の森入間公園オリエンテーリング体験会及び茶の里入間ロゲイニング",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2726"
+  },
+  "keiyo-olc43": {
+   "name": "第43回京葉オリエンテーリングクラブ大会",
+   "official_name": "第43回京葉オリエンテーリングクラブ大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2616"
+  },
+  "iruma-taiken-2703": {
+   "name": "彩の森入間公園オリエンテーリング体験会",
+   "official_name": "彩の森入間公園オリエンテーリング体験会及び茶の里入間ロゲイニング",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2727"
+  },
+  "kobe-univ6": {
+   "name": "第六回神大大会",
+   "official_name": "第六回神大大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2718"
+  },
+  "kasumigaura-sprint": {
+   "name": "春の霞ヶ浦総合公園スプリント",
+   "official_name": "春の霞ヶ浦総合公園スプリント",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2781"
+  },
+  "kaga2027": {
+   "name": "加賀オリエンテーリング大会2027・石川県民大会",
+   "official_name": "加賀オリエンテーリング大会2027・石川県民大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2687"
+  },
+  "shinanogawa3": {
+   "name": "第3回信濃川河川敷オリエンテーリング大会",
+   "official_name": "第3回信濃川河川敷オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2514"
+  },
+  "wakagiri11": {
+   "name": "第11回若桐杯",
+   "official_name": "第11回若桐杯",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2809"
+  },
+  "junior-champion44": {
+   "name": "第44回ジュニアチャンピオン大会",
+   "official_name": "第44回ジュニアチャンピオン大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2625"
+  },
+  "wmoc2027-public-1": {
+   "name": "WMOC2027 パブリックレース Day1（香美町）",
+   "official_name": "WMOC Public Race Day1「Kasumi Sprint」",
+   "category": "国際大会併設",
+   "official_url": "https://japan-o-entry.com/event/view/2768"
+  },
+  "wmoc2027-public-2": {
+   "name": "WMOC2027 パブリックレース Day2（養父市）",
+   "official_name": "WMOC Public Race Day2「Hachi Middle」",
+   "category": "国際大会併設",
+   "official_url": "https://japan-o-entry.com/event/view/2767"
+  },
+  "wmoc2027-public-3": {
+   "name": "WMOC2027 パブリックレース Day3（神河町）",
+   "official_name": "WMOC Public Race Day3「Mineyama Middle」",
+   "category": "国際大会併設",
+   "official_url": "https://japan-o-entry.com/event/view/2769"
+  },
+  "okinawa2027-1": {
+   "name": "沖縄オリエンテーリング大会2027 Day1",
+   "official_name": "沖縄オリエンテーリング大会2027Day1 Okinawa Orienteering competition2027 Day1",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2788"
+  },
+  "okinawa2027-2": {
+   "name": "沖縄オリエンテーリング大会2027 Day2",
+   "official_name": "沖縄オリエンテーリング大会2027Day2 Okinawa Orienteering competition2027 Day2",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2805"
+  },
+  "chanosato-iruma23": {
+   "name": "第23回茶の里いるまオリエンテーリング大会",
+   "official_name": "第23回茶の里いるまオリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2771"
+  },
+  "iwate2027-1": {
+   "name": "岩手オリエンテーリング大会2027 Day1",
+   "official_name": "岩手オリエンテーリング大会2027Day1",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2648"
+  },
+  "iwate2027-2": {
+   "name": "岩手オリエンテーリング大会2027 Day2",
+   "official_name": "岩手オリエンテーリング大会2027Day2",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2806"
+  },
+  "sugadaira2027": {
+   "name": "菅平オリエンテーリング大会2027",
+   "official_name": "菅平オリエンテーリング大会2027",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2693"
+  },
+  "tohoku-univ50": {
+   "name": "第50回東北大学オリエンテーリング大会",
+   "official_name": "第50回東北大学オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2737"
+  },
+  "jmoc16": {
+   "name": "第16回全日本オリエンテーリング大会（ミドル）",
+   "official_name": "第16回全日本オリエンテーリング大会(ミドル・ディスタンス競技部門)",
+   "category": "全日本・公認",
+   "official_url": "https://japan-o-entry.com/event/view/2572"
+  },
+  "joc54": {
+   "name": "第54回全日本オリエンテーリング大会（ロング）",
+   "official_name": "第54回全日本オリエンテーリング大会(ロング・ディスタンス競技部門)",
+   "category": "全日本・公認",
+   "official_url": "https://japan-o-entry.com/event/view/2573"
+  },
+  "aso2028-middle": {
+   "name": "阿蘇オリエンテーリング大会（ミドル）",
+   "official_name": "阿蘇オリエンテーリング大会（ミドル・ディスタンス競技）",
+   "category": "全日本・公認",
+   "official_url": "https://japan-o-entry.com/event/view/2479"
+  },
+  "aso2028-long": {
+   "name": "阿蘇オリエンテーリング大会（ロング）",
+   "official_name": "阿蘇オリエンテーリング大会（ロング・ディスタンス競技）",
+   "category": "全日本・公認",
+   "official_url": "https://japan-o-entry.com/event/view/2480"
+  }
+ },
+ "venues": [
+  {
+   "id": "arakogawa-park",
+   "name": "荒子川公園",
+   "region": "愛知",
+   "area": "愛知県名古屋市"
+  },
+  {
+   "id": "aso",
+   "name": "阿蘇市",
+   "region": "熊本",
+   "area": "熊本県阿蘇市"
+  },
+  {
+   "id": "chichibu-naganeone",
+   "name": "秩父長尾根丘陵",
+   "region": "埼玉",
+   "area": "埼玉県"
+  },
+  {
+   "id": "fuefukigawa-park",
+   "name": "笛吹川フルーツ公園",
+   "region": "山梨",
+   "area": "山梨県山梨市"
+  },
+  {
+   "id": "fukuroi",
+   "name": "袋井市",
+   "region": "静岡",
+   "area": "静岡県袋井市"
+  },
+  {
+   "id": "futatabi-park",
+   "name": "再度公園",
+   "region": "兵庫",
+   "area": "兵庫県神戸市"
+  },
+  {
+   "id": "hanno-akane",
+   "name": "赤根",
+   "region": "埼玉",
+   "area": "埼玉県飯能市"
+  },
+  {
+   "id": "honmoku-park",
+   "name": "本牧山頂公園",
+   "region": "神奈川",
+   "area": "神奈川県横浜市"
+  },
+  {
+   "id": "inabe-hokusei",
+   "name": "いなべ市北勢町",
+   "region": "三重",
+   "area": "三重県いなべ市"
+  },
+  {
+   "id": "iruma",
+   "name": "彩の森入間公園",
+   "region": "埼玉",
+   "area": "埼玉県入間市"
+  },
+  {
+   "id": "kaga-coast",
+   "name": "加賀海岸",
+   "region": "石川",
+   "area": "石川県加賀市"
+  },
+  {
+   "id": "kaiyohaku-east",
+   "name": "海洋博公園（東）",
+   "region": "沖縄",
+   "area": "沖縄県本部町"
+  },
+  {
+   "id": "kaiyohaku-west",
+   "name": "海洋博公園（西）",
+   "region": "沖縄",
+   "area": "沖縄県本部町"
+  },
+  {
+   "id": "kami-kasumi",
+   "name": "香美町（Kasumi）",
+   "region": "兵庫",
+   "area": "兵庫県香美町"
+  },
+  {
+   "id": "kamikawa-mineyama",
+   "name": "神河町（Mineyama）",
+   "region": "兵庫",
+   "area": "兵庫県神河町"
+  },
+  {
+   "id": "kasumigaura-park",
+   "name": "霞ヶ浦総合公園",
+   "region": "茨城",
+   "area": "茨城県土浦市"
+  },
+  {
+   "id": "kawaragawa-park",
+   "name": "川原川公園",
+   "region": "岩手",
+   "area": "岩手県陸前高田市"
+  },
+  {
+   "id": "koga-kubo-park",
+   "name": "古河公方公園",
+   "region": "埼玉",
+   "area": "埼玉県"
+  },
+  {
+   "id": "kouroudai-park",
+   "name": "高炉台公園",
+   "region": "福岡",
+   "area": "福岡県"
+  },
+  {
+   "id": "kurashiki-yuga",
+   "name": "由加山（倉敷市自然の家）",
+   "region": "岡山",
+   "area": "岡山県倉敷市"
+  },
+  {
+   "id": "minamiashigara-21seiki",
+   "name": "21世紀の森",
+   "region": "神奈川",
+   "area": "神奈川県南足柄市"
+  },
+  {
+   "id": "nagaoka",
+   "name": "信濃川河川敷（長岡市）",
+   "region": "新潟",
+   "area": "新潟県長岡市"
+  },
+  {
+   "id": "nanakunitoge",
+   "name": "七国峠",
+   "region": "埼玉",
+   "area": "埼玉県"
+  },
+  {
+   "id": "nishio",
+   "name": "西尾市",
+   "region": "愛知",
+   "area": "愛知県西尾市"
+  },
+  {
+   "id": "nomikane-park",
+   "name": "野見金公園",
+   "region": "千葉",
+   "area": "千葉県長南町"
+  },
+  {
+   "id": "noroyama",
+   "name": "野呂山周辺",
+   "region": "広島",
+   "area": "広島県"
+  },
+  {
+   "id": "okuboyama",
+   "name": "大窪山牧場跡地",
+   "region": "岩手",
+   "area": "岩手県大船渡市"
+  },
+  {
+   "id": "rinku-park",
+   "name": "りんくう公園",
+   "region": "大阪",
+   "area": "大阪府泉佐野市"
+  },
+  {
+   "id": "sendai-iwakiri",
+   "name": "岩切",
+   "region": "宮城",
+   "area": "宮城県仙台市"
+  },
+  {
+   "id": "shioya-kumanoki",
+   "name": "塩谷熊ノ木",
+   "region": "栃木",
+   "area": "栃木県塩谷郡塩谷町"
+  },
+  {
+   "id": "shiso-haga",
+   "name": "宍粟波賀",
+   "region": "兵庫",
+   "area": "兵庫県"
+  },
+  {
+   "id": "sugadaira",
+   "name": "菅平高原",
+   "region": "長野",
+   "area": "長野県"
+  },
+  {
+   "id": "takatsuka-park",
+   "name": "高塚公園",
+   "region": "兵庫",
+   "area": "兵庫県神戸市西区"
+  },
+  {
+   "id": "toneri-park",
+   "name": "舎人公園",
+   "region": "東京",
+   "area": "東京都"
+  },
+  {
+   "id": "tsukuba-univ",
+   "name": "筑波大学キャンパス",
+   "region": "茨城",
+   "area": "茨城県"
+  },
+  {
+   "id": "uminomori-park",
+   "name": "海の森公園",
+   "region": "東京",
+   "area": "東京都"
+  },
+  {
+   "id": "unetoge",
+   "name": "宇根峠〜紫桜の丘",
+   "region": "埼玉",
+   "area": "埼玉県"
+  },
+  {
+   "id": "yabu-hachi",
+   "name": "養父市（Hachi-Kogen）",
+   "region": "兵庫",
+   "area": "兵庫県養父市"
+  },
+  {
+   "id": "yaita",
+   "name": "矢板地区",
+   "region": "栃木",
+   "area": "栃木県"
+  },
+  {
+   "id": "yamato-minzoku-park",
+   "name": "大和民俗公園",
+   "region": "奈良",
+   "area": "奈良県大和郡山市"
+  }
+ ],
+ "teams": [],
+ "leagues": [],
+ "events": [
+  {
+   "id": "miespo2026",
+   "series": "miespo2026",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "三重",
+   "venue_id": "inabe-hokusei",
+   "date": "2026-12-06",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2574"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は三重県オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "tomin-sporec38",
+   "series": "tomin-sporec38",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "東京",
+   "venue_id": "toneri-park",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2660"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は東京都オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "iruma-taiken-2612",
+   "series": "iruma-taiken-2612",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "埼玉",
+   "venue_id": "iruma",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2724"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "入間市オリエンテーリングクラブが開く体験会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "申込ページの正式名は体験会と茶の里入間ロゲイニングの併催。ここではオリエンテーリング体験会として掲載。"
+  },
+  {
+   "id": "nishio-yatsuomote",
+   "series": "nishio-yatsuomote",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "愛知",
+   "venue_id": "nishio",
+   "date": "2026-12-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2615"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://home1.catvmics.ne.jp/~ono511/senior.htm"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催はあいちシニアオリエンテーリング愛好会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "azao13",
+   "series": "azao13",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "栃木",
+   "venue_id": "shioya-kumanoki",
+   "date": "2026-12-26",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2389"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催はあざおOLC。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "kosc2026",
+   "series": "kosc2026",
+   "category": "一般大会",
+   "round": "スプリント",
+   "region": "茨城",
+   "venue_id": "tsukuba-univ",
+   "date": "2026-12-27",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2631"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://kosc.pages.dev/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は筑波大学体育会オリエンテーリング部。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "nagoya-parko",
+   "series": "nagoya-parko",
+   "category": "パークO",
+   "round": "パークO",
+   "region": "愛知",
+   "venue_id": "arakogawa-park",
+   "date": "2026-12-27",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2685"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://tsurumaiolc.com/%e5%a4%a7%e4%bc%9a%e3%81%ae%e3%83%9a%e3%83%bc%e3%82%b8/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "公園で行うパークオリエンテーリング。主催はつるまいオリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "kola-shinshun42",
+   "series": "kola-shinshun42",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "大阪",
+   "venue_id": "rinku-park",
+   "date": "2027-01-09",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2393"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は岸和田オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "waseda-oc50",
+   "series": "waseda-oc50",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "埼玉",
+   "venue_id": "hanno-akane",
+   "date": "2027-01-10",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2085"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は早大OC寿会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "iruma-taiken-2701",
+   "series": "iruma-taiken-2701",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "埼玉",
+   "venue_id": "iruma",
+   "date": "2027-01-16",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2725"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "入間市オリエンテーリングクラブが開く体験会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "申込ページの正式名は体験会と茶の里入間ロゲイニングの併催。ここではオリエンテーリング体験会として掲載。"
+  },
+  {
+   "id": "parko-kansai-hyogo",
+   "series": "parko-kansai-hyogo",
+   "category": "パークO",
+   "round": "パークO",
+   "region": "兵庫",
+   "venue_id": "takatsuka-park",
+   "date": "2027-01-17",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2754"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "公園で行うパークオリエンテーリング。主催は兵庫県オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "shizuoka-sporec33",
+   "series": "shizuoka-sporec33",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "静岡",
+   "venue_id": "fukuroi",
+   "date": "2027-01-17",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2804"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://hamamatsuolc.raindrop.jp/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は静岡県レクリエーション協会・静岡県オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "wanderers-honmoku",
+   "series": "wanderers-honmoku",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "神奈川",
+   "venue_id": "honmoku-park",
+   "date": "2027-01-23",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2753"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催はオリエンテーリングクラブ ワンダラーズ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "sans-souci45",
+   "series": "sans-souci45",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "神奈川",
+   "venue_id": "minamiashigara-21seiki",
+   "date": "2027-01-24",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2423"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://sans-souci.jpn.org/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催はオリエンテーリングクラブ サン・スーシ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "kitakyushu-mini",
+   "series": "kitakyushu-mini",
+   "category": "体験会・練習会",
+   "round": "フットO",
+   "region": "福岡",
+   "venue_id": "kouroudai-park",
+   "date": "2027-01-24",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2813"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "北九州市オリエンテーリング協会が開く練習会・小さな大会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "iruma-olc-winter",
+   "series": "iruma-olc-winter",
+   "category": "体験会・練習会",
+   "round": "練習会",
+   "region": "栃木",
+   "venue_id": "yaita",
+   "date": "2027-01-30",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2777"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "入間市OLCが開く練習会・小さな大会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "fuefukigawa-sprint",
+   "series": "fuefukigawa-sprint",
+   "category": "体験会・練習会",
+   "round": "スプリント",
+   "region": "山梨",
+   "venue_id": "fuefukigawa-park",
+   "date": "2027-01-30",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2790"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "東大OLKが開く練習会・小さな大会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ageo-olc132",
+   "series": "ageo-olc132",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "埼玉",
+   "venue_id": "koga-kubo-park",
+   "date": "2027-01-31",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2416"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は上尾オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "jsoc19",
+   "series": "jsoc19",
+   "category": "全日本・公認",
+   "round": "スプリント",
+   "region": "東京",
+   "venue_id": "uminomori-park",
+   "date": "2027-02-07",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2747"
+    },
+    {
+     "label": "日本オリエンテーリング協会 公認大会一覧",
+     "url": "https://www.orienteering.or.jp/competition_and_training/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "日本オリエンテーリング協会が主催する公認大会で、スプリント競技の全日本選手権。クラスと参加資格は要項で確認できる。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "nara-pref2026",
+   "series": "nara-pref2026",
+   "category": "パークO",
+   "round": "パークO",
+   "region": "奈良",
+   "venue_id": "yamato-minzoku-park",
+   "date": "2027-02-11",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2688"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "公園で行うパークオリエンテーリング。主催は奈良県オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "okayama-kenmin-yuga",
+   "series": "okayama-kenmin-yuga",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "岡山",
+   "venue_id": "kurashiki-yuga",
+   "date": "2027-02-14",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2773"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://okayama-pref-olc.sakura.ne.jp/site/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は岡山県オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "hanshinna7",
+   "series": "hanshinna7",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "兵庫",
+   "venue_id": "futatabi-park",
+   "date": "2027-02-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2635"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://x.com/hanshinna7_?s=11"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は第7回阪神奈大会実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "date_end": "2027-02-21"
+  },
+  {
+   "id": "iruma-taiken-2702",
+   "series": "iruma-taiken-2702",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "埼玉",
+   "venue_id": "iruma",
+   "date": "2027-02-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2726"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "入間市オリエンテーリングクラブが開く体験会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "申込ページの正式名は体験会と茶の里入間ロゲイニングの併催。ここではオリエンテーリング体験会として掲載。"
+  },
+  {
+   "id": "keiyo-olc43",
+   "series": "keiyo-olc43",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "千葉",
+   "venue_id": "nomikane-park",
+   "date": "2027-02-21",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2616"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は京葉オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "iruma-taiken-2703",
+   "series": "iruma-taiken-2703",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "埼玉",
+   "venue_id": "iruma",
+   "date": "2027-03-13",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2727"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "入間市オリエンテーリングクラブが開く体験会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "申込ページの正式名は体験会と茶の里入間ロゲイニングの併催。ここではオリエンテーリング体験会として掲載。"
+  },
+  {
+   "id": "kobe-univ6",
+   "series": "kobe-univ6",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "兵庫",
+   "venue_id": "shiso-haga",
+   "date": "2027-03-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2718"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は神戸大学オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "kasumigaura-sprint",
+   "series": "kasumigaura-sprint",
+   "category": "一般大会",
+   "round": "スプリント",
+   "region": "茨城",
+   "venue_id": "kasumigaura-park",
+   "date": "2027-03-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2781"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催はときわ走林会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "kaga2027",
+   "series": "kaga2027",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "石川",
+   "venue_id": "kaga-coast",
+   "date": "2027-03-21",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2687"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は加賀オリエンテーリング大会実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "date_end": "2027-03-22"
+  },
+  {
+   "id": "shinanogawa3",
+   "series": "shinanogawa3",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "新潟",
+   "venue_id": "nagaoka",
+   "date": "2027-03-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2514"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は長岡オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "wakagiri11",
+   "series": "wakagiri11",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "埼玉",
+   "venue_id": "chichibu-naganeone",
+   "date": "2027-03-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2809"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は筑波大学オリエンテーリング部。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "junior-champion44",
+   "series": "junior-champion44",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "埼玉",
+   "venue_id": "nanakunitoge",
+   "date": "2027-04-18",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2625"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://tamaol.jp"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は多摩オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "wmoc2027-public-1",
+   "series": "wmoc2027-public-1",
+   "category": "国際大会併設",
+   "round": "スプリント",
+   "region": "兵庫",
+   "venue_id": "kami-kasumi",
+   "date": "2027-05-23",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2768"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://wmoc2027.jp/joint_events/public_race/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "WMOC2027（ワールドマスターズ・オリエンテーリング選手権）に併設して開かれるパブリックレース。WMOC本体は35歳以上が対象で、パブリックレースは選手に同伴する家族などに向けて開かれる。主催はJOA-WMG実行委員会。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "wmoc2027-public-2",
+   "series": "wmoc2027-public-2",
+   "category": "国際大会併設",
+   "round": "ミドル",
+   "region": "兵庫",
+   "venue_id": "yabu-hachi",
+   "date": "2027-05-24",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2767"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://wmoc2027.jp/joint_events/public_race/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "WMOC2027（ワールドマスターズ・オリエンテーリング選手権）に併設して開かれるパブリックレース。WMOC本体は35歳以上が対象で、パブリックレースは選手に同伴する家族などに向けて開かれる。主催はJOA-WMG実行委員会。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "wmoc2027-public-3",
+   "series": "wmoc2027-public-3",
+   "category": "国際大会併設",
+   "round": "ミドル",
+   "region": "兵庫",
+   "venue_id": "kamikawa-mineyama",
+   "date": "2027-05-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2769"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://wmoc2027.jp/joint_events/public_race/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "WMOC2027（ワールドマスターズ・オリエンテーリング選手権）に併設して開かれるパブリックレース。WMOC本体は35歳以上が対象で、パブリックレースは選手に同伴する家族などに向けて開かれる。主催はJOA-WMG実行委員会。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "okinawa2027-1",
+   "series": "okinawa2027-1",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "沖縄",
+   "venue_id": "kaiyohaku-west",
+   "date": "2027-05-29",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2788"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は沖縄オリエンテーリング大会2027実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "okinawa2027-2",
+   "series": "okinawa2027-2",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "沖縄",
+   "venue_id": "kaiyohaku-east",
+   "date": "2027-05-30",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2805"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は沖縄オリエンテーリング大会2027実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "chanosato-iruma23",
+   "series": "chanosato-iruma23",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "埼玉",
+   "venue_id": "unetoge",
+   "date": "2027-06-06",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2771"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は入間市オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "iwate2027-1",
+   "series": "iwate2027-1",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "岩手",
+   "venue_id": "kawaragawa-park",
+   "date": "2027-07-17",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2648"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は岩手オリエンテーリング大会実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "iwate2027-2",
+   "series": "iwate2027-2",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "岩手",
+   "venue_id": "okuboyama",
+   "date": "2027-07-18",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2806"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は岩手オリエンテーリング大会実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "sugadaira2027",
+   "series": "sugadaira2027",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "長野",
+   "venue_id": "sugadaira",
+   "date": "2027-08-21",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2693"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は菅平オリエンテーリング大会実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "date_end": "2027-08-22"
+  },
+  {
+   "id": "tohoku-univ50",
+   "series": "tohoku-univ50",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "宮城",
+   "venue_id": "sendai-iwakiri",
+   "date": "2027-09-19",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2737"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "主催は東北大学学友会オリエンテーリング部。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "jmoc16",
+   "series": "jmoc16",
+   "category": "全日本・公認",
+   "round": "ミドル",
+   "region": "広島",
+   "venue_id": "noroyama",
+   "date": "2027-10-10",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2572"
+    },
+    {
+     "label": "日本オリエンテーリング協会 公認大会一覧",
+     "url": "https://www.orienteering.or.jp/competition_and_training/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "日本オリエンテーリング協会の公認大会。主催は日本オリエンテーリング協会・広島県オリエンテーリング協会。クラスと参加資格は要項で確認できる。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "joc54",
+   "series": "joc54",
+   "category": "全日本・公認",
+   "round": "ロング",
+   "region": "広島",
+   "venue_id": "noroyama",
+   "date": "2027-10-11",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2573"
+    },
+    {
+     "label": "日本オリエンテーリング協会 公認大会一覧",
+     "url": "https://www.orienteering.or.jp/competition_and_training/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "日本オリエンテーリング協会の公認大会。主催は日本オリエンテーリング協会・広島県オリエンテーリング協会。クラスと参加資格は要項で確認できる。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "aso2028-middle",
+   "series": "aso2028-middle",
+   "category": "全日本・公認",
+   "round": "ミドル",
+   "region": "熊本",
+   "venue_id": "aso",
+   "date": "2028-04-22",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2479"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://aso-orienteering-1.jimdosite.com/"
+    },
+    {
+     "label": "日本オリエンテーリング協会 公認大会一覧",
+     "url": "https://www.orienteering.or.jp/competition_and_training/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "日本オリエンテーリング協会の公認大会。主催は阿蘇オリエンテーリング大会実行委員会。クラスと参加資格は要項で確認できる。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "aso2028-long",
+   "series": "aso2028-long",
+   "category": "全日本・公認",
+   "round": "ロング",
+   "region": "熊本",
+   "venue_id": "aso",
+   "date": "2028-04-23",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2480"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://aso-orienteering-1.jimdosite.com/"
+    },
+    {
+     "label": "日本オリエンテーリング協会 公認大会一覧",
+     "url": "https://www.orienteering.or.jp/competition_and_training/"
+    }
+   ],
+   "checked_at": "2026-11-30",
+   "summary": "日本オリエンテーリング協会の公認大会。主催は阿蘇オリエンテーリング大会実行委員会。クラスと参加資格は要項で確認できる。",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ]
+  }
+ ]
+}
