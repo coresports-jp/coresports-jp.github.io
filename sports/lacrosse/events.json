@@ -2615,6 +2615,10 @@
           "teams": [
             "kawasaki-falcons",
             "acl"
+          ],
+          "score": [
+            13,
+            4
           ]
         },
         {
@@ -2624,6 +2628,10 @@
           "teams": [
             "mistral",
             "nlc-scherzo"
+          ],
+          "score": [
+            9,
+            6
           ]
         }
       ],
@@ -2652,11 +2660,15 @@
           "url": "https://www.lacrosse.gr.jp/news/63881/"
         }
       ],
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-11-30",
       "history": [
         {
           "date": "2026-11-28",
           "change": "初回掲載"
+        },
+        {
+          "date": "2026-11-30",
+          "change": "試合結果を追加（公式の大会ページ）"
         }
       ]
     },
@@ -2678,6 +2690,10 @@
           "teams": [
             "kwansei-gakuin-u",
             "kyoto-sangyo-u"
+          ],
+          "score": [
+            13,
+            4
           ]
         },
         {
@@ -2687,6 +2703,10 @@
           "teams": [
             "kwansei-gakuin-u",
             "waseda-u"
+          ],
+          "score": [
+            4,
+            10
           ]
         }
       ],
@@ -2715,11 +2735,15 @@
           "url": "https://www.lacrosse.gr.jp/national/62684/"
         }
       ],
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-11-30",
       "history": [
         {
           "date": "2026-11-28",
           "change": "初回掲載（旧版から引き継ぎ、開始時刻・対戦・チケット・配信を追加）"
+        },
+        {
+          "date": "2026-11-30",
+          "change": "試合結果を追加（公式の大会ページ）"
         }
       ]
     },
@@ -2737,12 +2761,20 @@
         {
           "division": "男子",
           "start": "11:00",
-          "matchup": "GRIZZLIES vs 11月28日 京都会場の勝者"
+          "matchup": "GRIZZLIES vs KAWASAKI FALCONS",
+          "teams": [
+            "grizzlies",
+            "kawasaki-falcons"
+          ]
         },
         {
           "division": "女子",
           "start": "14:00",
-          "matchup": "NeO vs 11月28日 京都会場の勝者"
+          "matchup": "NeO vs MISTRAL",
+          "teams": [
+            "neo",
+            "mistral"
+          ]
         }
       ],
       "tickets": {
@@ -2766,11 +2798,15 @@
           "url": "https://www.lacrosse.gr.jp/national/62875/"
         }
       ],
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-11-30",
       "history": [
         {
           "date": "2026-11-28",
           "change": "初回掲載（旧版から引き継ぎ、開始時刻・対戦・チケット・配信を追加）"
+        },
+        {
+          "date": "2026-11-30",
+          "change": "準決勝の結果を受けて決勝の対戦を更新（公式の大会ページ）"
         }
       ],
       "review_notes": "大会概要の会場数（全国5会場）と会場表（福岡・京都・東京）、全国大会一覧の「大阪」表記が一致しない。会場表の記載を採用。"
@@ -2843,12 +2879,12 @@
         {
           "division": "女子",
           "start": "11:00",
-          "matchup": "東京会場の勝者 vs 京都会場の勝者"
+          "matchup": "東京会場の勝者 vs 関西学院大学"
         },
         {
           "division": "男子",
           "start": "15:00",
-          "matchup": "東京会場の勝者 vs 京都会場の勝者"
+          "matchup": "東京会場の勝者 vs 早稲田大学"
         }
       ],
       "tickets": {
@@ -2868,11 +2904,15 @@
           "url": "https://www.lacrosse.gr.jp/national/62684/"
         }
       ],
-      "checked_at": "2026-11-28",
+      "checked_at": "2026-11-30",
       "history": [
         {
           "date": "2026-11-28",
           "change": "初回掲載（旧版から引き継ぎ、開始時刻・チケットを追加）"
+        },
+        {
+          "date": "2026-11-30",
+          "change": "京都会場の準決勝の結果を反映（公式の大会ページ）"
         }
       ]
     },

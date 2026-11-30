@@ -51,7 +51,178 @@ def tracking_tags(site):
     return "\n".join(out)
 
 
-def main():
+# ---------- 入口のトップ・全競技の一覧に差し込むブロック（各競技が書き出した dist/_feeds/<slug>.json から作る） ----------
+
+WEEKDAYS = "月火水木金土日"
+e = html.escape
+
+
+def load_feeds(site):
+    """portal/site.json の sports の順で、各競技の要約を読む（この回のビルドに含まれない競技は飛ばす）。"""
+    feeds = []
+    for s in site.get("sports", []):
+        f = DIST / "_feeds" / ("%s.json" % s["path"].strip("/"))
+        if f.exists():
+            feeds.append(json.loads(f.read_text(encoding="utf-8")))
+    return feeds
+
+
+def weekend_range(today):
+    """直近の週末（土・日）。土日なら今日を含む週末。"""
+    import datetime as dt
+    wd = today.weekday()   # 月=0 … 日=6
+    if wd == 6:
+        return today, today
+    sat = today + dt.timedelta(days=(5 - wd))
+    return sat, sat + dt.timedelta(days=1)
+
+
+def all_events(feeds):
+    out = []
+    for f in feeds:
+        for ev in f["events"]:
+            out.append(dict(ev, sport=f["sport_name"], slug=f["slug"]))
+    out.sort(key=lambda ev: (ev["date"], ev["slug"], ev["id"]))
+    return out
+
+
+def fmt_md(d):
+    import datetime as dt
+    x = dt.date.fromisoformat(d)
+    return "%d.%02d" % (x.month, x.day), WEEKDAYS[x.weekday()]
+
+
+def event_row(ev, root):
+    md, wd = fmt_md(ev["date"])
+    end = ""
+    if ev.get("date_end") and ev["date_end"] != ev["date"]:
+        end = "–" + fmt_md(ev["date_end"])[0].split(".")[1] if ev["date_end"][:7] == ev["date"][:7] else "–" + fmt_md(ev["date_end"])[0]
+    chips = '<span class="chip chip-sport">%s</span><span class="chip chip-kind">%s</span>' % (e(ev["sport"]), e(ev["kind"]))
+    if ev.get("beginner"):
+        chips += '<span class="chip chip-beginner">初心者歓迎</span>'
+    if ev["status"] == "postponed":
+        chips += '<span class="chip chip-warn">延期</span>'
+    return ('<li class="ev-row" data-sport="%s"%s><a href="%s%s/events/%s/" data-track="click_related_content" data-sport="%s">'
+            '<time datetime="%s"><b>%s%s</b><small>%s</small></time><span class="ev-main"><span class="ev-chips">%s</span>'
+            '<span class="ev-title">%s</span><span class="ev-meta">%s ・ %s</span></span></a></li>') % (
+        e(ev["slug"]), ' data-beginner="1"' if ev.get("beginner") else "", root, ev["slug"], ev["id"], e(ev["slug"]),
+        ev["date"], md, end, wd, chips, e(ev["title"]), e(ev["region"]), e(ev["category"]))
+
+
+def block_weekend(feeds, today, root):
+    """今週末の大会・体験会。少ないとき（3件未満）は、その後の予定で6件まで補う。"""
+    sat, sun = weekend_range(today)
+    evs = [ev for ev in all_events(feeds) if ev["date"] <= sun.isoformat() and (ev.get("date_end") or ev["date"]) >= sat.isoformat()]
+    title = "今週末のスポーツ"
+    sub = "%d月%d日（土）・%d日（日）" % (sat.month, sat.day, sun.day) if sat != sun else "%d月%d日（日）" % (sun.month, sun.day)
+    rows = "".join(event_row(ev, root) for ev in evs[:8])
+    more = ""
+    if len(evs) < 3:
+        later = [ev for ev in all_events(feeds) if ev["date"] > sun.isoformat()][:6 - len(evs)]
+        if later:
+            more = '<h3 class="ev-sub">その後の予定</h3><ul class="ev-list">%s</ul>' % "".join(event_row(ev, root) for ev in later)
+    if not rows and not more:
+        return ""
+    body = ('<ul class="ev-list">%s</ul>' % rows) if rows else '<p class="note">今週末に開催の大会・体験会は、いま掲載していません。</p>'
+    return """<section class="block" id="weekend"><div class="wrap">
+  <div class="block-head"><div><p class="eyebrow">( THIS WEEKEND )</p><h2>%s<span>%s</span></h2></div><a class="pill" href="%sevents/">すべての大会・イベント</a></div>
+  %s%s
+</div></section>""" % (title, sub, root, body, more)
+
+
+def block_sports(feeds, root):
+    cards = []
+    for f in feeds:
+        nxt = next(iter(f["events"]), None)
+        nxt_html = ('<a class="sc-next" href="%s%s/events/%s/"><small>次の%s</small>%s<span>%s（%s）・%s</span></a>' % (
+            root, f["slug"], nxt["id"], e(nxt["kind"]), e(nxt["title"]), fmt_md(nxt["date"])[0], fmt_md(nxt["date"])[1], e(nxt["region"]))) if nxt else ""
+        credit = ('<small class="img-credit">%s</small>' % e(f["image_credit"])) if f.get("image_credit") else ""
+        cards.append("""<article class="card">
+  <a class="cover" href="%s%s/" data-track="select_sport" data-sport="%s"><img src="%sstatic/%s.jpg" alt="" loading="lazy" width="640" height="400"><b>%s</b>%s</a>
+  <div class="body">
+    %s<h3><a href="%s%s/" data-track="select_sport" data-sport="%s">%s</a></h3>
+    <p>%s</p>
+    %s
+    <p class="sc-links"><a href="%s%s/calendar/">%s</a><a href="%s%s/guide/">%s</a></p>
+  </div>
+</article>""" % (root, f["slug"], e(f["slug"]), root, f["slug"], e(f["sport_en"]), credit,
+                 ('<p class="sc-theme">%s</p>' % e(f["theme"])) if f.get("theme") else "", root, f["slug"], e(f["slug"]), e(f["title"]),
+                 e(f["pitch"]), nxt_html, root, f["slug"], e(f["calendar_title"]), root, f["slug"], e(f["guide_title"])))
+    return "\n".join(cards)
+
+
+def article_cards(feeds, root, limit=None):
+    arts = []
+    for f in feeds:
+        for a in f["articles"]:
+            arts.append(dict(a, sport=f["sport_name"], slug_sport=f["slug"]))
+    arts.sort(key=lambda a: (a["date"], a["slug"]), reverse=True)
+    arts = arts[:limit] if limit else arts
+    return "".join("""<article class="post">
+  <a class="post-cover" href="%s%s/notes/%s/" tabindex="-1" aria-hidden="true"><img src="%s%s/%s" alt="" loading="lazy" width="640" height="400">%s</a>
+  <div class="post-body"><p class="post-meta"><span class="chip chip-sport">%s</span><span>%s</span><time datetime="%s">%s</time></p>
+  <h3><a href="%s%s/notes/%s/" data-track="click_related_content">%s</a></h3><p>%s</p></div>
+</article>""" % (root, a["slug_sport"], a["slug"], root, a["slug_sport"], e(a["cover"]),
+                 ('<small class="img-credit">%s</small>' % e(a["credit"])) if a.get("credit") else "", e(a["sport"]), e(a["label"]), a["date"],
+                 "%d.%02d.%02d" % tuple(int(x) for x in a["date"].split("-")), root, a["slug_sport"], a["slug"], e(a["title"]), e(a["summary"]))
+                   for a in arts), len(arts)
+
+
+def block_latest(feeds, root):
+    cards, n = article_cards(feeds, root, limit=6)
+    if not n:
+        return ""
+    return """<section class="block block-paper" id="latest"><div class="wrap">
+  <div class="block-head"><div><p class="eyebrow">( LATEST )</p><h2>新着記事<span>全競技の記事から</span></h2></div><a class="pill" href="%sarticles/">すべての記事</a></div>
+  <div class="posts">%s</div>
+</div></section>""" % (root, cards)
+
+
+def block_community(root):
+    """みんなの投稿。承認・公開した投稿が一定数たまるまでは出さない（投稿の受付は準備中。下の「情報掲載」で募集する）。"""
+    return ""
+
+
+def block_first_step(feeds, root):
+    items = "".join('<a class="fs" href="%s%s/guide/"><b>%s</b><span>%s</span><small>%s</small></a>' % (
+        root, f["slug"], e(f["sport_name"]), e(f["guide_title"]), e(f["guide_description"])) for f in feeds)
+    return items
+
+
+def block_all_events(feeds, root):
+    evs = all_events(feeds)
+    if not evs:
+        return '<p class="note">開催予定の大会・イベントは、いま掲載していません。</p>'
+    buttons = '<button type="button" data-sport-filter="" aria-pressed="true">すべて</button>' + "".join(
+        '<button type="button" data-sport-filter="%s" aria-pressed="false">%s</button>' % (e(f["slug"]), e(f["sport_name"])) for f in feeds if f["events"])
+    beg = '<label class="check"><input type="checkbox" id="only-beginner"> 初心者歓迎のみ</label>' if any(ev.get("beginner") for ev in evs) else ""
+    months, rows = [], []
+    for ev in evs:
+        m = ev["date"][:7]
+        if m not in months:
+            months.append(m)
+            rows.append('<li class="ev-month" data-month="%s">%d年%d月</li>' % (m, int(m[:4]), int(m[5:])))
+        rows.append(event_row(ev, root))
+    return """<div class="filter-bar" role="group" aria-label="競技で絞り込む">%s%s</div>
+<p class="count" id="ev-count" aria-live="polite">%d件</p>
+<ul class="ev-list" id="all-events">%s</ul>""" % (buttons, beg, len(evs), "".join(rows))
+
+
+def block_all_articles(feeds, root):
+    cards, n = article_cards(feeds, root)
+    return ('<div class="posts">%s</div>' % cards) if n else '<p class="note">記事は準備中です。</p>'
+
+
+def dynamic_blocks(site, today, root):
+    feeds = load_feeds(site)
+    return {
+        "weekend": block_weekend(feeds, today, root), "sport_cards": block_sports(feeds, root), "latest": block_latest(feeds, root),
+        "community": block_community(root), "first_step": block_first_step(feeds, root),
+        "all_events": block_all_events(feeds, root), "all_articles": block_all_articles(feeds, root),
+    }
+
+
+def main(today=None):
     site = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     # お問い合わせフォームは埋め込まず、外部のフォームページへのリンクにする
@@ -66,6 +237,8 @@ def main():
         '<p>%sのページが新しいタブで開きます。</p></div>' % (html.escape(form), html.escape(site.get("contact_form_service", "外部サービス")))) if form \
         else '<p class="note">お問い合わせフォームは準備中です。</p>'
     import shutil
+    import datetime as dt
+    today_date = dt.date.fromisoformat(today) if today else dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     DIST.mkdir(exist_ok=True)
     shutil.copytree(SRC / "static", DIST / "static", dirs_exist_ok=True)
     asset_v = hashlib.sha1((SRC / "static" / "style.css").read_bytes()).hexdigest()[:8]
@@ -79,15 +252,22 @@ def main():
         slug = p.stem
         out = DIST / ("index.html" if slug == "index" else "%s/index.html" % slug)
         root = "" if slug == "index" else "../"
-        values = {"title": html.escape(title), "description": html.escape(desc), "content": body,
+        values = {"title": html.escape(title), "description": html.escape(desc), "content": body, "page": slug,
                   "canonical": site["base_url"] + ("" if slug == "index" else slug + "/"), "root": root, "asset_v": asset_v}
         values["tracking_tags"] = tracking_tags(site)
-        for k in ("about", "contact"):
+        for k in ("about", "contact", "events", "articles", "submit"):
             values["nav_" + k] = ' aria-current="page"' if slug == k else ""
+        values["asset_js"] = hashlib.sha1((SRC / "static" / "portal.js").read_bytes()).hexdigest()[:8]
         out_html = layout
         for k, v in values.items():
             out_html = out_html.replace("{{%s}}" % k, v)
         out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"])
+        if "{{block:" in out_html:
+            blocks = dynamic_blocks(site, today_date, root)
+            out_html = re.sub(r"\{\{block:(\w+)\}\}", lambda m: blocks[m.group(1)], out_html)
+        sw = "".join('<li><a href="%s%s" data-track="select_sport" data-sport="%s">%s</a></li>' % (root, s["path"], html.escape(s["path"].strip("/")), html.escape(s["name"])) for s in site["sports"])
+        out_html = out_html.replace("{{sport_menu}}", sw).replace("{{sport_menu_flat}}", "".join(
+            '<a href="%s%s">%s</a>' % (root, s["path"], html.escape(s["name"])) for s in site["sports"]))
         for k, v in site.items():
             if isinstance(v, str):
                 out_html = out_html.replace("{{%s}}" % k, html.escape(v))
@@ -97,6 +277,7 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(out_html, encoding="utf-8")
         print("生成: %s" % out.relative_to(ROOT))
+    shutil.rmtree(DIST / "_feeds", ignore_errors=True)   # 各競技の要約は入口の生成にだけ使う（公開しない）
 
 
 if __name__ == "__main__":

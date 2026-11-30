@@ -11,6 +11,7 @@
 <meta property="og:description" content="{{description}}">
 <meta property="og:type" content="{{og_type}}">
 <meta property="og:site_name" content="{{site_title}}">
+<meta property="og:locale" content="ja_JP">
 {{canonical}}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap">
@@ -23,10 +24,11 @@
 <header class="site-header">
   <div class="nav">
     <a class="logo" href="{{root}}" aria-label="{{site_title}}">{{brand}}<i>.</i><span class="logo-sport">{{sport_name}}</span></a>
+    {{sport_switch}}
     <nav aria-label="メインメニュー">
 {{nav_links}}
     </nav>
-    <a class="nav-cta" href="{{root}}calendar/">{{nav_cta}}</a>
+    <a class="nav-cta" href="{{root}}{{nav_cta_href}}">{{nav_cta}}</a>
   </div>
 </header>
 <nav class="tabbar" aria-label="メニュー（スマートフォン）">
@@ -38,9 +40,10 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="ft-grid">
-      <p>{{site_title}} は、{{site_purpose}}のための独立系メディア「{{brand}}」のサイトです。{{governing_body}}などの主催者とは関係ありません。掲載内容は編集部が公式発表を確認したもので、試合時間・チケット・日程変更は主催者の公式案内を優先してください。</p>
+      <p>{{site_title}} は、{{site_purpose}}のための独立系メディア「{{brand}}」のサイトです。{{governing_body}}などの主催者とは関係ありません。掲載内容は編集部が公式発表を確認したもので、日程・申込・チケット・変更は主催者の公式案内を優先してください。</p>
       <nav aria-label="フッターメニュー">{{footer_links}}</nav>
     </div>
+    <p class="ft-join"><a href="{{org_url}}submit/" data-track="click_submit_content">大会・チーム・施設の情報掲載について</a></p>
     <nav class="ft-policy" aria-label="サイトについて"><a href="{{org_url}}">{{brand}} トップ</a><a href="{{org_url}}about/">運営者情報</a><a href="{{org_url}}editorial/">編集方針・AIの利用</a><a href="{{org_url}}ads/">広告掲載ポリシー</a><a href="{{org_url}}privacy/">プライバシーポリシー</a><a href="{{org_url}}disclaimer/">免責事項・著作権</a><a href="{{org_url}}contact/">お問い合わせ</a></nav>
     <p class="fine">運営：{{operator}}。日付・時刻は日本時間です。サイト内の写真は画像生成AIで作ったイメージで、実際の試合・選手・会場ではありません。最終ビルド {{build_date}}</p>
     <p class="ft-wordmark" aria-hidden="true">{{brand}}<i>.</i></p>

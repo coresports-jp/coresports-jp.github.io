@@ -448,6 +448,64 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 @keyframes lf-pulse{0%{box-shadow:0 0 0 0 rgba(21,32,0,.5)}100%{box-shadow:0 0 0 7px rgba(21,32,0,0)}}
 @keyframes lf-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
+
+/* ---------- 2026-11 改修：競技切り替え・初心者歓迎・情報掲載・関連する大会 ---------- */
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sport-switch{position:relative;flex:none}
+.sport-switch summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;color:#cfd5d2;font-size:13px;font-weight:700}
+.sport-switch summary::-webkit-details-marker{display:none}
+.sport-switch summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 0 0 7px}
+.sport-switch summary:hover,.sport-switch[open] summary{color:#fff;background:rgba(255,255,255,.08)}
+.sport-switch ul{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:220px;list-style:none;margin:0;padding:8px;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.sport-switch li a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#0c0f0e;text-decoration:none;font-weight:700;font-size:15px}
+.sport-switch li a:hover{background:#eef0ea;color:#0c0f0e}
+.sport-switch li a[aria-current]{background:#d4ff3f;color:#152000}
+.ticker{position:relative}
+.tk-toggle{position:absolute;z-index:2;right:8px;top:50%;transform:translateY(-50%);min-height:32px;min-width:44px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(12,15,14,.9);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tk-toggle:hover{background:#fff;color:#0c0f0e}
+.ticker.is-paused .tk-track{animation-play-state:paused!important}
+.badge-beginner{background:#dff5ec;color:#0e4f43;margin-left:4px}
+.filter-check{flex-direction:row;align-items:center;gap:8px;min-height:40px;font-weight:700;font-size:14px}
+.filter-check input{width:20px;height:20px;accent-color:var(--teal-2)}
+.filter-group.grow{flex:1 1 220px}
+.filters input[type=search]{min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding:6px 12px;font:inherit;font-size:15px;background:var(--card);color:var(--ink);width:100%}
+.region-chips{display:flex;flex-wrap:wrap;gap:10px}
+.region-chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.region-chip span{font-family:var(--display);font-weight:400;font-size:22px;color:var(--teal-2)}
+.region-chip:hover{border-color:var(--ink);color:var(--ink)}
+.region-jump{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0 0}
+.region-jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.join-card{background:var(--lime);color:var(--lime-ink);border-radius:var(--radius);padding:28px 28px 30px}
+.join-card .eyebrow{color:var(--lime-ink)}
+.join-card h2{font-size:clamp(20px,2.8vw,28px)}
+.join-card p{max-width:44em;margin:0 0 16px}
+.join-card .btn{background:#0c0f0e;color:#fff}
+.join-card .btn:hover{background:#2a302e;color:#fff}
+.mini-fixtures{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.mini-fixtures a{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.mini-fixtures a:hover{border-color:var(--ink);color:var(--ink)}
+.mini-fixtures time{grid-row:span 2;font-family:var(--display);font-size:20px;line-height:1.2;align-self:center}
+.mini-fixtures b{font-size:15px;line-height:1.4}
+.mini-fixtures span{font-size:13px;color:var(--ink-2)}
+.status-note.done{background:var(--chip);color:var(--ink)}
+.guide-link p{color:var(--ink-2);margin:0 0 12px}
+.contrib{margin-top:20px}
+.near-list li{margin:4px 0}
+.ft-join{margin:0 0 14px}
+.ft-join a{color:#d4ff3f;font-weight:700}
+@media (max-width:640px){
+  .sport-switch{position:static}
+  .sport-switch ul{position:fixed;left:10px;right:10px;top:64px;min-width:0}
+  .sport-switch summary{padding:0 6px;font-size:12px}
+  .logo-sport{margin-left:6px}
+  .tk-toggle{min-height:44px}
+  .join-card{padding:22px 20px}
+}
+@media (max-width:420px){
+  .nav-cta{display:none!important}   /* 狭い画面では下のタブから同じページに行ける */
+  .logo-sport{font-size:11px;padding:1px 5px}
+}
+
 /* ---------- dark mode ---------- */
 @media (prefers-color-scheme:dark){
   :root{--ink:#eef1ef;--ink-2:#b9c2be;--muted:#8c9692;--line:#262d2b;--paper:#0b0d0c;--card:#141917;--link:#d4ff3f;--chip:#212826;--thead:#1a201e;
@@ -470,4 +528,6 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
   .monogram{background:hsl(var(--hue) 30% 22%);color:hsl(var(--hue) 70% 82%)}
   .ad-empty{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.03) 10px 20px)}
   .big-two-tone span,.section-heading h2 span{color:#5d6662}
+  .badge-beginner{background:#123b30;color:#bdf0dc}
+  .join-card .btn{background:#0c0f0e;color:#fff}
 }

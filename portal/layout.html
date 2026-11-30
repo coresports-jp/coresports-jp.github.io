@@ -10,24 +10,34 @@
 <meta property="og:description" content="{{description}}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{brand}}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{base_url}}static/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{canonical}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap">
 <link rel="stylesheet" href="{{root}}static/style.css?v={{asset_v}}">
+<script src="{{root}}static/portal.js?v={{asset_js}}" defer></script>
 {{tracking_tags}}
 </head>
 <body>
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="{{root}}">{{brand}}<i>.</i></a>
-  <nav aria-label="メニュー"><a href="{{root}}lacrosse/">ラクロス</a><a href="{{root}}powerlifting/">パワーリフティング</a><a href="{{root}}padel/">パデル</a><a href="{{root}}orienteering/">オリエンテーリング</a><a href="{{root}}about/"{{nav_about}}>運営者情報</a><a href="{{root}}contact/"{{nav_contact}}>お問い合わせ</a></nav>
+  <a class="logo" href="{{root}}" aria-label="{{brand}} トップ">{{brand}}<i>.</i></a>
+  <nav aria-label="メインメニュー">
+    <details class="sport-switch"><summary>競技<span class="visually-hidden">を選ぶ</span></summary><ul>{{sport_menu}}</ul></details>
+    <a href="{{root}}events/"{{nav_events}}>大会・イベント</a><a href="{{root}}articles/"{{nav_articles}}>記事</a><a class="nav-join" href="{{root}}submit/"{{nav_submit}}>情報掲載</a>
+  </nav>
 </div></header>
-<main>
+<main id="main" data-page="{{page}}">
 {{content}}
 </main>
 <footer><div class="wrap">
   <nav class="policy-links" aria-label="サイトについて"><a href="{{root}}about/">運営者情報</a><a href="{{root}}editorial/">編集方針・AIの利用</a><a href="{{root}}ads/">広告掲載ポリシー</a><a href="{{root}}privacy/">プライバシーポリシー</a><a href="{{root}}disclaimer/">免責事項・著作権</a><a href="{{root}}contact/">お問い合わせ</a></nav>
-  <p>{{brand}} は各競技の主催団体とは関係のない独立系メディアです。運営：{{operator}}。試合時間・チケット・日程変更は主催者の公式案内を優先してください。サイト内の写真は画像生成AIで作ったイメージで、実際の試合・選手・会場ではありません。</p>
+  <nav class="policy-links sport-links" aria-label="競技">{{sport_menu_flat}}</nav>
+  <p>{{brand}} は、さまざまなスポーツの魅力と、そこに集う人々をつなぐ独立系スポーツメディアです。各競技の主催団体とは関係がありません。運営：{{operator}}。日程・申込・チケット・変更は主催者の公式案内を優先してください。サイト内の写真は画像生成AIで作ったイメージで、実際の試合・選手・会場ではありません。</p>
   <p class="ft" aria-hidden="true">{{brand}}<i>.</i></p>
 </div></footer>
 </body>
