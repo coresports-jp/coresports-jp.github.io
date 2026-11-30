@@ -172,3 +172,5 @@ footer p{max-width:640px;margin:0 0 8px}
   .sport-switch ul{position:absolute;left:16px;right:16px;min-width:0}
   .site-header .wrap{position:relative}
 }
+.chip-reader{background:#fde9f1;color:#8a1d4b}
+.rep .rep-by{font-weight:700;font-size:13px;margin-top:6px;color:var(--ink)}

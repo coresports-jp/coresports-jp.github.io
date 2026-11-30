@@ -48,7 +48,7 @@ def short_name(series):
 
 
 def event_title(ev, series):
-    if not TITLE_ROUND:
+    if not TITLE_ROUND or ev.get("provided_by"):   # 主催者提供の大会は、届いた名前をそのまま使う
         return short_name(series[ev["series"]])
     return "%s %s" % (short_name(series[ev["series"]]), ev["round"])
 
@@ -104,7 +104,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
         "canonical": canonical,
         "og_type": og_type,
     }
-    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "guide"):
+    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "community", "guide"):
         values["nav_" + key] = ' aria-current="page"' if nav == key else ""
     for k in ("brand", "sport_name", "sport_en", "governing_body", "org_url", "operator"):
         values[k] = e(site[k])
@@ -171,6 +171,7 @@ NAV_ITEMS = {
     "leagues": "<a href=\"{{root}}leagues/\"{{nav_leagues}}>順位</a>",
     "teams": "<a href=\"{{root}}teams/\"{{nav_teams}}>チーム</a>",
     "venues": "<a href=\"{{root}}venues/\"{{nav_venues}}>会場</a>",
+    "community": "<a href=\"{{root}}community/\"{{nav_community}}>みんなの投稿</a>",
     "guide": "<a href=\"{{root}}guide/\"{{nav_guide}}>はじめての方へ</a>"
 }
 TAB_ITEMS = {
@@ -185,8 +186,15 @@ TAB_ITEMS = {
 
 
 def menu_keys(ctx, key):
-    """メニューの項目。記事が0本のあいだは「記事」をメニューに出さない（ページ自体は残し、検索エンジンには登録しない）。"""
-    return [k for k in ctx["copy"][key] if not (k == "notes" and not ctx["articles"])]
+    """メニューの項目。記事が0本のあいだは「記事」をメニューに出さない（ページ自体は残し、検索エンジンには登録しない）。
+    読者の投稿が公開されたら、ヘッダーのメニューの「はじめての方へ」の前に「みんなの投稿」を加える。"""
+    keys = [k for k in ctx["copy"][key] if not (k == "notes" and not ctx["articles"])]
+    has_reports = any(s["type"] == "report" for s in ctx.get("submissions", []))
+    if key == "nav" and has_reports and "community" not in keys:
+        keys.insert(keys.index("guide") if "guide" in keys else len(keys), "community")
+    if not has_reports:
+        keys = [k for k in keys if k != "community"]
+    return keys
 
 
 def menus(ctx):
@@ -421,8 +429,161 @@ def fixture(ev, ctx, heading="h3"):
         status_line=status_line(ev),
         source=ext_link(official, "公式案内", "source").replace("<a ", '<a data-track="click_official_link" data-event="%s" ' % ev["id"], 1),
         beg_attr=' data-beginner="1"' if is_beginner(ev, ctx) else "",
-        beg='<span class="badge badge-beginner">初心者歓迎</span>' if is_beginner(ev, ctx) else "",
+        beg=('<span class="badge badge-beginner">初心者歓迎</span>' if is_beginner(ev, ctx) else "") + (
+            '<span class="badge badge-provided">%s</span>' % e(L.PROVIDER_LABELS[ev["provided_by"]]) if ev.get("provided_by") else ""),
     )
+
+
+# ---------- 提供情報・読者の投稿 ----------
+
+def provider_chip(provider):
+    """情報の出どころのラベル（チーム提供・施設提供・主催者提供・読者の投稿）。"""
+    return '<span class="chip chip-provided chip-%s">%s</span>' % (provider, e(L.PROVIDER_LABELS[provider]))
+
+
+def paras(text):
+    """投稿の本文を段落に（HTML はすべてエスケープ。リンクにはしない）。"""
+    return "".join("<p>%s</p>" % e(p).replace("\n", "<br>") for p in re.split(r"\n\s*\n", text.strip()) if p.strip())
+
+
+def subs_of(ctx, type_, **rel):
+    out = [s for s in ctx["submissions"] if s["type"] == type_ and all(s.get(k) == v for k, v in rel.items())]
+    return sorted(out, key=lambda s: (s["published_at"], s["submission_id"]), reverse=True)
+
+
+def yesno(v, yes="あり", no="なし"):
+    return yes if v is True else no if v is False else e(str(v))
+
+
+def profile_block(s, title):
+    """チーム・施設から提供いただいた紹介。"""
+    f = s.get("fields", {})
+    rows = []
+    for key, label in (("base_area", "活動拠点"), ("activities", "活動内容"), ("indoor", "屋内・屋外"), ("rental", "レンタル用具")):
+        if f.get(key):
+            rows.append((label, e(f[key])))
+    for key, label in (("lessons", "初心者向けレッスン"), ("trial", "体験会")):
+        if key in f:
+            rows.append((label, yesno(f[key])))
+    if "recruiting" in f:
+        rows.append(("メンバー募集", yesno(f["recruiting"], "募集中", "募集していません") + (
+            "（%s）" % ext_link(f["recruiting_url"], "募集の案内") if f.get("recruiting_url") else "")))
+    links = [ext_link(f["website"], "公式サイト")] if f.get("website") else []
+    links += [ext_link(u, re.sub(r"^https?://(www\.)?", "", u).split("/")[0]) for u in f.get("sns", [])]
+    if f.get("booking_url"):
+        links.append(ext_link(f["booking_url"], "予約ページ"))
+    if links:
+        rows.append(("リンク", " ・ ".join(links)))
+    return """<section class="provided" id="provided">
+  <h2 class="group-h">%s %s</h2>
+  <div class="prose">%s</div>
+  %s
+  <p class="fine">%s。掲載日 %s%s。内容は提供元の責任で提供されたもので、編集部が確認できた範囲で掲載しています。</p>
+</section>""" % (e(title), provider_chip(L.SUBMISSION_TYPES[s["type"]]["provider"]), paras(s["body"]),
+                 ('<dl class="detail narrow">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (e(k), v) for k, v in rows)) if rows else "",
+                 e(L.PROVIDER_LABELS[L.SUBMISSION_TYPES[s["type"]]["provider"]]), e(s["published_at"]),
+                 ("・更新日 %s" % e(s["updated_at"])) if s.get("updated_at") and s["updated_at"] != s["published_at"] else "")
+
+
+def report_card(s, ctx):
+    ev = ctx["events_by_id"].get(s.get("related_event_id"))
+    return """<article class="report-card">
+  <p class="pc-meta">%s<span class="chip">%s</span><time datetime="%s">%s</time></p>
+  <h3><a href="{{root}}community/%s/">%s</a></h3>
+  <p class="rc-by">%s%s</p>
+  <p>%s</p>
+</article>""" % (provider_chip("reader"), e(s.get("fields", {}).get("kind", "")), s["published_at"], e(L.fmt_date(s["published_at"], with_year=False)),
+                 s["submission_id"], e(s["title"]), e(s["author_display_name"]),
+                 (" ・ %s" % e(event_title(ev, ctx["series"]))) if ev else "", e(s["body"][:90] + ("…" if len(s["body"]) > 90 else "")))
+
+
+def reports_section(reports, ctx, heading="観戦・参加レポート"):
+    if not reports:
+        return ""
+    return '<section class="related" id="reports"><h2>%s</h2><div class="report-grid">%s</div><p class="fine">読者の投稿は投稿者の体験と意見で、{{site_title}} 編集部の見解ではありません。<a href="{{org_url}}submit/#report" data-track="click_submit_content">レポートを投稿する</a></p></section>' % (
+        e(heading), "".join(report_card(s, ctx) for s in reports))
+
+
+def build_community(ctx):
+    """みんなの投稿（読者の観戦・参加レポート）。公開中の投稿がなければページを作らない。"""
+    reports = subs_of(ctx, "report")
+    if not reports:
+        return
+    content = """<section class="wrap section page-head">
+  <p class="eyebrow">( COMMUNITY )</p>
+  <h1>みんなの投稿</h1>
+  <p class="lead">大会を観に行った人、出てみた人のレポートです。編集部が確認して掲載しています。</p>
+</section>
+<section class="wrap section">
+  <div class="report-grid">%s</div>
+  <p class="fine">読者の投稿は投稿者の体験と意見で、{{site_title}} 編集部の見解ではありません。掲載の基準は<a href="{{org_url}}editorial/#submissions">編集方針</a>をご覧ください。</p>
+  <p class="actions"><a class="btn" href="{{org_url}}submit/#report" data-track="click_submit_content">レポートを投稿する</a></p>
+</section>""" % "".join(report_card(s, ctx) for s in reports)
+    page("community/index.html", "みんなの投稿｜%s" % ctx["site"]["title"], content, ctx, kind="community", nav="community",
+         description="%sの観戦・参加レポート（読者の投稿）。" % ctx["site"]["sport_name"], ld=[breadcrumb_ld(ctx, [("みんなの投稿", "community/")])])
+    for s in reports:
+        ev = ctx["events_by_id"].get(s.get("related_event_id"))
+        rel = [x for x in reports if x is not s and x.get("related_event_id") == s.get("related_event_id")][:3]
+        content = """<article class="wrap section article">
+  <header class="article-head">
+    <p class="crumbs"><a href="{{root}}community/">みんなの投稿</a> / %s</p>
+    <p class="pc-meta">%s<span class="chip">%s</span></p>
+    <h1>%s</h1>
+    <p class="byline">%s ・ <time datetime="%s">%s</time> 掲載</p>
+  </header>
+  <div class="narrow article-body">
+    <div class="prose">%s</div>
+    %s
+    <aside class="ai-disclosure"><b>読者の投稿です</b><p>投稿者の体験と意見で、{{site_title}} 編集部の見解ではありません。編集部が<a href="{{org_url}}editorial/#submissions">掲載の基準</a>に沿って確認し、掲載しています。内容の修正・削除のご依頼は<a href="{{org_url}}contact/">お問い合わせ</a>から。</p></aside>
+    <div class="actions"><button type="button" class="btn btn-ghost" data-share>共有</button><a class="btn" href="{{org_url}}submit/#report" data-track="click_submit_content">レポートを投稿する</a></div>
+    %s
+  </div>
+</article>""" % (e(s.get("fields", {}).get("kind", "")), provider_chip("reader"), e(s.get("fields", {}).get("kind", "")), e(s["title"]),
+                 e(s["author_display_name"]), s["published_at"], e(L.fmt_date(s["published_at"])), paras(s["body"]),
+                 ('<section class="related"><h2>この投稿の大会</h2><ul class="mini-fixtures">%s</ul></section>' % mini_fixture(ev, ctx)) if ev else "",
+                 reports_section(rel, ctx, "同じ大会のレポート"))
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": s["title"], "datePublished": s["published_at"],
+               "author": {"@type": "Person", "name": s["author_display_name"]}, "mainEntityOfPage": abs_url(ctx, "community/%s/" % s["submission_id"])}
+        page("community/%s/index.html" % s["submission_id"], "%s｜みんなの投稿｜%s" % (s["title"], ctx["site"]["title"]), content, ctx,
+             description="%s（読者の%sレポート）" % (s["body"][:80], s.get("fields", {}).get("kind", "")), kind="report", nav="community", og_type="article",
+             ld=[art, breadcrumb_ld(ctx, [("みんなの投稿", "community/"), (s["title"], "community/%s/" % s["submission_id"])])])
+
+
+def home_community(ctx):
+    reports = subs_of(ctx, "report")[:3]
+    if not reports:
+        return ""
+    return """<section class="wrap section reveal" id="community">
+  %s
+  <div class="report-grid">%s</div>
+</section>""" % (section_heading("( COMMUNITY )", "みんなの投稿<span>観戦・参加レポート</span>", "community/", "すべての投稿"), "".join(report_card(s, ctx) for s in reports))
+
+
+def apply_event_listings(data, subs):
+    """承認された「大会・イベント掲載」を大会データに加える（主催者提供のラベル付き。events.json は書き換えない）。"""
+    venues = {v["id"] for v in data.get("venues", [])}
+    for s in subs:
+        if s["type"] != "event_listing":
+            continue
+        f = s["fields"]
+        sid = s["submission_id"]
+        vid = s.get("related_venue_id")
+        if not vid or vid not in venues:
+            vid = "v-" + sid
+            data.setdefault("venues", []).append({"id": vid, "name": f["venue_name"], "region": f["region"], "provided_by": "organizer"})
+            venues.add(vid)
+        data["series"][sid] = {"name": s["title"], "official_name": s["title"], "official_url": f["official_url"], "category": f["category"]}
+        ev = {"id": sid, "series": sid, "category": f["category"], "round": f.get("event_kind", "大会"), "date": f["date"], "region": f["region"],
+              "venue_id": vid, "status": "scheduled", "sources": [{"label": "主催者の公式案内", "url": f["official_url"]}],
+              "checked_at": s["reviewed_at"], "summary": "%sが主催する%s。主催者から提供いただいた情報です。" % (f["organizer"], f.get("event_kind", "大会")),
+              "provided_by": "organizer", "submission": s}
+        if f.get("date_end"):
+            ev["date_end"] = f["date_end"]
+        if f.get("beginner_ok") is True:
+            ev["beginner"] = True
+        if f.get("entry_url"):
+            ev["entry_url"] = f["entry_url"]
+        data["events"].append(ev)
 
 
 # ---------- 記事（簡易Markdown） ----------
@@ -847,10 +1008,10 @@ def home_ad(ctx):
     return ('<div class="wrap">%s</div>' % slot) if slot else ""
 
 
-HOME_SECTIONS = {"upcoming": home_upcoming, "beginner": home_beginner, "stories": home_stories, "results": home_results,
+HOME_SECTIONS = {"community": home_community, "upcoming": home_upcoming, "beginner": home_beginner, "stories": home_stories, "results": home_results,
                  "standings": home_standings, "venues": home_venues, "statement": home_statement, "guide": home_guide,
                  "join": home_join, "ad": home_ad}
-HOME_DEFAULT = ["statement", "upcoming", "stories", "results", "ad", "standings", "guide", "join"]
+HOME_DEFAULT = ["statement", "upcoming", "stories", "community", "results", "ad", "standings", "guide", "join"]
 
 
 def build_index(ctx):
@@ -989,13 +1150,24 @@ def build_event_pages(ctx):
                 ("大会", e(series["official_name"])),
                 (ctx["copy"].get("round_label", "ラウンド"), e(ev["round"]))]
         entry = ctx["copy"].get("event_entry")   # 参加型の競技：開始時刻・チケット・配信の代わりに申込の案内を出す
-        if entry:
+        sub = ev.get("submission")
+        if sub:   # 主催者から提供いただいた大会・イベント
+            f = sub["fields"]
+            for key, label in (("start_time", "開始時刻"), ("organizer", "主催"), ("target", "対象"), ("fee", "参加費"), ("deadline", "申込の締切")):
+                if f.get(key):
+                    rows.append((label, e(f[key])))
+            if "beginner_ok" in f:
+                rows.append(("初心者の参加", yesno(f["beginner_ok"], "できる", "できない")))
+            if "spectators_ok" in f:
+                rows.append(("観戦", yesno(f["spectators_ok"], "できる", "できない")))
+            rows.append(("申込", ext_link(f.get("entry_url") or f["official_url"], "申込・詳細（主催者の案内）")))
+        elif entry:
             rows.append(("申込", ext_link(ev["sources"][0]["url"], ev["sources"][0]["label"]) + "<small>%s</small>" % e(entry)))
         elif ev.get("games"):
             rows.append(("試合", '<ul class="games">%s</ul>' % "".join(game_line(g, ctx) for g in ev["games"])))
         else:
             rows.append(("開始時刻", "公式発表を確認中です"))
-        if not entry:
+        if not entry and not sub:
             rows.append(("チケット", (ext_link(ev["tickets"]["url"], "公式の購入案内") + "<small>%s</small>" % e(ev["tickets"].get("note", "")))
                          if ev.get("tickets") else "公式発表を確認中です"))
             rows.append(("配信", "<br>".join(ext_link(s["url"], s["label"]) for s in ev["streaming"])
@@ -1012,6 +1184,9 @@ def build_event_pages(ctx):
         related = related_articles(ctx, events=[ev["id"]])
         rel_html = ('<section class="related"><h2>この大会の記事</h2><div class="post-grid">%s</div></section>' % "".join(article_card(a, ctx) for a in related)) if related else ""
         rel_ev = related_events(ev, ctx)
+        rep_html = reports_section(subs_of(ctx, "report", related_event_id=ev["id"]), ctx)
+        provided_html = ('<section class="provided"><h2 class="group-h">主催者からの案内 %s</h2><div class="prose">%s</div><p class="fine">主催者から提供いただいた情報です（掲載日 %s）。編集部が主催者の公式案内で確認できた範囲で掲載しています。</p></section>' % (
+            provider_chip("organizer"), paras(sub["body"]), e(sub["published_at"]))) if sub else ""
         next_html = ('<section class="related"><h2>%s</h2><ul class="mini-fixtures">%s</ul><p><a class="pill-link" href="{{root}}calendar/">%sを見る</a></p></section>' % (
             "次の大会・関連する大会" if when == "finished" else "関連する大会", "".join(mini_fixture(x, ctx) for x in rel_ev),
             e(ctx["copy"].get("calendar_title", "大会日程")))) if rel_ev else ""
@@ -1026,7 +1201,7 @@ def build_event_pages(ctx):
         history = ('<details class="history"><summary>掲載内容の更新履歴</summary><ul>%s</ul></details>' % history) if history else ""
         content = """<section class="wrap section page-head event-head status-{status} when-{when}" data-date="{date}"{end_attr}>
   <p class="crumbs"><a href="{{{{root}}}}calendar/">{caltitle}</a> / {cat}</p>
-  <div class="meta">{cat} · {region} {badges}</div>
+  <div class="meta">{cat} · {region} {badges}{prov}</div>
   <h1>{title}</h1>
   <p class="lead">{summary}</p>
   {status_line}{done}
@@ -1035,14 +1210,16 @@ def build_event_pages(ctx):
   <dl class="detail">{rows}</dl>
   <div class="actions">{ticket}{official}{cal}<button type="button" class="btn btn-ghost" data-share>共有</button></div>
   {next_first}
+  {provided}
   {ad}
   {related}
+  {reports}
   {next_last}
   {guide}
   {history}
   <p class="fine">{fine}</p>
   <p class="fine contrib">大会の主催者・関係者の方へ：掲載内容の追加・訂正は<a href="{{{{org_url}}}}submit/" data-track="click_submit_content">情報掲載について</a>からお知らせください。</p>
-</section>""".format(caltitle=e(ctx["copy"].get("calendar_title", "大会日程")), done=done_html, next_first=next_html if when == "finished" else "", next_last="" if when == "finished" else next_html,
+</section>""".format(caltitle=e(ctx["copy"].get("calendar_title", "大会日程")), done=done_html, provided=provided_html, reports=rep_html, prov=provider_chip(ev["provided_by"]) if ev.get("provided_by") else "", next_first=next_html if when == "finished" else "", next_last="" if when == "finished" else next_html,
             cal=cal_btns, guide=guide_html_, 
             status=ev["status"], when=when, date=ev["date"], end_attr=end_attr(ev), cat=e(ev["category"]), region=e(ev["region"]),
             badges=status_badges(ev, when), title=e(title), summary=e(ev.get("summary", "")),
@@ -1161,12 +1338,16 @@ def build_teams(ctx):
             ev, g, opp = nxt
             info.insert(0, ("次の試合", '<a href="{{root}}events/%s/">%s %s</a>（%s ・ vs %s）' % (
                 ev["id"], e(L.fmt_event_date(ev, with_year=False)), e(event_title(ev, ctx["series"])), e(g["division"]), team_link(opp, ctx))))
+        prof = subs_of(ctx, "team_profile", related_team_id=t["id"])
+        prof_html = profile_block(prof[0], "チームから") if prof else ""
+        team_reports = reports_section([s for s in subs_of(ctx, "report") if s.get("related_team_id") == t["id"] or s.get("related_event_id") in ev_ids][:4], ctx)
         content = """<section class="wrap section page-head">
   <p class="crumbs"><a href="{{root}}teams/">チーム</a> / %s</p>
   <div class="team-title">%s<h1>%s</h1></div>
 </section>
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
+  TEAMPROFILE
   %s
   <p class="fine">成績は {{site_title}} に掲載している試合だけで数えています。結果は公式の試合結果を確認できたものだけを表示します。選手個人の情報は掲載していません。</p>
   %s
@@ -1179,6 +1360,8 @@ def build_teams(ctx):
     <tbody>%s</tbody>
   </table></div>""" % "".join(rows)) if rows else '<p class="empty">{{site_title}} に掲載している全国大会の試合はまだありません。</p>',
                  standings_block(t, ctx) + rel_html, ad_slot("team-bottom", ctx))
+        content = content.replace("TEAMPROFILE", prof_html)
+        content = content.replace('<p class="fine contrib">チーム関係者の方へ', team_reports + '\n  <p class="fine contrib">チーム関係者の方へ', 1)
         page("teams/%s/index.html" % t["id"], "%s｜チーム｜%s" % (t["name"], ctx["site"]["title"]), content, ctx,
              description=C(ctx, "team_description") % (t["name"], t["kind"]), kind="team", nav="teams",
              ld=[breadcrumb_ld(ctx, [("チーム", "teams/"), (t["name"], "teams/%s/" % t["id"])])])
@@ -1244,6 +1427,8 @@ def build_venues(ctx):
                  ('<h2 class="group-h">アクセス・来場の注意</h2><ul class="plain">%s</ul>' % "".join(notes)) if notes else "",
                  "\n".join(fixture(ev, ctx) for ev in evs) or ('<p class="empty">%s</p>' % e(ctx["copy"].get("venue_no_events", "この会場で開かれる大会は、いま掲載していません。"))),
                  ad_slot("venue-bottom", ctx))
+        vprof = subs_of(ctx, "venue_profile", related_venue_id=v["id"])
+        content = content.replace("NEARBY", (profile_block(vprof[0], "施設から") if vprof else "") + "NEARBY", 1)
         near = [x for x in venues if x["region"] == v["region"] and x["id"] != v["id"]][:6]
         content = content.replace("NEARBY", ('<section class="related"><h2>%sのほかのVENUEWORD</h2><ul class="plain near-list">%s</ul></section>' % (
             e(v["region"]), "".join('<li><a href="{{root}}venues/%s/">%s</a> <small>%s</small></li>' % (x["id"], e(x["name"]), e(x.get("area") or "")) for x in near))) if near else "")
@@ -1429,6 +1614,8 @@ def build_feed(ctx):
             "pitch": c.get("portal_pitch", ctx["site"]["description"]), "theme": c.get("portal_theme", ""),
             "guide_title": C(ctx, "guide_title"), "guide_description": C(ctx, "guide_description"),
             "calendar_title": c.get("calendar_title", "大会日程"), "events": evs, "articles": arts,
+            "reports": [{"id": s["submission_id"], "title": s["title"], "date": s["published_at"], "kind": s.get("fields", {}).get("kind", ""),
+                         "author": s["author_display_name"], "excerpt": s["body"][:80]} for s in subs_of(ctx, "report")[:6]],
             "counts": {"events": len(ctx["events"]), "teams": len(ctx["teams"]), "venues": len(ctx["venues"]), "articles": len(ctx["articles"])},
             "image_credit": SITE_IMAGE_CREDIT}
     out = L.REPO / "dist" / "_feeds"
@@ -1436,13 +1623,15 @@ def build_feed(ctx):
     (out / ("%s.json" % L.SPORT_SLUG)).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
-def build(today=None, drafts=False, events_path=None, ads_preview=False):
+def build(today=None, drafts=False, events_path=None, ads_preview=False, submissions_path=None):
     global SITE_IMAGE_CREDIT, TITLE_STRIP, TITLE_ROUND
     site = L.load_site()
     SITE_IMAGE_CREDIT = site.get("image_credit", "")
     TITLE_STRIP = L.load_json(ROOT / "copy.json").get("title_strip", [site["sport_name"], "大会"])
     TITLE_ROUND = L.load_json(ROOT / "copy.json").get("title_with_round", True)
     data = L.load_events(events_path or L.EVENTS_FILE)
+    subs = L.load_submissions(submissions_path)
+    apply_event_listings(data, subs)
     events = sorted(data["events"], key=lambda ev: (ev["date"], ev["id"]))
     articles = [a for a in L.load_articles() if a.get("status") == "published" or (drafts and a.get("status") == "draft")]
     articles.sort(key=lambda a: (a["date"], a["slug"]), reverse=True)
@@ -1452,11 +1641,11 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False):
            "teams": data.get("teams", []), "teams_by_id": {t["id"]: t for t in data.get("teams", [])},
            "leagues": data.get("leagues", []), "leagues_by_id": {g["id"]: g for g in data.get("leagues", [])},
            "ads": L.load_json(ROOT / "ads.json"), "ads_preview": ads_preview,
-           "copy": L.load_json(ROOT / "copy.json"),
+           "copy": L.load_json(ROOT / "copy.json"), "submissions": subs,
            "today": today or L.today_jst(), "pages": []}
     if DIST.exists():
         shutil.rmtree(DIST)
-    DIST.mkdir()
+    DIST.mkdir(parents=True)
     shutil.copytree(ENGINE / "static", DIST / "static")
     shutil.copytree(ROOT / "static", DIST / "static", dirs_exist_ok=True)
     build_index(ctx)
@@ -1467,6 +1656,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False):
     build_leagues(ctx)
     build_notes(ctx)
     build_guide(ctx)
+    build_community(ctx)
     build_404(ctx)
     build_data_json(ctx)
     build_feed(ctx)
@@ -1483,12 +1673,13 @@ def main(argv=None):
     p.add_argument("--events", help="大会データのパス（確認用。既定は events.json）")
     p.add_argument("--out", help="出力先（確認用。既定は dist/）")
     p.add_argument("--ads-preview", action="store_true", help="空の広告枠も位置がわかるように表示する（確認用）")
+    p.add_argument("--submissions", help="投稿データのパス（確認・テスト用。既定は submissions.json）")
     args = p.parse_args(argv)
     global DIST
     if args.out:
         DIST = Path(args.out).resolve()
     today = L.parse_date(args.today) if args.today else None
-    ctx = build(today=today, drafts=args.drafts, events_path=args.events, ads_preview=args.ads_preview)
+    ctx = build(today=today, drafts=args.drafts, events_path=args.events, ads_preview=args.ads_preview, submissions_path=args.submissions)
     print("%s に %d ページを生成しました（基準日 %s JST, 記事 %d 本%s）" % (
         DIST.name + "/", len(ctx["pages"]), ctx["today"], len(ctx["articles"]), "、下書き含む" if args.drafts else ""))
     if args.serve:

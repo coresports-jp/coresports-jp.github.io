@@ -178,9 +178,24 @@ def block_latest(feeds, root):
 </div></section>""" % (root, cards)
 
 
-def block_community(root):
-    """みんなの投稿。承認・公開した投稿が一定数たまるまでは出さない（投稿の受付は準備中。下の「情報掲載」で募集する）。"""
-    return ""
+COMMUNITY_MIN = 3   # 全競技で公開中のレポートがこの件数に達するまで、トップに「みんなの投稿」を出さない
+
+
+def block_community(feeds, root):
+    """みんなの投稿（全競技の観戦・参加レポート）。件数が少ないあいだは出さない（下の「情報掲載」で募集する）。"""
+    reps = [dict(r, sport=f["sport_name"], slug=f["slug"]) for f in feeds for r in f.get("reports", [])]
+    if len(reps) < COMMUNITY_MIN:
+        return ""
+    reps.sort(key=lambda r: (r["date"], r["id"]), reverse=True)
+    cards = "".join("""<article class="post rep">
+  <div class="post-body"><p class="post-meta"><span class="chip chip-sport">%s</span><span class="chip chip-reader">読者の投稿</span><span>%s</span><time datetime="%s">%s</time></p>
+  <h3><a href="%s%s/community/%s/" data-track="click_related_content">%s</a></h3><p>%s…</p><p class="rep-by">%s</p></div>
+</article>""" % (e(r["sport"]), e(r["kind"]), r["date"], r["date"].replace("-", "."), root, r["slug"], r["id"], e(r["title"]), e(r["excerpt"]), e(r["author"]))
+                    for r in reps[:6])
+    return """<section class="block" id="community"><div class="wrap">
+  <div class="block-head"><div><p class="eyebrow">( COMMUNITY )</p><h2>みんなの投稿<span>観戦・参加レポート</span></h2></div><a class="pill" href="%ssubmit/#report">レポートを投稿する</a></div>
+  <div class="posts">%s</div>
+</div></section>""" % (root, cards)
 
 
 def block_first_step(feeds, root):
@@ -217,7 +232,7 @@ def dynamic_blocks(site, today, root):
     feeds = load_feeds(site)
     return {
         "weekend": block_weekend(feeds, today, root), "sport_cards": block_sports(feeds, root), "latest": block_latest(feeds, root),
-        "community": block_community(root), "first_step": block_first_step(feeds, root),
+        "community": block_community(feeds, root), "first_step": block_first_step(feeds, root),
         "all_events": block_all_events(feeds, root), "all_articles": block_all_articles(feeds, root),
     }
 
@@ -236,6 +251,13 @@ def main(today=None):
         '<div class="form-link"><a class="form-btn" href="%s" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く</a>'
         '<p>%sのページが新しいタブで開きます。</p></div>' % (html.escape(form), html.escape(site.get("contact_form_service", "外部サービス")))) if form \
         else '<p class="note">お問い合わせフォームは準備中です。</p>'
+    sub = site.get("submit_form_url", "").strip()   # 情報掲載・投稿のフォーム（法人の Google フォーム）。空のあいだはお問い合わせフォームに案内する
+    if sub and (not sub.startswith("https://") or "embedded=true" in sub):
+        raise SystemExit("submit_form_url は https:// で始まる、埋め込み用でないフォームページのURLにしてください")
+    site["submit_form_block"] = (
+        '<div class="form-link"><a class="form-btn" href="%s" target="_blank" rel="noopener noreferrer" data-track="click_submit_content">投稿フォームを開く</a>'
+        '<p>%sのページが新しいタブで開きます。このページを開いただけでは、外部に情報は送信されません。</p></div>' % (html.escape(sub), html.escape(site.get("contact_form_service", "外部サービス")))) if sub \
+        else '<p class="note">投稿フォームは準備中です。それまでは<a href="../contact/">お問い合わせフォーム</a>から、掲載のご依頼であることと下の項目をご記入のうえお送りください（観戦・参加レポートは、投稿フォームの公開後に受け付けます）。</p>'
     import shutil
     import datetime as dt
     today_date = dt.date.fromisoformat(today) if today else dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
@@ -261,7 +283,7 @@ def main(today=None):
         out_html = layout
         for k, v in values.items():
             out_html = out_html.replace("{{%s}}" % k, v)
-        out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"])
+        out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"]).replace("{{submit_form_block}}", site["submit_form_block"])
         if "{{block:" in out_html:
             blocks = dynamic_blocks(site, today_date, root)
             out_html = re.sub(r"\{\{block:(\w+)\}\}", lambda m: blocks[m.group(1)], out_html)

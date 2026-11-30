@@ -463,6 +463,28 @@ def validate_copy(path, data):
         err("guide.html（はじめての観戦ガイド）がありません")
 
 
+def validate_submissions(path, data, events_by_id):
+    """submissions.json（承認済みの提供情報・読者の投稿）。公開しない項目・個人情報・参照先を確かめる。"""
+    if not path.exists():
+        return
+    try:
+        raw = L.load_json(path)
+    except Exception as ex:
+        err("submissions.json を読めません: %s" % ex)
+        return
+    seen = set()
+    for s in raw.get("submissions", []):
+        sid = s.get("submission_id")
+        if sid in seen:
+            err("submissions.json: submission_id %s が重複しています" % sid)
+        seen.add(sid)
+        if sid in events_by_id:
+            err("submissions.json: submission_id %s が大会IDと重なっています" % sid)
+        for x in L.check_submission(s, events=set(events_by_id), teams={t["id"] for t in data.get("teams", [])},
+                                    venues={v["id"] for v in data.get("venues", [])}, categories=L.CATEGORIES):
+            err("submissions.json " + x)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-only", action="store_true")
@@ -470,6 +492,7 @@ def main(argv=None):
     ap.add_argument("--articles", default=str(L.ARTICLES_DIR))
     ap.add_argument("--dist", default=str(L.REPO / "dist" / L.SPORT_SLUG))
     ap.add_argument("--base-file", help="比較元の events.json（IDの削除を検出）")
+    ap.add_argument("--submissions", default=str(L.SUBMISSIONS_FILE))
     args = ap.parse_args(argv)
     try:
         data = L.load_events(args.events)
@@ -486,6 +509,7 @@ def main(argv=None):
     validate_articles(articles, by_id, data)
     validate_ads(L.ROOT / "ads.json")
     validate_copy(L.ROOT / "copy.json", data)
+    validate_submissions(Path(args.submissions), data, by_id)
     if not args.data_only:
         validate_dist(Path(args.dist))
     for w in warnings:

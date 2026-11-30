@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""投稿フォーム（Google フォーム）の回答を、承認したものだけ submissions.json に取り込む。
+
+  python3 sport.py lacrosse import_submissions --csv ~/Downloads/投稿.csv --dry-run
+  python3 sport.py lacrosse import_submissions --csv ~/Downloads/投稿.csv
+
+- CSV は、回答のスプレッドシートを「ファイル → ダウンロード → CSV」で保存したもの。リポジトリの中に置かない。
+- 取り込むのは「競技」がこの競技で、「審査」が「承認」の行だけ。「非公開」「却下」の行が submissions.json にあれば削除する。
+- メールアドレス・投稿者と団体との関係・審査メモは取り込まない（公開する項目だけを書き出す）。
+- 列の名前は docs/submissions.md の表のとおり。取り込んだあとは build・validate をして、PR で公開する。
+"""
+import argparse
+import csv
+import datetime as dt
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import corelib as L  # noqa: E402
+
+TYPE_BY_LABEL = {"チーム紹介": "team_profile", "施設紹介": "venue_profile", "大会・イベント掲載": "event_listing", "観戦・参加レポート": "report"}
+# CSV の列名 → fields の項目（種類ごとに使う列だけを取り込む）
+FIELD_COLUMNS = {
+    "team_profile": {"活動拠点": "base_area", "活動内容": "activities", "チームの公式サイト": "website", "チームのSNS": "sns", "メンバー募集": "recruiting",
+                     "募集の案内ページ": "recruiting_url"},
+    "venue_profile": {"施設の公式サイト": "website", "予約ページ": "booking_url", "屋内・屋外": "indoor", "初心者向けレッスン": "lessons",
+                      "体験会": "trial", "レンタル用具": "rental"},
+    "event_listing": {"区分": "category", "種類": "event_kind", "開催日": "date", "終了日": "date_end", "開始時刻": "start_time",
+                      "都道府県": "region", "開催場所": "venue_name", "主催者": "organizer", "対象者": "target", "初心者の参加": "beginner_ok",
+                      "観戦": "spectators_ok", "参加費": "fee", "申込の締切": "deadline", "公式ページのURL": "official_url", "申込ページのURL": "entry_url"},
+    "report": {"観戦か参加か": "kind"},
+}
+PRIVATE_COLUMNS = {"メールアドレス", "投稿者と団体との関係", "審査メモ"}   # 読み込まない
+LIMITS = {"title": 80, "body": 3000, "author_display_name": 30}
+YES = {"できる", "はい", "あり", "募集中", "true", "TRUE"}
+NO = {"できない", "いいえ", "なし", "募集していない", "false", "FALSE"}
+
+
+def clean(text, limit=None):
+    """制御文字を除き、改行をそろえ、前後の空白を取る（HTML はページを作るときにエスケープする）。"""
+    if text is None:
+        return ""
+    text = unicodedata.normalize("NFC", str(text)).replace("\r\n", "\n").replace("\r", "\n")
+    text = "".join(ch for ch in text if ch == "\n" or unicodedata.category(ch)[0] != "C")
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if limit and len(text) > limit:
+        raise ValueError("%d文字を超えています（%d文字）" % (limit, len(text)))
+    return text
+
+
+def parse_ts(value):
+    """Google フォームのタイムスタンプ（例 2026/12/01 10:23:45）。"""
+    for fmt in ("%Y/%m/%d %H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y/%m/%d %H:%M"):
+        try:
+            return dt.datetime.strptime(value.strip(), fmt)
+        except ValueError:
+            pass
+    raise ValueError("タイムスタンプを読めません: %r" % value)
+
+
+def norm_date(value):
+    value = clean(value)
+    if not value:
+        return ""
+    m = re.fullmatch(r"(\d{4})[/-](\d{1,2})[/-](\d{1,2})", value)
+    if not m:
+        raise ValueError("日付は YYYY/MM/DD: %r" % value)
+    return "%04d-%02d-%02d" % tuple(int(x) for x in m.groups())
+
+
+def to_bool(value):
+    v = clean(value)
+    if v in YES:
+        return True
+    if v in NO:
+        return False
+    return None
+
+
+def row_to_submission(row, existing):
+    t = TYPE_BY_LABEL.get(clean(row.get("投稿の種類")))
+    if not t:
+        raise ValueError("投稿の種類が不明です: %r" % row.get("投稿の種類"))
+    ts = parse_ts(row["タイムスタンプ"])
+    sid = "s%s-%s" % (ts.strftime("%Y%m%d"), ts.strftime("%H%M%S"))
+    reviewed = norm_date(row.get("確認日")) or L.today_jst().isoformat()
+    old = existing.get(sid, {})
+    s = {"submission_id": sid, "type": t,
+         "title": clean(row.get("タイトル"), LIMITS["title"]), "body": clean(row.get("本文"), LIMITS["body"]),
+         "author_display_name": clean(row.get("表示名"), LIMITS["author_display_name"]),
+         "related_event_id": clean(row.get("大会ID")), "related_team_id": clean(row.get("チームID")), "related_venue_id": clean(row.get("施設ID")),
+         "source_url": clean(row.get("確認したURL")),
+         "permission_confirmed": clean(row.get("掲載の許諾")).startswith("同意"),
+         "moderation_status": "published",
+         "submitted_at": ts.date().isoformat(), "reviewed_at": reviewed,
+         "published_at": old.get("published_at") or reviewed, "updated_at": reviewed}
+    fields = {}
+    for col, key in FIELD_COLUMNS[t].items():
+        raw = row.get(col)
+        if raw is None or not clean(raw):
+            continue
+        if key in ("date", "date_end"):
+            fields[key] = norm_date(raw)
+        elif key in ("beginner_ok", "spectators_ok", "recruiting", "lessons", "trial"):
+            b = to_bool(raw)
+            fields[key] = b if b is not None else clean(raw, 200)
+        elif key == "sns":
+            fields[key] = [u for u in (clean(x) for x in clean(raw).split()) if u]
+        else:
+            fields[key] = clean(raw, 300)
+    if fields:
+        s["fields"] = fields
+    return {k: v for k, v in s.items() if v not in ("", None, [], {})}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--csv", required=True, help="回答のスプレッドシートを CSV で保存したファイル（リポジトリの外に置く）")
+    ap.add_argument("--out", default=str(L.SUBMISSIONS_FILE))
+    ap.add_argument("--events", default=str(L.EVENTS_FILE))
+    ap.add_argument("--dry-run", action="store_true", help="書き出さずに結果だけ表示")
+    args = ap.parse_args(argv)
+    csv_path = Path(args.csv).expanduser().resolve()
+    if L.REPO in csv_path.parents:
+        raise SystemExit("CSV をリポジトリの中に置かないでください（メールアドレスが含まれます）: %s" % csv_path)
+    site = L.load_site()
+    data = L.load_events(args.events)
+    out = Path(args.out)
+    current = L.load_json(out)["submissions"] if out.exists() else []
+    existing = {s["submission_id"]: s for s in current}
+    added, updated, removed, errors = [], [], [], []
+    with open(csv_path, encoding="utf-8-sig", newline="") as f:
+        for i, row in enumerate(csv.DictReader(f), start=2):
+            row = {k.strip(): v for k, v in row.items() if k and k.strip() not in PRIVATE_COLUMNS}
+            if clean(row.get("競技")) != site["sport_name"]:
+                continue
+            status = clean(row.get("審査"))
+            try:
+                ts = parse_ts(row["タイムスタンプ"])
+            except (KeyError, ValueError) as ex:
+                errors.append("%d行目: %s" % (i, ex))
+                continue
+            sid = "s%s-%s" % (ts.strftime("%Y%m%d"), ts.strftime("%H%M%S"))
+            if status in ("非公開", "却下"):
+                if sid in existing:
+                    existing.pop(sid)
+                    removed.append(sid)
+                continue
+            if status != "承認":
+                continue
+            try:
+                s = row_to_submission(row, existing)
+            except ValueError as ex:
+                errors.append("%d行目（%s）: %s" % (i, sid, ex))
+                continue
+            errs = L.check_submission(s, events={e["id"] for e in data["events"]}, teams={t["id"] for t in data.get("teams", [])},
+                                      venues={v["id"] for v in data.get("venues", [])}, categories=L.CATEGORIES)
+            if errs:
+                errors += ["%d行目: %s" % (i, x) for x in errs]
+                continue
+            (updated if sid in existing else added).append(sid)
+            existing[sid] = s
+    for e in errors:
+        print("エラー: " + e)
+    print("追加 %d 件、更新 %d 件、削除 %d 件%s" % (len(added), len(updated), len(removed), "（エラーの行は取り込んでいません）" if errors else ""))
+    for sid in added:
+        print("  + %s %s" % (sid, existing[sid]["title"]))
+    for sid in removed:
+        print("  - %s" % sid)
+    if args.dry_run:
+        print("（--dry-run のため書き出していません）")
+        return 1 if errors else 0
+    body = {"schema_version": 1, "_comment": "投稿フォームで受け付け、編集部が承認した投稿（公開する項目だけ）。import_submissions.py が書き出す。手で直すときは validate を通す。",
+            "submissions": sorted(existing.values(), key=lambda s: s["submission_id"])}
+    out.write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("書き出し: %s" % out)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
