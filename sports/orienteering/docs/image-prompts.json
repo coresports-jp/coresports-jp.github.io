@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial outdoor sports photography for an orienteering magazine. Deep forest green and near-black color palette with a single orange accent. Soft film grain, shallow depth of field, cinematic morning side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no brand marks, no bib numbers. No readable maps: any map must be completely out of focus or seen from behind, never showing legible terrain or symbols. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Not a real place",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "A runner's silhouette moving through a sunlit mixed forest with low undergrowth, an orange and white orienteering control flag hanging from a stake in the foreground, morning mist between the trees"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of dark forest floor with pine needles and moss, absolutely no people, no objects, very dark green, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Close-up of a hand holding a baseplate compass over an out-of-focus folded paper, forest background blurred, soft light"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "An orange and white orienteering control flag on a stake in an empty park at dawn, dew on the grass, calm anticipation"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Muddy trail running shoes and a compass resting on a wooden bench after a race in the woods, late afternoon light"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Wide view of a forest path splitting into two directions, a distant blurred runner silhouette choosing a route, light rays through trees"
+    }
+  },
+  "article_alt": "パデルのコートのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "Padel rackets and balls on the turf after a match, floodlights, empty court",
+    "preview": "Empty padel court with glass walls before a tournament, anticipation",
+    "standings": "Rows of padel courts seen from above in late afternoon light, long shadows",
+    "memo": "Spectator view of a padel court through glass, blurred distant figures",
+    "feature": "Detail of padel equipment, perforated racket and ball, dramatic light"
+  }
+}

@@ -48,9 +48,13 @@ def short_name(series):
 
 
 def event_title(ev, series):
+    if not TITLE_ROUND:
+        return short_name(series[ev["series"]])
     return "%s %s" % (short_name(series[ev["series"]]), ev["round"])
 
 
+NOTES_LEAD = "観戦メモ、プレビュー、試合レポート、リーグ戦のまとめ。どの記事も、{{site_title}} が公式発表から確認した大会データ（日程・対戦・スコア・順位表）をもとに書いています。"   # copy.json の notes_lead で上書き
+TITLE_ROUND = True   # 大会名の後ろに round を付けるか（copy.json の title_with_round。1大会1件の競技は false）
 TITLE_STRIP = []   # 大会名の短縮で消す語（copy.json の title_strip。例 ["ラクロス", "大会"]）
 
 
@@ -60,7 +64,7 @@ def VT(ctx):
 
 
 def page(out_path, title, content, ctx, description=None, kind="page", nav=None, og_type="website"):
-    content = content.replace("VENUESTITLE", e(VT(ctx))).replace("VENUEWORD", e(ctx["copy"].get("venue_word", "会場")))
+    content = content.replace("LISTVENUEWORD", e(ctx["copy"].get("list_venue_word", "会場"))).replace("VENUESTITLE", e(VT(ctx))).replace("VENUEWORD", e(ctx["copy"].get("venue_word", "会場")))
     depth = len(Path(out_path).parts) - 1
     root = "../" * depth
     site = ctx["site"]
@@ -83,10 +87,11 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     for k in ("brand", "sport_name", "sport_en", "governing_body", "org_url", "operator"):
         values[k] = e(site[k])
     values["site_title"] = e(site["title"])
+    values["site_purpose"] = e(ctx["copy"].get("site_purpose", site["sport_name"] + "観戦"))   # フッターの「〜のための独立系メディア」
     values["asset_v"] = ctx.setdefault("asset_v", asset_version())
     values["tracking_tags"] = tracking_tags(site)
     nav_html, tab_html, footer_html = menus(ctx)
-    out = TEMPLATE.replace("{{nav_links}}", nav_html).replace("{{tab_links}}", tab_html).replace("{{footer_links}}", footer_html)
+    out = TEMPLATE.replace("{{nav_cta}}", e(ctx["copy"].get("nav_cta", "日程を探す"))).replace("{{nav_links}}", nav_html).replace("{{tab_links}}", tab_html).replace("{{footer_links}}", footer_html)
     for k, v in values.items():
         out = out.replace("{{%s}}" % k, v)
     target = DIST / out_path
@@ -357,7 +362,7 @@ def fixture(ev, ctx, heading="h3"):
   <div class="fx-main">
     <div class="meta">{cat} <span aria-hidden="true">·</span> {region} {badges}</div>
     <{h}><a href="{{{{root}}}}events/{id}/">{title}</a></{h}>
-    <p class="venue">{venue}</p>
+    <p class="venue" data-w="LISTVENUEWORD">{venue}</p>
     {times}{status_line}
   </div>
   {source}
@@ -632,7 +637,7 @@ def next_card(ctx):
       <p class="nc-count" data-countdown aria-live="off">%s</p>
     </div>""" % (nm["date"], (' data-start="%s"' % iso) if iso else "", nm["id"], e(event_title(nm, ctx["series"])),
                  iso or nm["date"], e(L.fmt_event_date(nm, with_year=False)), (" " + st) if st else "",
-                 e(vname(nm, ctx)), games, "開始時刻は公式発表を確認中" if not st else "")
+                 e(vname(nm, ctx)), games, ("開始時刻は公式発表を確認中" if not ctx["copy"].get("event_entry") else "申込ページと要項で詳細を確認") if not st else "")
 
 
 def stats_row(ctx):
@@ -694,7 +699,7 @@ def build_index(ctx):
     content = """<section class="hero">
   <img class="hero-bg" src="{{root}}%s" alt="" fetchpriority="high">%s
   <div class="wrap hero-inner">
-    <div class="hero-top">%s<p class="hero-coord">JAPAN ・ {{sport_en}} ・ SPECTATOR GUIDE</p></div>
+    <div class="hero-top">%s<p class="hero-coord">JAPAN ・ {{sport_en}} ・ %s</p></div>
     <p class="wordmark" aria-hidden="true"WMSTYLE>{{sport_en}}<span>.</span></p>
     <div class="hero-grid">
       <div class="hero-copy">
@@ -726,7 +731,7 @@ def build_index(ctx):
     <div class="section-heading"><div>%s<h2>GUIDEHEAD</h2></div><a class="pill-link pill-light" href="{{root}}guide/">GUIDELINK</a></div>
     <div class="step-grid">%s</div>
   </div>
-</section>""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), img_credit(), bracket("( %s ・ %s GUIDE )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])), lead_mini, next_card(ctx), ticker(ctx),
+</section>""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), img_credit(), bracket("( %s ・ %s GUIDE )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])), e(ctx["copy"].get("hero_coord", "SPECTATOR GUIDE")), lead_mini, next_card(ctx), ticker(ctx),
                   bracket("( WHY %s )" % ctx["site"]["brand"].upper()), stats_row(ctx), bracket("( NEXT MATCHES )"), up_html, feat_html, results_html,
                   ad_slot("home-mid", ctx), leaders_html, img_credit(), bracket("( FIRST GAME )"), steps_html)
     wm = ctx["copy"].get("wordmark_size")   # 長い英字の競技名は copy.json で文字の大きさを指定（例 "clamp(40px,12.5vw,185px)"）
@@ -776,18 +781,22 @@ def build_event_pages(ctx):
         series = ctx["series"][ev["series"]]
         title = event_title(ev, ctx["series"])
         rows = [("開催日", e(L.fmt_event_date(ev)) + ('<small>（当初 %s）</small>' % e(L.fmt_date(ev["original_date"])) if ev.get("original_date") else "")),
-                ("会場", venue_html(ev, ctx) + ('<small>%s</small>' % e(ev["venue_note"]) if ev.get("venue_note") else "")),
-                ("開催地", e(ev["region"])),
+                (ctx["copy"].get("event_venue_label", "会場"), venue_html(ev, ctx) + ('<small>%s</small>' % e(ev["venue_note"]) if ev.get("venue_note") else "")),
+                (ctx["copy"].get("event_region_label", "開催地"), e(ev["region"])),
                 ("大会", e(series["official_name"])),
                 (ctx["copy"].get("round_label", "ラウンド"), e(ev["round"]))]
-        if ev.get("games"):
+        entry = ctx["copy"].get("event_entry")   # 参加型の競技：開始時刻・チケット・配信の代わりに申込の案内を出す
+        if entry:
+            rows.append(("申込", ext_link(ev["sources"][0]["url"], ev["sources"][0]["label"]) + "<small>%s</small>" % e(entry)))
+        elif ev.get("games"):
             rows.append(("試合", '<ul class="games">%s</ul>' % "".join(game_line(g, ctx) for g in ev["games"])))
         else:
             rows.append(("開始時刻", "公式発表を確認中です"))
-        rows.append(("チケット", (ext_link(ev["tickets"]["url"], "公式の購入案内") + "<small>%s</small>" % e(ev["tickets"].get("note", "")))
-                     if ev.get("tickets") else "公式発表を確認中です"))
-        rows.append(("配信", "<br>".join(ext_link(s["url"], s["label"]) for s in ev["streaming"])
-                     if ev.get("streaming") else "公式に案内された配信は確認できていません"))
+        if not entry:
+            rows.append(("チケット", (ext_link(ev["tickets"]["url"], "公式の購入案内") + "<small>%s</small>" % e(ev["tickets"].get("note", "")))
+                         if ev.get("tickets") else "公式発表を確認中です"))
+            rows.append(("配信", "<br>".join(ext_link(s["url"], s["label"]) for s in ev["streaming"])
+                         if ev.get("streaming") else "公式に案内された配信は確認できていません"))
         results = [(g["division"], result_html(g, ctx)) for g in ev.get("games", []) if L.game_result(g)]
         if results:
             rows.append(("結果", '<ul class="games">%s</ul>' % "".join(
@@ -814,19 +823,20 @@ def build_event_pages(ctx):
   {ad}
   {related}
   {history}
-  <p class="fine">開始時刻・チケット・配信は公式に確認できた項目だけを掲載しています。最新情報は主催者の公式案内を確認してください。</p>
+  <p class="fine">{fine}</p>
 </section>""".format(
             status=ev["status"], when=when, date=ev["date"], end_attr=end_attr(ev), cat=e(ev["category"]), region=e(ev["region"]),
             badges=status_badges(ev, when), title=e(title), summary=e(ev.get("summary", "")),
             status_line=status_line(ev),
             rows="".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), v) for k, v in rows),
             ticket=ext_link(ev["tickets"]["url"], "チケットの公式案内", "btn") if ev.get("tickets") else "",
-            official=ext_link(series["official_url"], "大会の公式ページ", "btn btn-ghost"),
+            official=ext_link(series["official_url"], ctx["copy"].get("event_official_button", "大会の公式ページ"), "btn btn-ghost"),
+            fine=e(ctx["copy"].get("event_fine", "開始時刻・チケット・配信は公式に確認できた項目だけを掲載しています。最新情報は主催者の公式案内を確認してください。")),
             related=rel_html, history=history, ad=ad_slot("event-detail", ctx))
-        desc = "%s %s・%s。日程、会場、チケット・配信の公式案内。" % (L.fmt_event_date(ev), vname(ev, ctx), title)
+        desc = "%s %s・%s。%s" % (L.fmt_event_date(ev), vname(ev, ctx), title, ctx["copy"].get("event_description_tail", "日程、会場、チケット・配信の公式案内。"))
         (DIST / "events" / ev["id"]).mkdir(parents=True, exist_ok=True)
         (DIST / "events" / ev["id"] / "event.ics").write_bytes(ics_text(ev, ctx).encode("utf-8"))
-        page("events/%s/index.html" % ev["id"], "%s %s会場（%s）｜%s" % (title, ev["region"], L.fmt_event_date(ev, with_year=False), ctx["site"]["title"]),
+        page("events/%s/index.html" % ev["id"], "%s %s%s（%s）｜%s" % (title, ev["region"], ctx["copy"].get("event_title_suffix", "会場"), L.fmt_event_date(ev, with_year=False), ctx["site"]["title"]),
              content, ctx, description=desc, kind="event", nav="calendar")
 
 
@@ -1067,13 +1077,13 @@ def build_notes(ctx):
     content = """<section class="wrap section page-head">
   <p class="eyebrow">( STORIES )</p>
   <h1>記事</h1>
-  <p class="lead">観戦メモ、プレビュー、試合レポート、リーグ戦のまとめ。どの記事も、{{site_title}} が公式発表から確認した大会データ（日程・対戦・スコア・順位表）をもとに書いています。</p>
+  <p class="lead">%s</p>
 </section>
 <section class="wrap section">
   <div class="tabs type-tabs" role="group" aria-label="記事の種類">%s</div>
   <div class="post-grid" id="posts">%s</div>
   <p class="fine ai-note">「AI×編集部」の記事は、公式発表から確認した大会データだけを材料にAIが下書きし、編集部が承認したものだけを公開しています。取材にもとづく記事ではありません。本文のスコアと2桁以上の数字は、公開の処理の中で大会データと自動で照合しています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p>
-</section>""" % (chips if len(types) > 1 else "", items)
+</section>""" % (ctx["copy"].get("notes_lead", NOTES_LEAD), chips if len(types) > 1 else "", items)
     page("notes/index.html", "記事｜%s" % ctx["site"]["title"], content, ctx, kind="notes", nav="notes",
          description=C(ctx, "notes_description"))
     for a in arts:
@@ -1138,10 +1148,11 @@ def build_data_json(ctx):
 
 
 def build(today=None, drafts=False, events_path=None, ads_preview=False):
-    global SITE_IMAGE_CREDIT, TITLE_STRIP
+    global SITE_IMAGE_CREDIT, TITLE_STRIP, TITLE_ROUND
     site = L.load_site()
     SITE_IMAGE_CREDIT = site.get("image_credit", "")
     TITLE_STRIP = L.load_json(ROOT / "copy.json").get("title_strip", [site["sport_name"], "大会"])
+    TITLE_ROUND = L.load_json(ROOT / "copy.json").get("title_with_round", True)
     data = L.load_events(events_path or L.EVENTS_FILE)
     events = sorted(data["events"], key=lambda ev: (ev["date"], ev["id"]))
     articles = [a for a in L.load_articles() if a.get("status") == "published" or (drafts and a.get("status") == "draft")]

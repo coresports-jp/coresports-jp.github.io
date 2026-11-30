@@ -1,0 +1,85 @@
+{
+  "title_strip": [],
+  "round_label": "種目",
+  "venue_illust": "",
+  "wordmark_size": "clamp(40px,12vw,180px)",
+  "hero_coord": "PARTICIPANT GUIDE",
+  "nav_cta": "大会を探す",
+  "title_with_round": false,
+  "hero_html": "<h1>地図を持って、<br>走ってみよう。</h1>\n        <p class=\"intro\">地図とコンパスでチェックポイントを順に回り、ゴールまでの速さを競うオリエンテーリング。初心者歓迎の大会や体験会、全日本大会の日程を、各大会の申込ページと公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会・体験会を探す</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめての参加ガイド</a></div>",
+  "statement_html": "地図を読んで、自分でルートを選ぶ。<span>はじめての一歩は、体験会から。</span>",
+  "home_guide_heading_html": "はじめてのオリエンテーリング<span>探す・申し込む・走る</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "大会を探す",
+      "種類と開催地で絞り込み",
+      "calendar/"
+    ],
+    [
+      "guide-check.svg",
+      "申し込む",
+      "要項とクラスを確認",
+      "guide/#step-2"
+    ],
+    [
+      "guide-control.svg",
+      "走ってみる",
+      "ルールの基本",
+      "guide/#step-3"
+    ],
+    [
+      "guide-go.svg",
+      "いつでも練習",
+      "パーマネントコース",
+      "guide/#step-4"
+    ]
+  ],
+  "calendar_lead": "Japan-O-entrY（大会の申込サイト）で「初心者歓迎」と案内されている大会・体験会と、日本オリエンテーリング協会の公認大会を、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "参加できるクラス・参加資格・申込の締切は大会ごとに違います。申し込む前に、各大会ページの申込ページと要項で最新の情報を確認してください。<a href=\"https://japan-o-entry.com/event/index/event\" rel=\"noopener\" target=\"_blank\">Japan-O-entrY イベント一覧</a>",
+  "calendar_description": "オリエンテーリングの体験会・初心者歓迎の大会・全日本大会の日程、開催地、申込ページ。",
+  "venues_title": "開催地",
+  "venue_word": "開催地",
+  "venues_lead": "掲載している大会の開催地です。名称は、主催者が申込ページで発表しているものです。集合場所・交通・駐車場は大会ごとに違うので、各大会の要項で確認してください。",
+  "venues_description": "オリエンテーリングの大会の開催地の一覧（都道府県・開催される大会）。",
+  "venue_description": "%s（%s）で開かれるオリエンテーリングの大会。",
+  "venue_no_events": "この開催地で開かれる大会は、いま掲載していません。",
+  "notes_description": "オリエンテーリングの大会と参加のまとめ。",
+  "guide_title": "はじめてのオリエンテーリング",
+  "guide_description": "オリエンテーリングの大会の探し方、申し込み方、ルールの基本、いつでも練習できるパーマネントコースを紹介します。",
+  "results_links_note": "選手個人の結果・ランキングは公式発表でご確認ください。",
+  "nav": [
+    "calendar",
+    "notes",
+    "venues",
+    "guide"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "notes",
+    "venues",
+    "guide"
+  ],
+  "nav_labels": {
+    "calendar": "大会・体験会",
+    "guide": "はじめての参加",
+    "venues": "開催地"
+  },
+  "tab_labels": {
+    "calendar": "大会",
+    "guide": "ガイド",
+    "venues": "開催地"
+  },
+  "site_purpose": "オリエンテーリングの大会に参加する人",
+  "notes_lead": "大会・体験会のまとめ。どの記事も、{{site_title}} が公式発表から確認した大会データ（日程・開催地・主催）をもとに書いています。",
+  "event_venue_label": "開催地",
+  "event_region_label": "都道府県",
+  "event_title_suffix": "",
+  "event_entry": "クラス・参加費・締切・集合場所は、申込ページと要項で確認してください。",
+  "event_official_button": "申込ページ",
+  "event_fine": "日程・開催地・主催は、申込ページで確認できた内容だけを掲載しています。大会の地図や会場の詳細は掲載しません。最新情報は申込ページと要項を確認してください。",
+  "event_description_tail": "日程、開催地、申込ページの案内。",
+  "list_venue_word": "開催地"
+}
