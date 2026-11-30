@@ -251,7 +251,7 @@ def main(today=None):
         '<div class="form-link"><a class="form-btn" href="%s" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く</a>'
         '<p>%sのページが新しいタブで開きます。</p></div>' % (html.escape(form), html.escape(site.get("contact_form_service", "外部サービス")))) if form \
         else '<p class="note">お問い合わせフォームは準備中です。</p>'
-    sub = site.get("submit_form_url", "").strip()   # 情報掲載・投稿のフォーム（法人の Google フォーム）。空のあいだはお問い合わせフォームに案内する
+    sub = site.get("submit_form_url", "").strip()   # 情報掲載・投稿のフォーム（Google フォーム。当面は代表者の個人アカウント、のちに法人へ移す）。空のあいだはお問い合わせフォームに案内する
     if sub and (not sub.startswith("https://") or "embedded=true" in sub):
         raise SystemExit("submit_form_url は https:// で始まる、埋め込み用でないフォームページのURLにしてください")
     site["submit_form_block"] = (
