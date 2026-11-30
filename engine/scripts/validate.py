@@ -202,6 +202,13 @@ def validate_events(data, base=None):
                 err("%s.games[%d]: start は HH:MM 形式: %r" % (where, j, g["start"]))
         for j, h in enumerate(ev.get("history") or []):
             check_date("%s.history[%d]" % (where, j), h.get("date"))
+        # 開催日（複数日なら最終日）から2日以上たっても結果が入っていない試合：公式の結果を確認する合図（推測では埋めない）
+        end = ev.get("date_end") or ev.get("date")
+        if ev.get("status") == "scheduled" and isinstance(end, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", end) \
+                and (today - L.parse_date(end)).days >= 2:
+            pending = [g.get("division", "") for g in ev.get("games") or [] if g.get("teams") and "score" not in g]
+            if pending:
+                warn("%s: 開催日を過ぎた試合に結果がありません（%s）。公式の結果を確認してください" % (where, "・".join(pending)))
         if ev.get("status") == "postponed" and not ev.get("status_note") and not ev.get("original_date"):
             warn("%s: 延期の大会は status_note か original_date の記載を推奨" % where)
     for tid in sorted(set(teams) - used_teams):
