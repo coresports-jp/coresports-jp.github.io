@@ -2,7 +2,7 @@
 title: はじめてパデルをプレーするまで：コート探しから体験・レッスンまで
 slug: beginner-first-play
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: chigasaki-future2-w, chiba-future2026-2-w

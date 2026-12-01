@@ -2,7 +2,7 @@
 title: スプリント・ミドル・ロングの違い 大会名の「種目」を読み解く
 slug: beginner-race-formats
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: kasumigaura-sprint, kosc2026, nagoya-parko, jsoc19, jmoc16, joc54

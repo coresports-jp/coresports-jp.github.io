@@ -2,7 +2,7 @@
 title: オリエンテーリングとは？ 地図とコンパスで回る競技のしくみ
 slug: beginner-what-is-orienteering
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: iruma-taiken-2612, tomin-sporec38

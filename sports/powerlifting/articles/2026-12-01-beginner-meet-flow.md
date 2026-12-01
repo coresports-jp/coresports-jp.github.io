@@ -2,7 +2,7 @@
 title: パワーリフティングの大会はどう進む？ 検量・ラウンド制・合図・判定
 slug: beginner-meet-flow
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jcpl31-kagoshima, jcbp28-osaka

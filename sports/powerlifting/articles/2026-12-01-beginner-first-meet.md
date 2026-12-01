@@ -2,7 +2,7 @@
 title: はじめて大会に出るまで　JPAの選手登録と地方大会
 slug: beginner-first-meet
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jcpl31-kagoshima, jcbp28-osaka

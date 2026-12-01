@@ -2,7 +2,7 @@
 title: ラクロス観戦の準備：試合の探し方、チケット、配信、会場での過ごし方
 slug: beginner-watching-prep
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jnclc2026-sf-tokyo, jclc2026-final, jlc2027-a1

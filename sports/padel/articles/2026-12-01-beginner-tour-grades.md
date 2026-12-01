@@ -2,7 +2,7 @@
 title: ジャパンパデルツアーのグレードとは：全日本選手権からフューチャーまで
 slug: beginner-tour-grades
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jpc10-q-amagasaki, jpc10-main-amagasaki, chigasaki-open2-m, chigasaki-challenge2-w, chigasaki-future2-w, chiba-future2026-2-w

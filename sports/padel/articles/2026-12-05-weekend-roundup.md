@@ -2,7 +2,8 @@
 title: 12月5日・6日のパデル 大会まとめ
 slug: 2026-12-05-weekend-roundup
 date: 2026-12-01
-status: draft
+status: published
+reviewed_at: 2026-12-02
 type: roundup
 author: ai
 events: jpc10-q-amagasaki
