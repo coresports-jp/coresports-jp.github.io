@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import corelib as L  # noqa: E402
 
 CACHE = L.ROOT / ".cache"
-UA = "LAXFIELD-source-check/1.0 (+independent lacrosse schedule site)"
+UA = "CoreSports-source-check/1.0 (+https://coresports.jp/)"
 
 
 def html_to_text(raw):

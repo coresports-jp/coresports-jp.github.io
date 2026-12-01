@@ -37,6 +37,7 @@
 - 文言は `copy.json`（メニューの表示名「大会・体験会」「はじめての参加」、会場の呼び名は「開催地」）、ガイドは `guide.html`（大会の探し方・申込・ルールの基本・パーマネントコース）。ルールの説明は JOA のパーマネントコースガイドの範囲にとどめる。
 - 画像は `docs/image-prompts.json`（顔・ロゴ・文字・読める地図なし）で `python3 sport.py orienteering gen_images` から生成。「AI生成イメージ」を表示する。
 
-## 未整備
+## 定期確認と記事
 
-- 定期実行の手順（`routines/`）はまだない。Japan-O-entrY のイベント一覧で新しい「初心者歓迎」「公認大会」を見つけ、申込ページで確認して下書きPRを作る手順にする予定。
+- 公式情報チェックの手順は `routines/official-check.md`（毎週月曜・木曜。Japan-O-entrY で掲載の基準に合う大会を探し、申込ページで確認して下書きPRを作る）。手元では `./scripts/run_official_check.sh orienteering`、取得だけなら `--fetch-only`。
+- 週末・月間の大会まとめは `python3 sport.py orienteering roundup --weekend` / `--month YYYY-MM`（大会データだけから `type: roundup`・`author: ai`・`status: draft` の記事を作る。`--write` で `articles/` に書き出す）。公開は編集者が確認して `status: published` と `reviewed_at` を入れる。

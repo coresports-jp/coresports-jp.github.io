@@ -24,6 +24,7 @@
 - 文言は `copy.json`、ガイドは `guide.html`（3種目・3回の試技・3人の審判の判定など、競技規則の基本だけ。選手の話は書かない）。
 - 画像は `docs/image-prompts.json`（顔・ロゴ・文字なし）で `python3 sport.py powerlifting gen_images` から生成。「AI生成イメージ」を表示する。
 
-## 未整備
+## 定期確認と記事
 
-- 定期実行の手順（`routines/`）はまだない。ラクロスの `routines/official-check.md` を参考に、PDF中心の情報源に合わせて作る。
+- 公式情報チェックの手順は `routines/official-check.md`（毎週月曜。JPA の大会情報ページと要項・結果の PDF を確認して下書きPRを作る）。手元では `./scripts/run_official_check.sh powerlifting`、取得だけなら `--fetch-only`。
+- 週末・月間の大会まとめは `python3 sport.py powerlifting roundup --weekend` / `--month YYYY-MM`（大会データだけから `type: roundup`・`author: ai`・`status: draft` の記事を作る。`--write` で `articles/` に書き出す）。公開は編集者が確認して `status: published` と `reviewed_at` を入れる。

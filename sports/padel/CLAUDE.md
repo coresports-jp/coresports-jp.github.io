@@ -25,6 +25,7 @@
 - 文言は `copy.json`（メニューの表示名「コート・施設」「はじめてのパデル」、タブは「施設」「ガイド」）、ガイドは `guide.html`（観戦の確認方法・コートの探し方・ルールの基本）。
 - 画像は `docs/image-prompts.json`（顔・ロゴ・文字なし）。「AI生成イメージ」を表示する。
 
-## 未整備
+## 定期確認と記事
 
-- 定期実行の手順（`routines/`）はまだない。ICS で変化を見つけ、PPS の大会ページで確認して下書きPRを作る手順にする予定。
+- 公式情報チェックの手順は `routines/official-check.md`（毎週月曜・木曜。ICS で変化を見つけ、PPS の大会ページ（ブラウザ）で確認して下書きPRを作る）。手元では `./scripts/run_official_check.sh padel`、取得だけなら `--fetch-only`。
+- 週末・月間の大会まとめは `python3 sport.py padel roundup --weekend` / `--month YYYY-MM`（大会データだけから `type: roundup`・`author: ai`・`status: draft` の記事を作る。`--write` で `articles/` に書き出す）。公開は編集者が確認して `status: published` と `reviewed_at` を入れる。

@@ -58,6 +58,10 @@ python3 sport.py lacrosse fetch_sources --report-file .cache/fetch-report.md
 - 観戦できる試合や案内が確認できない週は **記事を作らない**（PR本文にその旨だけ書く）。
 - 公開は編集者が `status: published` に変えて行う。
 
+### 3a. 月の初めの月曜のみ：翌月の大会まとめ
+
+翌月に開催予定の大会があれば `python3 sport.py lacrosse roundup --month <翌月 YYYY-MM> --write` で月間のまとめを下書きする（`type: roundup`・`author: ai`・`status: draft`。同じ記事があれば上書きしない）。本文の `<!-- 編集部へ … -->` の箇所には、大会データにある事実だけで1〜2文を足してよい。
+
 ### 3b. 月曜・木曜：データ記事の下書き（AI）
 
 手順2で大会データを更新したあと、`routines/article-writer.md` の手順で、結果・プレビュー・リーグ戦まとめの記事を **最大2本** 下書きする（`author: ai`、`status: draft`）。新しい結果や対戦確定がない日は作らない。
