@@ -550,3 +550,7 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
   .chip-reader{background:#3d1527;color:#ffc6dc}
   .join-card .btn{background:#0c0f0e;color:#fff}
 }
+
+/* 施設一覧のラベル（施設の公式サイトで確認した情報） */
+.venue-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.venue-tags .chip { font-size: 12px; }

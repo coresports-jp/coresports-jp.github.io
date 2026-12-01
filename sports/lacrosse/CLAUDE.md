@@ -85,10 +85,12 @@ python3 validate.py --sport lacrosse   # 検証（ビルド後に実行）
 
 | 種類 | 必須 | 任意 |
 |---|---|---|
-| `venues` | `id`, `name`, `region` | `area`（所在地。公式に書かれた範囲）、`url`（施設の公式ページ） |
-| `teams` | `id`, `name`（公式の表記）, `kind`（`sport.json` の `team_kinds`） | `league`（リーグID）、`links`（`[{label, url}]` 公式サイト・公式SNS） |
+| `venues` | `id`, `name`, `region` | `area`（所在地。公式に書かれた範囲）、`url`（施設の公式ページ）、`facility`（施設の公式サイトで確認した情報。下記） |
+| `teams` | `id`, `name`（公式の表記）, `kind`（`sport.json` の `team_kinds`） | `league`（リーグID）、`links`（`[{label, url}]` 公式サイト・公式SNS。載せるときは `links_source`（リンクを確かめたページ）と `checked_at` が必須） |
 | `leagues` | `id`, `name`, `category`, `division`, `region`, `standings`, `sources`, `checked_at` | `season` |
 
+- チームの `links` は、協会・連盟のページ、大学の公式サイト、チーム自身の公式サイトからリンクされているものだけ（名前の検索だけで見つけたアカウントは載せない。なりすましの恐れがあるため）。確かめたページを `links_source` に入れる。
+- `venues[].facility`（全競技共通）: `{setting: "屋内"|"屋外"|"屋内・屋外", lessons: true, trial: true, rental: true, booking_url, sources: [{label, url}], checked_at}`。施設の公式サイトに書かれていることだけ。レッスン・体験会・レンタルは「ある」ときだけ `true` を入れ、「ない」は記録しない。会場ページの表と施設一覧のラベルに出る。
 - チームページの成績は、掲載している試合の `score` から数える。選手個人の情報（氏名・写真・プロフィール）は載せない。
 - `leagues` は日本ラクロス協会の各リーグページ（`sources.json` の `jla-collegiate-leagues-2026` / `jla-club-leagues-2026`）からリンクされた**星取表**を出典にし、最上位の部（関東は1部A・Bブロック）だけを載せる。`as_of` に星取表の更新日を入れる。プレーオフ・入れ替え戦の結果は含めない。
 - `leagues.standings` は `[{rank, team, played, won, lost, drawn, points}]`（項目は `sport.json` の `standings_columns`）。主催者が公表した順位表の数字をそのまま入れ、計算しない。
