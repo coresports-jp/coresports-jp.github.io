@@ -36,9 +36,9 @@
     }
   ],
   "tracking": {
-    "ga4": "",
+    "ga4": "G-DG9RMLRJLG",
     "google_ads": "",
     "meta_pixel": ""
   },
-  "tracking_disclosed": []
+  "tracking_disclosed": ["ga4"]
 }
