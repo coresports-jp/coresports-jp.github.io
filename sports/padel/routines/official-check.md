@@ -61,6 +61,7 @@ python3 sport.py padel fetch_sources --report-file .cache/fetch-report.md
 ```bash
 python3 validate.py --sport padel --data-only --base-ref origin/main
 python3 build.py && python3 validate.py
+python3 sport.py padel make_og   # 大会・記事の OGP 画像を作り直す（Pillow がない環境では省略してよい。古い画像は自動で使われない）
 python3 sport.py padel diff_events --base origin/main > sports/padel/.cache/diff.md; echo $?
 ```
 
@@ -70,7 +71,7 @@ python3 sport.py padel diff_events --base origin/main > sports/padel/.cache/diff
 ### 5. 下書きPRを作る
 
 ```bash
-git add sports/padel/events.json sports/padel/articles/ sports/padel/sources.json
+git add sports/padel/events.json sports/padel/articles/ sports/padel/sources.json sports/padel/static/og/
 git commit -m "パデル 公式情報チェック $(TZ=Asia/Tokyo date +%F)"
 git push -u origin HEAD
 gh pr create --draft --base main --title "パデル 公式情報チェック $(TZ=Asia/Tokyo date +%F)" --body-file sports/padel/.cache/pr-body.md

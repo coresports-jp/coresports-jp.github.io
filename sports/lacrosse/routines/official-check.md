@@ -71,6 +71,7 @@ python3 sport.py lacrosse fetch_sources --report-file .cache/fetch-report.md
 ```bash
 python3 validate.py --sport lacrosse --data-only --base-ref origin/main
 python3 build.py && python3 validate.py
+python3 sport.py lacrosse make_og   # 大会・記事の OGP 画像を作り直す（Pillow がない環境では省略してよい。古い画像は自動で使われない）
 python3 sport.py lacrosse diff_events --base origin/main > .cache/diff.md; echo $?
 ```
 
@@ -80,7 +81,7 @@ python3 sport.py lacrosse diff_events --base origin/main > .cache/diff.md; echo 
 ### 5. 下書きPRを作る
 
 ```bash
-git add events.json articles/ sources.json
+git add sports/lacrosse/events.json sports/lacrosse/articles/ sports/lacrosse/sources.json sports/lacrosse/static/og/
 git commit -m "公式情報チェック $(TZ=Asia/Tokyo date +%F)"
 git push -u origin HEAD
 gh pr create --draft --base main --title "公式情報チェック $(TZ=Asia/Tokyo date +%F)" --body-file .cache/pr-body.md

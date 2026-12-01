@@ -6,6 +6,7 @@ build.py / scripts/validate.py / scripts/diff_events.py から共通で使う。
 標準ライブラリのみ（Python 3.9 以上）。
 """
 import datetime as dt
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -47,6 +48,29 @@ ARTICLE_TYPES = {
     "roundup": {"label": "大会まとめ", "en": "ROUNDUP"},
 }
 LIST_FIELDS = ("events", "leagues", "teams")
+
+
+def og_key(spec):
+    """OGP 画像の内容（題名・日付など）の指紋。make_og.py が画像の JPEG コメントに入れ、ビルドが照合する。"""
+    raw = json.dumps([spec.get(k, "") for k in ("label", "title", "sub")], ensure_ascii=False)
+    return "coresports-og:" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def og_stamp(path):
+    """JPEG のコメント（COM）を読む。なければ None。"""
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        return None
+    i = 2
+    while i + 4 <= len(data) and data[i] == 0xFF:
+        marker, size = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+        if marker == 0xFE:
+            return data[i + 4:i + 2 + size].decode("utf-8", "replace")
+        if marker == 0xDA:   # 画像データの始まり
+            return None
+        i += 2 + size
+    return None
 
 
 def today_jst():
