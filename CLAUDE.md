@@ -10,7 +10,7 @@
 | `validate.py` | 全体の検証（入口のリンク確認＋各競技のデータ・記事・ページ） |
 | `sport.py` | 競技を指定してエンジンのスクリプトを実行（`python3 sport.py lacrosse factsheet --suggest` など） |
 | `portal/` | 入口ページと全競技共通のページ（運営者情報・編集方針・広告掲載ポリシー・プライバシーポリシー・免責事項・お問い合わせ・情報掲載について）と、全競技の大会・イベント（`/events/`）・記事（`/articles/`）の一覧。`site.json` に運営者情報・フォームURL・計測タグ・競技の一覧（ヘッダーの競技切り替えにも使う）。ページ内の `{{block:名前}}` は `build_portal.py` が各競技のデータから作る（今週末・競技カード・新着記事など） |
-| `engine/` | 競技サイトの共通エンジン：`sitegen.py`（生成）、`corelib.py`（データ・記事の読み込み）、`templates/`、`static/`（CSS・JS）、`scripts/`（validate・factsheet・diff_events・fetch_sources・gen_images・make_visuals・import_submissions・roundup）、`tests/`（投稿のテスト） |
+| `engine/` | 競技サイトの共通エンジン：`sitegen.py`（生成）、`corelib.py`（データ・記事の読み込み）、`templates/`、`static/`（CSS・JS）、`scripts/`（validate・factsheet・diff_events・fetch_sources・gen_images・make_visuals・import_submissions・roundup・make_og）、`tests/`（投稿のテスト） |
 | `sports/<slug>/` | 競技ごとのデータ・記事・画像・設定・手順書。`<slug>` が公開URLのパスになる。ルールは各フォルダの `CLAUDE.md` |
 | `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーの確認 |
 | `scripts/run_official_check.sh` | 競技を指定して公式情報チェック（`sports/<slug>/routines/official-check.md`）を Claude Code で実行。下書きPRまで |
@@ -63,6 +63,8 @@ python3 sport.py lacrosse factsheet --suggest
 | `CLAUDE.md`・`routines/` | 競技固有のルールと定期実行の手順 |
 
 チーム・リーグのデータがない競技は、チーム・順位のページを作らない（メニューに入れると検証エラー）。入口ページ（`portal/pages/index.html`）の競技一覧とメニュー（`portal/layout.html`）にリンクを足す。
+
+大会・記事ページの OGP 画像（SNS で共有したときの画像）は `python3 build.py && python3 sport.py <slug> make_og` で `sports/<slug>/static/og/` に作ってコミットする（Pillow と日本語フォントが必要なので手元で作る。CI は標準ライブラリだけ）。画像に内容の指紋を入れ、ビルドは今の大会名・日付・会場と合う画像だけを使う（合わなければ競技の共通の画像）。下書きの記事の画像は作らない。
 
 `dist/sitemap.xml` と `dist/robots.txt` はビルドが全ページから作る（`noindex` のページ＝記事0本の一覧などは除く。Search Console にはサイトマップの URL を登録する）。ビルドは各競技を先に作り、入口を最後に作る（各競技が `dist/_feeds/<slug>.json` に書いた大会・記事の要約を入口のトップに使い、使ったあと削除する）。
 

@@ -60,6 +60,7 @@ python3 sport.py powerlifting roundup --month <翌月 YYYY-MM> --write
 ```bash
 python3 validate.py --sport powerlifting --data-only --base-ref origin/main
 python3 build.py && python3 validate.py
+python3 sport.py powerlifting make_og   # 大会・記事の OGP 画像を作り直す（Pillow がない環境では省略してよい。古い画像は自動で使われない）
 python3 sport.py powerlifting diff_events --base origin/main > sports/powerlifting/.cache/diff.md; echo $?
 ```
 
@@ -69,7 +70,7 @@ python3 sport.py powerlifting diff_events --base origin/main > sports/powerlifti
 ### 5. 下書きPRを作る
 
 ```bash
-git add sports/powerlifting/events.json sports/powerlifting/articles/ sports/powerlifting/sources.json
+git add sports/powerlifting/events.json sports/powerlifting/articles/ sports/powerlifting/sources.json sports/powerlifting/static/og/
 git commit -m "パワーリフティング 公式情報チェック $(TZ=Asia/Tokyo date +%F)"
 git push -u origin HEAD
 gh pr create --draft --base main --title "パワーリフティング 公式情報チェック $(TZ=Asia/Tokyo date +%F)" --body-file sports/powerlifting/.cache/pr-body.md

@@ -751,6 +751,14 @@ def cover_image(a):
     return img if (L.ROOT / img).exists() else "static/img/cover-memo.jpg"
 
 
+def og_image(ctx, file, label, title, sub):
+    """ページごとの OGP 画像。描く内容を ctx["og"] に記録し（scripts/make_og.py が .cache/og.json から画像を作る）、
+    画像が今の内容で作られていればそのパスを返す（なければ・古ければ None。共通の画像を使う）。"""
+    spec = {"file": file, "label": label, "title": title, "sub": sub}
+    ctx.setdefault("og", []).append(spec)
+    return file if L.og_stamp(L.ROOT / file) == L.og_key(spec) else None
+
+
 def cover(a, cls="cover"):
     """記事のカバー。前付け image があれば写真、なければ種類ごとの背景に英字ラベルを重ねる。"""
     t = type_of(a)
@@ -1242,6 +1250,8 @@ def build_event_pages(ctx):
         (DIST / "events" / ev["id"] / "event.ics").write_bytes(ics_text(ev, ctx).encode("utf-8"))
         page("events/%s/index.html" % ev["id"], "%s %s%s（%s）｜%s" % (title, ev["region"], ctx["copy"].get("event_title_suffix", "会場"), L.fmt_event_date(ev, with_year=False), ctx["site"]["title"]),
              content, ctx, description=desc, kind="event", nav="calendar",
+             image=og_image(ctx, "static/og/event-%s.jpg" % ev["id"], ev["category"], title,
+                            "%s ・ %s" % (L.fmt_event_date(ev), vname(ev, ctx))),
              ld=[event_ld(ev, ctx, title), breadcrumb_ld(ctx, [(ctx["copy"].get("calendar_title", "大会日程"), "calendar/"), (title, "events/%s/" % ev["id"])])])
 
 
@@ -1578,7 +1588,8 @@ def build_notes(ctx):
             art_ld["description"] = a["summary"]
         page("notes/%s/index.html" % a["slug"], "%s｜%s" % (a["title"], ctx["site"]["title"]), content, ctx,
              description=a.get("summary"), kind="article", nav="notes", og_type="article",
-             image=cover_image(a),
+             image=a.get("image") or (a.get("status") == "published" and og_image(
+                 ctx, "static/og/note-%s.jpg" % a["slug"], type_of(a)["label"], a["title"], L.fmt_date(a["date"]))) or cover_image(a),
              ld=[art_ld, breadcrumb_ld(ctx, [("記事", "notes/"), (a["title"], "notes/%s/" % a["slug"])])])
 
 
@@ -1668,6 +1679,10 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
     build_404(ctx)
     build_data_json(ctx)
     build_feed(ctx)
+    if DIST.parent == L.REPO / "dist" and not drafts and not events_path and not submissions_path:
+        # 公開用のビルドのときだけ、OGP 画像の内容を記録する（下書きの題名を画像にしない）
+        (ROOT / ".cache").mkdir(exist_ok=True)
+        (ROOT / ".cache" / "og.json").write_text(json.dumps(ctx.get("og", []), ensure_ascii=False, indent=1), encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     return ctx
 
