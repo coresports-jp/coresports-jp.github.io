@@ -743,10 +743,18 @@ def type_of(a):
     return L.ARTICLE_TYPES.get(a.get("type", "memo"), L.ARTICLE_TYPES["memo"])
 
 
+def cover_image(a):
+    """記事のカバー画像のパス。前付け image、なければ種類ごとの背景（その種類の画像がなければ観戦メモの背景）。"""
+    if a.get("image"):
+        return a["image"]
+    img = "static/img/cover-%s.jpg" % a.get("type", "memo")
+    return img if (L.ROOT / img).exists() else "static/img/cover-memo.jpg"
+
+
 def cover(a, cls="cover"):
     """記事のカバー。前付け image があれば写真、なければ種類ごとの背景に英字ラベルを重ねる。"""
     t = type_of(a)
-    img = a.get("image") or "static/img/cover-%s.jpg" % a.get("type", "memo")
+    img = cover_image(a)
     alt = a.get("image_alt", "")
     credit_text = a.get("image_credit") if a.get("image") else SITE_IMAGE_CREDIT
     credit = ('<small class="cv-credit">%s</small>' % e(credit_text)) if credit_text else ""
@@ -1563,14 +1571,14 @@ def build_notes(ctx):
 </article>""" % (e(t["label"]), draft, e(t["label"]), ai_badge(a), e(a["title"]), a["date"], e(L.fmt_date(a["date"])), e(author),
                  cover(a, "article-cover"), e(a.get("summary", "")), body, disclosure, ad_slot("article-bottom", ctx), evlist, rel_html)
         art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"],
-                  "image": [abs_url(ctx, a.get("image") or "static/img/cover-%s.jpg" % a.get("type", "memo"))],
+                  "image": [abs_url(ctx, cover_image(a))],
                   "author": {"@type": "Organization", "name": "%s 編集部" % ctx["site"]["title"]},
                   "publisher": {"@type": "Organization", "name": ctx["site"]["operator"]}, "mainEntityOfPage": abs_url(ctx, "notes/%s/" % a["slug"])}
         if a.get("summary"):
             art_ld["description"] = a["summary"]
         page("notes/%s/index.html" % a["slug"], "%s｜%s" % (a["title"], ctx["site"]["title"]), content, ctx,
              description=a.get("summary"), kind="article", nav="notes", og_type="article",
-             image=a.get("image") or "static/img/cover-%s.jpg" % a.get("type", "memo"),
+             image=cover_image(a),
              ld=[art_ld, breadcrumb_ld(ctx, [("記事", "notes/"), (a["title"], "notes/%s/" % a["slug"])])])
 
 
@@ -1608,7 +1616,7 @@ def build_feed(ctx):
                     "region": ev["region"], "category": ev["category"], "status": ev["status"], "beginner": is_beginner(ev, ctx),
                     "kind": "体験会" if any(w in ev["category"] for w in ("体験", "練習")) else "大会"})
     arts = [{"slug": a["slug"], "title": a["title"], "date": a["date"], "label": type_of(a)["label"], "summary": a.get("summary", ""),
-             "cover": a.get("image") or "static/img/cover-%s.jpg" % a.get("type", "memo"),
+             "cover": cover_image(a),
              "credit": (a.get("image_credit", "") if a.get("image") else SITE_IMAGE_CREDIT)} for a in ctx["articles"][:8]]
     data = {"slug": L.SPORT_SLUG, "sport_name": ctx["site"]["sport_name"], "sport_en": ctx["site"]["sport_en"], "title": ctx["site"]["title"],
             "pitch": c.get("portal_pitch", ctx["site"]["description"]), "theme": c.get("portal_theme", ""),

@@ -44,6 +44,7 @@ ARTICLE_TYPES = {
     "recap": {"label": "試合結果まとめ", "en": "RESULTS"},
     "standings": {"label": "順位表まとめ", "en": "STANDINGS"},
     "feature": {"label": "特集", "en": "FEATURE"},
+    "roundup": {"label": "大会まとめ", "en": "ROUNDUP"},
 }
 LIST_FIELDS = ("events", "leagues", "teams")
 
