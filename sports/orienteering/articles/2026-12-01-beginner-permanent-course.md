@@ -2,7 +2,7 @@
 title: パーマネントコースで練習しよう 大会の前に一人で回れる常設コース
 slug: beginner-permanent-course
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: iruma-taiken-2612, kitakyushu-mini

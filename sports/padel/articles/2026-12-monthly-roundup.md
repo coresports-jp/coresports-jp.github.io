@@ -2,7 +2,8 @@
 title: 2026年12月のパデル 大会まとめ
 slug: 2026-12-monthly-roundup
 date: 2026-12-01
-status: draft
+status: published
+reviewed_at: 2026-12-02
 type: roundup
 author: ai
 events: jpc10-q-amagasaki, jpc10-main-amagasaki, chigasaki-future2-w, chiba-future2026-2-w, chigasaki-open2-m, chigasaki-challenge2-w

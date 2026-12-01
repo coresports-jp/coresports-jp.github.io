@@ -2,7 +2,7 @@
 title: はじめての大会参加 申し込みからゴール後まで
 slug: beginner-first-entry
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: miespo2026, tomin-sporec38, iruma-taiken-2612

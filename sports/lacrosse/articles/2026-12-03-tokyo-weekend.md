@@ -2,7 +2,7 @@
 title: 今週末の観戦メモ：大井でクラブ決勝と大学準決勝
 slug: 2026-12-03-tokyo-weekend
 date: 2026-12-03
-status: draft
+status: published
 events: jclc2026-final, jnclc2026-sf-tokyo
 summary: 東京・大井ホッケー競技場で、クラブ選手権の決勝と大学選手権の準決勝が続けて行われます。
 ---

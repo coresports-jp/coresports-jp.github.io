@@ -2,7 +2,7 @@
 title: クラシックとエクイップは何が違う？ ベンチプレスだけの大会も
 slug: beginner-classic-equipped
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jcbp28-osaka, jcpl31-kagoshima, jbp39-okayama

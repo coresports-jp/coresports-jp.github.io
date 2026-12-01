@@ -2,7 +2,7 @@
 title: ラクロスの試合の基本：人数・試合時間と、男子と女子で違うところ
 slug: beginner-game-basics
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jclc2026-final, jnclc2026-sf-tokyo

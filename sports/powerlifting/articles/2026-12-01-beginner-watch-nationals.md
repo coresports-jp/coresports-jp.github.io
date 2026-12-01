@@ -2,7 +2,7 @@
 title: 全国大会を観に行く前に　大会情報と要項の読み方
 slug: beginner-watch-nationals
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jcpl31-kagoshima, jcbp28-osaka, jbp39-okayama

@@ -2,7 +2,7 @@
 title: ラクロスの全国大会のしくみ：大学選手権・クラブ選手権から全日本選手権へ
 slug: beginner-national-championships
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jnclc2026-final, jclc2026-final, jlc2027-a1

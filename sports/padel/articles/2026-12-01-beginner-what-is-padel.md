@@ -2,7 +2,7 @@
 title: パデルとは？ テニスとの違いと、壁を使うラリーの基本
 slug: beginner-what-is-padel
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jpc10-main-amagasaki

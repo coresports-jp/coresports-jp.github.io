@@ -2,7 +2,7 @@
 title: 大学から始める人が多いラクロス：日本での広がりと、学生の大会
 slug: beginner-start-at-university
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jnclc2026-sf-tokyo, jnclc2026-final

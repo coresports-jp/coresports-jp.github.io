@@ -2,7 +2,7 @@
 title: パデルの大会を観に行くには：観戦の可否と中止・変更の確かめ方
 slug: beginner-watching
 date: 2026-12-01
-status: draft
+status: published
 type: feature
 author: editorial
 events: jpc10-q-amagasaki, jpc10-main-amagasaki, chigasaki-future2-w, chiba-future2026-2-w
