@@ -289,6 +289,23 @@ def illust(name):
     return (ILLUST / name).read_text(encoding="utf-8")
 
 
+# アフィリエイト（ASP）のドメインと、プライバシーポリシーに記載済みであることを示す tracking_disclosed のキー。
+# ASP の広告コードは、ページを開いただけで計測用の画像などを ASP に読み込ませることがある（外部送信）。
+ASP_HOSTS = {"a8": r"a8\.net", "moshimo": r"moshimo\.com", "valuecommerce": r"valuecommerce\.(?:com|ne\.jp)",
+             "accesstrade": r"accesstrade\.net", "afb": r"afi-b\.com", "felmat": r"felmat\.net", "rentracks": r"rentracks\.jp",
+             "rakuten_affiliate": r"afl\.rakuten\.co\.jp|hb\.afl\.rakuten", "amazon_associates": r"amzn\.to|amazon\.co\.jp/[^\"']*[?&]tag="}
+
+
+def check_ads_disclosed(ads, site):
+    """広告枠に ASP のコード・リンクがあるのに、プライバシーポリシーに記載していなければビルドを止める。"""
+    disclosed = set(site.get("tracking_disclosed", []))
+    text = json.dumps(ads, ensure_ascii=False)
+    for key, pat in ASP_HOSTS.items():
+        if re.search(pat, text, re.I) and key not in disclosed:
+            raise SystemExit("ads.json に %s の広告があります。先にプライバシーポリシー（外部送信）にこのサービスを記載して公開し、"
+                             "site.json の tracking_disclosed に %s を追加してください" % (key, key))
+
+
 def ad_slot(name, ctx):
     """広告・アフィリエイト枠。ads.json の items が空なら何も出さない（--ads-preview では枠の位置を表示）。"""
     slot = ctx["ads"].get("slots", {}).get(name)
@@ -571,6 +588,8 @@ def build_community(ctx):
                "author": {"@type": "Person", "name": s["author_display_name"]}, "mainEntityOfPage": abs_url(ctx, "community/%s/" % s["submission_id"])}
         page("community/%s/index.html" % s["submission_id"], "%s｜みんなの投稿｜%s" % (s["title"], ctx["site"]["title"]), content, ctx,
              description="%s（読者の%sレポート）" % (s["body"][:80], s.get("fields", {}).get("kind", "")), kind="report", nav="community", og_type="article",
+             image=og_image(ctx, "static/og/report-%s.jpg" % s["submission_id"], "読者の%sレポート" % s.get("fields", {}).get("kind", ""), s["title"],
+                            ("%s ・ %s" % (event_title(ev, ctx["series"]), L.fmt_event_date(ev))) if ev else L.fmt_date(s["published_at"])),
              ld=[art, breadcrumb_ld(ctx, [("みんなの投稿", "community/"), (s["title"], "community/%s/" % s["submission_id"])])])
 
 
@@ -1695,6 +1714,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
     DIST.mkdir(parents=True)
     shutil.copytree(ENGINE / "static", DIST / "static")
     shutil.copytree(ROOT / "static", DIST / "static", dirs_exist_ok=True)
+    check_ads_disclosed(ctx["ads"], site)
     build_index(ctx)
     build_calendar(ctx)
     build_event_pages(ctx)
