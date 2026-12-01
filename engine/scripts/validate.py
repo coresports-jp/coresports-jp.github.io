@@ -81,7 +81,48 @@ def validate_collection(name, items, required):
             check_url("%s.links[%d]" % (where, j), x.get("url"))
             if not x.get("label"):
                 err("%s.links[%d]: label がありません" % (where, j))
+        if it.get("links"):
+            if not it.get("checked_at"):
+                err("%s: links を載せるときは、公式に確認した日 checked_at が必要です" % where)
+            if not it.get("links_source"):
+                err("%s: links を載せるときは、リンクを確かめたページ links_source（https）が必要です" % where)
+        if it.get("checked_at"):
+            check_date(where + ".checked_at", it["checked_at"])
+        if it.get("links_source"):
+            check_url(where + ".links_source", it["links_source"])
+        if "facility" in it:
+            validate_facility(where + ".facility", it["facility"])
     return out
+
+
+FACILITY_SETTINGS = ("屋内", "屋外", "屋内・屋外")
+
+
+def validate_facility(where, f):
+    """施設の公式サイトで確認した情報（venues[].facility）。あるものだけを true で記録し、「なし」は記録しない。"""
+    if not isinstance(f, dict):
+        err("%s: オブジェクトで指定してください" % where)
+        return
+    unknown = set(f) - {"setting", "lessons", "trial", "rental", "booking_url", "sources", "checked_at"}
+    if unknown:
+        err("%s: 不明な項目 %s" % (where, ", ".join(sorted(unknown))))
+    if "setting" in f and f["setting"] not in FACILITY_SETTINGS:
+        err("%s.setting は %s のいずれか: %r" % (where, " / ".join(FACILITY_SETTINGS), f["setting"]))
+    for k in ("lessons", "trial", "rental"):
+        if k in f and f[k] is not True:
+            err("%s.%s: 公式サイトで確認できたときだけ true を入れてください（false・「なし」は記録しない）" % (where, k))
+    if f.get("booking_url"):
+        check_url(where + ".booking_url", f["booking_url"])
+    if not f.get("sources"):
+        err("%s: 確認した施設の公式ページ sources [{label, url}] が必要です" % where)
+    for j, x in enumerate(f.get("sources") or []):
+        check_url("%s.sources[%d]" % (where, j), x.get("url"))
+        if not x.get("label"):
+            err("%s.sources[%d]: label がありません" % (where, j))
+    if not f.get("checked_at"):
+        err("%s: 確認日 checked_at が必要です" % where)
+    else:
+        check_date(where + ".checked_at", f["checked_at"])
 
 
 def validate_events(data, base=None):

@@ -455,6 +455,31 @@ def yesno(v, yes="あり", no="なし"):
     return yes if v is True else no if v is False else e(str(v))
 
 
+FACILITY_FLAGS = (("lessons", "初心者向けレッスン"), ("trial", "体験会・体験レッスン"), ("rental", "レンタル用具"))
+
+
+def facility_rows(v):
+    """施設の公式サイトで確認した情報（venues[].facility）を、会場ページの表の行に。"""
+    f = v.get("facility") or {}
+    if not f:
+        return []
+    rows = [("屋内・屋外", e(f["setting"]))] if f.get("setting") else []
+    rows += [(label, "あり") for key, label in FACILITY_FLAGS if f.get(key)]
+    if f.get("booking_url"):
+        rows.append(("予約", ext_link(f["booking_url"], "施設の予約ページ")))
+    rows.append(("確認", "施設の公式サイトで確認（%s ・ %s）。料金・空き状況・対象は施設の案内を確認してください。" % (
+        e(f["checked_at"]), " ".join(ext_link(x["url"], x["label"]) for x in f.get("sources", [])))))
+    return rows
+
+
+def facility_tags(v):
+    """施設一覧のカードに出す短いラベル。"""
+    f = v.get("facility") or {}
+    tags = [f["setting"]] if f.get("setting") else []
+    tags += [label for key, label in (("lessons", "レッスン"), ("trial", "体験"), ("rental", "レンタル")) if f.get(key)]
+    return tags
+
+
 def profile_block(s, title):
     """チーム・施設から提供いただいた紹介。"""
     f = s.get("fields", {})
@@ -1348,7 +1373,8 @@ def build_teams(ctx):
             lg = ctx["leagues_by_id"][t["league"]]
             info.append(("リーグ", '<a href="{{root}}leagues/%s/">%s</a>' % (lg["id"], e(lg["name"]))))
         if t.get("links"):
-            info.append(("公式", "<br>".join(ext_link(x["url"], x["label"]) for x in t["links"])))
+            info.append(("公式", "<br>".join(ext_link(x["url"], x["label"]) for x in t["links"])
+                         + '<br><small>確認日 %s（%s から確認）</small>' % (e(t.get("checked_at", "")), ext_link(t["links_source"], "確認したページ") if t.get("links_source") else "")))
         if summary:
             info.append(("掲載試合の成績", e(summary)))
         nxt = next(((ev, g, opp) for ev, g, opp in games if ev["status"] == "scheduled" and L.event_when(ev, ctx["today"]) != "finished"), None)
@@ -1402,8 +1428,9 @@ def build_venues(ctx):
         cards = []
         for v in sorted((v for v in venues if v["region"] == r), key=lambda v: v["name"]):
             n = sum(1 for ev in ctx["events"] if ev["venue_id"] == v["id"])
-            cards.append('<article class="note-card"><h3><a href="{{root}}venues/%s/">%s</a></h3><p>%s ・ 掲載大会 %d</p></article>'
-                         % (v["id"], e(v["name"]), e(v.get("area") or v["region"]), n))
+            tags = "".join('<span class="chip">%s</span>' % e(x) for x in facility_tags(v))
+            cards.append('<article class="note-card"><h3><a href="{{root}}venues/%s/">%s</a></h3><p>%s ・ 掲載大会 %d</p>%s</article>'
+                         % (v["id"], e(v["name"]), e(v.get("area") or v["region"]), n, ('<p class="venue-tags">%s</p>' % tags) if tags else ""))
         groups.append('<h2 class="group-h" id="r-%s">%s</h2><div class="note-grid">%s</div>' % (e(r), e(r), "".join(cards)))
     jump = ('<nav class="region-jump" aria-label="地域へ移動">%s</nav>' % "".join('<a href="#r-%s">%s</a>' % (e(r), e(r)) for r in regions)) if len(regions) > 4 else ""
     content = """<section class="wrap section page-head">
@@ -1428,6 +1455,7 @@ def build_venues(ctx):
         info = [("所在地", e(v.get("area") or "公式案内を確認中です")), ("開催地", e(v["region"]))]
         if v.get("url"):
             info.append(("施設の公式案内", ext_link(v["url"], v["name"])))
+        info += facility_rows(v)
         content = """<section class="wrap section page-head">
   <p class="crumbs"><a href="{{root}}venues/">VENUESTITLE</a> / %s</p>
   <div class="venue-head"><h1>%s</h1><div class="venue-art">%s</div></div>

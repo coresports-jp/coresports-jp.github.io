@@ -38,49 +38,149 @@
       "name": "PADEL+ Niseko",
       "region": "北海道",
       "area": "北海道虻田郡倶知安町",
-      "url": "https://padelplusniseko.playbypoint.com/"
+      "url": "https://padelplusniseko.playbypoint.com/",
+      "facility": {
+        "lessons": true,
+        "rental": true,
+        "booking_url": "https://padelplusniseko.playbypoint.com/",
+        "sources": [
+          {
+            "label": "HANAZONO パデル（日本語）",
+            "url": "https://hanazononiseko.com/ja/summer/activities/padel"
+          },
+          {
+            "label": "HANAZONO Padel (English)",
+            "url": "https://hanazononiseko.com/padel"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-tokyo",
       "name": "パデル東京（善福寺公園テニスクラブ内）",
       "region": "東京",
       "area": "東京都練馬区",
-      "url": "https://www.padelasia.jp/place/padel_tokyo"
+      "url": "https://www.padelasia.jp/place/padel_tokyo",
+      "facility": {
+        "setting": "屋外",
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://liv.lan.jp/padel/hp/rental_table.php?scd=1&menu=1",
+        "sources": [
+          {
+            "label": "パデル東京（PADEL ASIA）",
+            "url": "https://www.padelasia.jp/place/padel_tokyo"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-tokyo-mizumachi",
       "name": "パデル東京ミズマチ",
       "region": "東京",
       "area": "東京都墨田区",
-      "url": "https://www.padelasia.jp/place/padel_tokyomizumachi"
+      "url": "https://www.padelasia.jp/place/padel_tokyomizumachi",
+      "facility": {
+        "setting": "屋外",
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://liv.lan.jp/padel/hp/rental_table.php?scd=1&menu=2",
+        "sources": [
+          {
+            "label": "パデル東京ミズマチ（PADEL ASIA）",
+            "url": "https://www.padelasia.jp/place/padel_tokyomizumachi"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "tsubasa-padel-chofu",
       "name": "キャプテン翼パデル調布",
       "region": "東京",
       "area": "東京都調布市",
-      "url": "https://tsubasapadel.com/"
+      "url": "https://tsubasapadel.com/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://service.lan.jp/tsubasa_chofu/hp/rental_table.php?scd=1",
+        "sources": [
+          {
+            "label": "キャプテン翼パデル調布 公式",
+            "url": "https://tsubasapadel.com/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-one-tokorozawa",
       "name": "パデルワンところざわ",
       "region": "埼玉",
       "area": "埼玉県所沢市",
-      "url": "https://tokorozawafp.com/PADEL/"
+      "url": "https://tokorozawafp.com/PADEL/",
+      "facility": {
+        "booking_url": "https://yoyaku.labola.jp/r/shop/3252/calendar_week/",
+        "sources": [
+          {
+            "label": "所沢フットサルパーク PADEL ONE",
+            "url": "https://tokorozawafp.com/PADEL/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "assemble-omiya",
       "name": "アッセンブル大宮",
       "region": "埼玉",
       "area": "埼玉県さいたま市",
-      "url": "https://assemble-omiya.com/"
+      "url": "https://assemble-omiya.com/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "booking_url": "https://service.lan.jp/omiya/hp/rental_table.php?scd=1",
+        "sources": [
+          {
+            "label": "アッセンブル大宮 公式",
+            "url": "https://assemble-omiya.com/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "harenochihare",
       "name": "パデル＆フットサル晴れのち晴れ",
       "region": "千葉",
       "area": "千葉県千葉市",
-      "url": "https://harenochihare.jp/"
+      "url": "https://harenochihare.jp/",
+      "facility": {
+        "setting": "屋内・屋外",
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://labola.jp/r/shop/3144/calendar_week/",
+        "sources": [
+          {
+            "label": "晴れのち晴れ パデル レンタルコート・イベント",
+            "url": "https://harenochihare.jp/rental/padel/"
+          },
+          {
+            "label": "晴れのち晴れ パデルスクール",
+            "url": "https://harenochihare.jp/school/padel/"
+          },
+          {
+            "label": "晴れのち晴れ トップ",
+            "url": "https://harenochihare.jp/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "giardino",
@@ -93,49 +193,172 @@
       "name": "パデルアカデミア佐倉",
       "region": "千葉",
       "area": "千葉県佐倉市",
-      "url": "https://www.sport-academia-sakura.com/padel/"
+      "url": "https://www.sport-academia-sakura.com/padel/",
+      "facility": {
+        "setting": "屋外",
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://www.sport-academia-sakura.com/padel/reserave",
+        "sources": [
+          {
+            "label": "パデルアカデミア佐倉 公式",
+            "url": "https://www.sport-academia-sakura.com/padel/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "chigasaki-padel-club",
       "name": "CHIGASAKI PADEL CLUB",
       "region": "神奈川",
       "area": "神奈川県茅ヶ崎市",
-      "url": "https://chigasaki-padel.com/"
+      "url": "https://chigasaki-padel.com/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://yoyaku.lan.jp/chigapade/hp/rental_table.php?scd=1",
+        "sources": [
+          {
+            "label": "CHIGASAKI PADEL CLUB トップ",
+            "url": "https://chigasaki-padel.com/"
+          },
+          {
+            "label": "スクール案内",
+            "url": "https://chigasaki-padel.com/school.php"
+          },
+          {
+            "label": "レンタルコート",
+            "url": "https://chigasaki-padel.com/rental_court.html"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-nagoya",
       "name": "パデル名古屋",
       "region": "愛知",
       "area": "愛知県名古屋市",
-      "url": "https://www.padelasia.jp/place/padel_nagoya"
+      "url": "https://www.padelasia.jp/place/padel_nagoya",
+      "facility": {
+        "setting": "屋外",
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://neo.lan.jp/nagoya/hp/rental_table.php?scd=1",
+        "sources": [
+          {
+            "label": "パデル名古屋（PADEL ASIA）",
+            "url": "https://www.padelasia.jp/place/padel_nagoya"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "solana-padel-school",
       "name": "ソラナパデルスクール",
       "region": "三重",
       "area": "三重県鈴鹿市",
-      "url": "https://padel-school.com/"
+      "url": "https://padel-school.com/",
+      "facility": {
+        "setting": "屋内",
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "sources": [
+          {
+            "label": "ソラナパデルスクール トップ",
+            "url": "https://padel-school.com/"
+          },
+          {
+            "label": "パデルスクール",
+            "url": "https://padel-school.com/suzuka/padel-school"
+          },
+          {
+            "label": "レンタルコート",
+            "url": "https://padel-school.com/suzuka/rental"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "ariel-padel-club",
       "name": "アリエルパデルクラブ",
       "region": "三重",
       "area": "三重県名張市",
-      "url": "https://www.arielpadelclub.com/"
+      "url": "https://www.arielpadelclub.com/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "booking_url": "https://reserva.be/arielpadelclub",
+        "sources": [
+          {
+            "label": "アリエルパデルクラブ トップ",
+            "url": "https://www.arielpadelclub.com/"
+          },
+          {
+            "label": "料金",
+            "url": "https://www.arielpadelclub.com/price"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-kuwana",
       "name": "パデル桑名",
       "region": "三重",
       "area": "三重県桑名市",
-      "url": "https://padelquwana.com/"
+      "url": "https://padelquwana.com/",
+      "facility": {
+        "lessons": true,
+        "rental": true,
+        "booking_url": "https://yoyaku.fcjapan.jp/team/scripts/user/faci_schedule.php?faci_id=95",
+        "sources": [
+          {
+            "label": "パデル桑名 トップ",
+            "url": "https://padelquwana.com/"
+          },
+          {
+            "label": "ご利用ガイド",
+            "url": "https://padelquwana.com/guide"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "yokkaichi-padel-330",
       "name": "四日市パデル330",
       "region": "三重",
       "area": "三重県四日市市",
-      "url": "https://padel330.com/"
+      "url": "https://padel330.com/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://padel330.com/booking",
+        "sources": [
+          {
+            "label": "四日市パデル330 トップ",
+            "url": "https://padel330.com/"
+          },
+          {
+            "label": "スクール",
+            "url": "https://padel330.com/school"
+          },
+          {
+            "label": "体験会のご案内",
+            "url": "https://padel330.com/trial"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "ys-sports-garden",
@@ -148,56 +371,179 @@
       "name": "パデルワンくにじま",
       "region": "大阪",
       "area": "大阪府大阪市",
-      "url": "https://www.kunijima-tennis-sports.com/padel/"
+      "url": "https://www.kunijima-tennis-sports.com/padel/",
+      "facility": {
+        "setting": "屋外",
+        "rental": true,
+        "booking_url": "https://www.kunijima-tennis-sports.com/res/",
+        "sources": [
+          {
+            "label": "くにじまテニススポーツ パデル",
+            "url": "https://www.kunijima-tennis-sports.com/padel/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-one-shinkana",
       "name": "パデルワンしんかな",
       "region": "大阪",
       "area": "大阪府堺市",
-      "url": "https://www.padelone.jp/shinkana/"
+      "url": "https://www.padelone.jp/shinkana/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "booking_url": "https://www.padelone.jp/shinkana/%E4%BA%88%E7%B4%84%E3%83%9A%E3%83%BC%E3%82%B8/",
+        "sources": [
+          {
+            "label": "パデルワンしんかな トップ",
+            "url": "https://www.padelone.jp/shinkana/"
+          },
+          {
+            "label": "スクールのご案内",
+            "url": "https://www.padelone.jp/shinkana/school"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-osaka",
       "name": "パデル大阪",
       "region": "大阪",
       "area": "大阪府大阪市",
-      "url": "https://www.padel-osaka.com/"
+      "url": "https://www.padel-osaka.com/",
+      "facility": {
+        "setting": "屋内",
+        "booking_url": "https://labola.jp/r/shop/3160/calendar_week/",
+        "sources": [
+          {
+            "label": "パデル大阪 トップ",
+            "url": "https://www.padel-osaka.com/"
+          },
+          {
+            "label": "パデル大阪 レンタル用品",
+            "url": "https://www.padel-osaka.com/%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB%E7%94%A8%E5%93%81"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-one-hoshida",
       "name": "パデルワンほしだ",
       "region": "大阪",
       "area": "大阪府交野市",
-      "url": "https://padelone.jp/hoshida/"
+      "url": "https://padelone.jp/hoshida/",
+      "facility": {
+        "setting": "屋内",
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://padelone.jp/hoshida/rental-court-event-reservation",
+        "sources": [
+          {
+            "label": "パデルワンほしだ トップ",
+            "url": "https://padelone.jp/hoshida/"
+          },
+          {
+            "label": "スクール案内",
+            "url": "https://padelone.jp/hoshida/school"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-kobe-plus",
       "name": "パデル神戸プラス",
       "region": "兵庫",
       "area": "兵庫県神戸市",
-      "url": "https://www.padel-kobe.net/"
+      "url": "https://www.padel-kobe.net/",
+      "facility": {
+        "lessons": true,
+        "rental": true,
+        "sources": [
+          {
+            "label": "パデル神戸プラス 公式",
+            "url": "https://www.padel-kobe.net/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-dojo",
       "name": "PADEL DOJO",
       "region": "兵庫",
       "area": "兵庫県尼崎市",
-      "url": "https://padeldojo.jp/ja"
+      "url": "https://padeldojo.jp/ja",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://padeldojo.jp/ja/book",
+        "sources": [
+          {
+            "label": "PADEL DOJO トップ",
+            "url": "https://padeldojo.jp/ja"
+          },
+          {
+            "label": "PADEL DOJO アカデミー",
+            "url": "https://padeldojo.jp/ja/school"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padelvista-imabari",
       "name": "Padelvista imabari",
       "region": "愛媛",
       "area": "愛媛県今治市",
-      "url": "https://padelvista-imabari.com/"
+      "url": "https://padelvista-imabari.com/",
+      "facility": {
+        "setting": "屋外",
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "sources": [
+          {
+            "label": "Padelvista imabari トップ",
+            "url": "https://padelvista-imabari.com/"
+          },
+          {
+            "label": "施設案内",
+            "url": "https://padelvista-imabari.com/?page_id=147"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     },
     {
       "id": "padel-fukuoka",
       "name": "パデル福岡",
       "region": "福岡",
       "area": "福岡県福岡市",
-      "url": "https://padelfukuoka.com/"
+      "url": "https://padelfukuoka.com/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://padelfukuoka.com/reservation/",
+        "sources": [
+          {
+            "label": "パデル福岡 トップ",
+            "url": "https://padelfukuoka.com/"
+          },
+          {
+            "label": "スクールについて",
+            "url": "https://padelfukuoka.com/news/2485/"
+          }
+        ],
+        "checked_at": "2026-12-02"
+      }
     }
   ],
   "teams": [],

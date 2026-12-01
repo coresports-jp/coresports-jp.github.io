@@ -28,267 +28,1059 @@
       "id": "cs-asset-minato",
       "name": "CSアセット港サッカー場",
       "area": "名古屋市",
-      "region": "愛知"
+      "region": "愛知",
+      "url": "https://www.nespa.or.jp/facility/minato_soc/"
     },
     {
       "id": "edoriku",
       "name": "スピアーズえどりくフィールド",
       "area": "東京都江戸川区",
-      "region": "東京"
+      "region": "東京",
+      "url": "https://www.city.edogawa.tokyo.jp/e028/kuseijoho/gaiyo/shisetsuguide/bunya/sportsshisetsu/rikujokyogijo/index.html"
     },
     {
       "id": "hiroshima-koiki-2",
       "name": "広島広域公園第二球技場",
-      "region": "広島"
+      "region": "広島",
+      "url": "https://www.sports-or.city.hiroshima.jp/facilities/kouiki"
     },
     {
       "id": "iwanuma-athletic",
       "name": "岩沼市陸上競技場",
-      "region": "宮城"
+      "region": "宮城",
+      "url": "https://iwaspo.com/facility/athletics"
     },
     {
       "id": "oi-hockey",
       "name": "大井ホッケー競技場",
       "area": "東京都品川区",
-      "region": "東京"
+      "region": "東京",
+      "url": "https://tokyo-south-seaside-parks.com/oi-hockey/"
     },
     {
       "id": "okuzen-fs",
       "name": "オクゼン不動産フットボールスタジアム",
       "area": "福岡県春日市",
-      "region": "福岡"
+      "region": "福岡",
+      "url": "https://kasugapark.com/pickup/facility/sports/football/"
     },
     {
       "id": "takaragaike",
       "name": "宝が池球技場",
-      "region": "京都"
+      "region": "京都",
+      "url": "https://takaragaike-kyoto.jp/facilities/"
     },
     {
       "id": "takebishi-kyoto",
       "name": "たけびしスタジアム京都",
-      "region": "京都"
+      "region": "京都",
+      "url": "https://www.kyoto-sports.or.jp/facilities/detail.php?id=4"
     }
   ],
   "teams": [
     {
       "id": "ardito",
       "name": "Ardito",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/Ardito_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/ardito.lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "north-axis",
       "name": "North AXIS",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/northaxis_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/northaxis_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "sirius",
       "name": "SIRIUS",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/sirius_lax18"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/sirius_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "fusion",
       "name": "FUSION",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/fusion_lacrosse"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/fusion_lacrosseclub/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCF7z61xpwltUJj4pJVS0-rA"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "acl",
       "name": "ACL",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/alleycatslacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "arm-artista",
       "name": "ARM ARTISTA",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/artista_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/armartista/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "nlc-scherzo",
       "name": "NLC SCHERZO",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/nlc_scherzo"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/nlcscherzo/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "selfish",
       "name": "SELFISH",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/selfish_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/selfish_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "grizzlies",
       "name": "GRIZZLIES",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/grizzlies.lacrosse/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCaTd_feCmFd9QbOV7bcyTQQ"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "neo",
       "name": "NeO",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://neo-lacrosseclub.jp/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/Neolax2013"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/neosince2013/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kawasaki-falcons",
       "name": "KAWASAKI FALCONS",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://falconslacrosseclub.jp/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/FALCONSLACROSSE"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/falconslacrosseclub/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@KAWASAKIFALCONS"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "mistral",
       "name": "MISTRAL",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/lax_mistral"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/mistral.lax/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCMPl3TuNJMnrMWV2Ap5ojKQ"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hiroshima-u",
       "name": "広島大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://laxhiroshima.wixsite.com/website"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/Hiroshima_mLax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/hiroshima_mlax/"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://hiroshima-wlax.jimdofree.com/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/hu_lax_girls"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/hiroshima_wlax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kwansei-gakuin-u",
       "name": "関西学院大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://www.kglaxmen.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/kglacrosse"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/kglaxmen/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UC7vhXmfROhBjebxgddt1BKQ"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/kglacrossew"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/kglax_w/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCd2g6L52VzJNan-KABZpOrg"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "okayama-u",
       "name": "岡山大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/men_okalax_web"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/okayama_menslax/"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://okayamalacrosse.wixsite.com/oulax"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/ou_lacrosse"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCNx9dMmNp_mB-eFrDXnH3yQ"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kyushu-u",
       "name": "九州大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://kyushumenslacrosse.jp/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/ballena_lax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/ballena_kyushu/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/@%E4%B9%9D%E5%B7%9E%E5%A4%A7%E5%AD%A6%E7%94%B7%E5%AD%90%E3%83%A9%E3%82%AF%E3%83%AD%E3%82%B9%E9%83%A8"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/kyushuwlax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kyoto-sangyo-u",
       "name": "京都産業大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://www.kyoto-su.ac.jp/wr-campuslife/club/intro/0140.html"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/KSU_Girls_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/ksu_w_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.kyoto-su.ac.jp/wr-campuslife/club/intro/0140.html",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "fukuoka-u",
       "name": "福岡大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/fukuoka_doppe"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/fukuokalax_/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "waseda-u",
       "name": "早稲田大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://wlax-redbats.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/redbats_waseda"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/wasedalax_redbats/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/@%E6%97%A9%E7%A8%B2%E7%94%B0%E5%A4%A7%E5%AD%A6%E3%83%A9%E3%82%AF%E3%83%AD%E3%82%B9%E9%83%A8%E7%94%B7%E5%AD%90"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "tohoku-u",
       "name": "東北大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://www.tohokulax.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/tohoku_lax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/tohokumens_lax/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UCZ7or6ebToaf4rAQilkE4kw"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://www.humblers.jp/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/TOHOKU_HUMBLERS"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/tohoku.jolax.humblers/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "nittai-u",
       "name": "日本体育大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://nittaidai-lacrosse.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/Nittai_Lacrosse"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/nittai_lacrosse/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/NSSU_LAX"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/nssuwlacrosse/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCMeF2BAYn4p9tFvXCb5AW-A"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "keio-u",
       "name": "慶應義塾大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://www.keiomenslacrosse.com/"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/keiomlax/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/@keiomlax"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/keiowlax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/keiowlax/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UC2mRYMBsvsEAHERaQdsD54g"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "nagoya-u",
       "name": "名古屋大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://nu-mlax.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/NUL_Lizards"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/nu_lizards/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UCmAHvEM0ysEO0IyvXoulYXg"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/nulax_willaws"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCU3crqeMie7uM8Nqa4jYQaA"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "rakuno-gakuen-u",
       "name": "酪農学園大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/rgu_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/lax.rgu/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hokkaido-u",
       "name": "北海道大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/hokudai_lax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/hokudai_lax/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/huw_lax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/huwlax/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UC3XiDminxjSozepywQk4ecw"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hokkai-gakuen-u",
       "name": "北海学園大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://hokkaimenslax.amebaownd.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/hokkai_lacrosse"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/hgu_menslax/"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://creative3131.wixsite.com/hgu-w-lacrosse"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/HGU_lacrosse"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/hgu_women_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "otaru-shoka-u",
       "name": "小樽商科大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/ouc_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/ouc_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hokusei-gakuen-u",
       "name": "北星学園大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/hksi_lacrosse"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/hksi.lacrosse/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UCTdkOZvRyq5djIzIR6iWpEQ"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://hokuseigirlslax4.wixsite.com/hokuseigirls-lax"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/hokusei_lax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/hokuseigirls_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hokkaido-kagaku-u",
       "name": "北海道科学大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://www.hus.ac.jp/campuslife/activity/#club_13111"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/hus__lacrosse/"
+        }
+      ],
+      "links_source": "https://www.hus.ac.jp/campuslife/activity/#club_13111",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kurume-u",
       "name": "久留米大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/kurume_vespania/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "seinan-gakuin-u",
       "name": "西南学院大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://pando.life/seagulls"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/seinan_menslax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/seinan_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kitakyushu-shiritsu-u",
       "name": "北九州市立大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/Kitakyulax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/kitakyu_lacrosse/"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://kitakyu-univ-gaku.jp/sports/sports_369.html"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/kitaq_girls_lax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/kitakyulax/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/@user-xs9ke8ew7r"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "ritsumeikan-apu",
       "name": "立命館アジア太平洋大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/apulax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/apu_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "nakamura-gakuen-u",
       "name": "中村学園大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/n_lax7"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "iwate-u",
       "name": "岩手大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/Iwatemenslax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/iwatelax_ravens/"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://www4.hp-ez.com/hp/iwate-lax/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/IwateLAX"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/iwate.w.lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "fukushima-u",
       "name": "福島大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/fukushima_lax/"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://fukushimalacrosse.amebaownd.com/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/fu_lax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/fu_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "niigata-u",
       "name": "新潟大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/niigatalacrosse"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCz93YXfVQXSJahBHGMzekUg"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "tokushima-u",
       "name": "徳島大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://tokushima-lax.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/orangesunshines"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/tu_lax/"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://tokushimalax16.jimdofree.com/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/tokushimalax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/tokushima_womenlax/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCQS-DyQN33UkQhogLBOH2-w"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "yamaguchi-u",
       "name": "山口大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/yamaguchi_w_lax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/yamaguchi_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "shimane-u",
       "name": "島根大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://ameblo.jp/shimane-lax/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/shimalax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/shimalax_soul/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "chez",
       "name": "Chez",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/chez_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "toy",
       "name": "Toy",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/Toy_lax2017"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/toy_lax2017/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "stealers",
       "name": "Stealers",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://stealerslacrosse.tokyo/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/Stealers_Lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/stealers_lax/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@stealerslax"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "vikings",
       "name": "VIKINGS",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/vikings_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "valentia",
@@ -303,7 +1095,23 @@
     {
       "id": "hiroshima-shudo-u",
       "name": "広島修道大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://shudo-lax.amebaownd.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/shudo_woman_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/shudo_laxwoman/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "jaguars",
@@ -313,7 +1121,19 @@
     {
       "id": "chel",
       "name": "CHEL",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/chel_lacrosse"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/chel_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "sibylla",
@@ -328,12 +1148,44 @@
     {
       "id": "fukuoka-kyoiku-u",
       "name": "福岡教育大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/raccoons_utef"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/uteflax/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UColwj-l5uo5z0PPMqyFjo5Q"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "fuji-joshi-u",
       "name": "藤女子大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://fujiwulacrosse.wixsite.com/fujilacrosse"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/fuji_lacrosse"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/fujiwomenlax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hokkaido-gakusei-godo",
@@ -344,57 +1196,313 @@
     {
       "id": "rikkyo-u",
       "name": "立教大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://www.stplaxw.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/ultimatestplax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/rikkyo_wlacrosse/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@user-qj6hm5vi9k"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "tokai-u",
       "name": "東海大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://tokai-girls-lacrosse.amebaownd.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/murabitokai"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "aoyama-gakuin-u",
       "name": "青山学院大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://agulaxmen.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/eagles_agulax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/eagles_agulax/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UC56880abgB-E8ao_oQKJdoA"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://w-agulax.com/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/agu_lax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/agulax_aivy/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCHWwgXyB9LChqa-9QF9WqTw"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "tokyo-u",
       "name": "東京大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://tokyolaxhp.wixsite.com/tokyolaxgirls"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/CelesteTokyolax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/tokyo_girls_lax/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@Celeste-th1lz"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "meiji-u",
       "name": "明治大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://meiji-huskies.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/MEIJI_HUSKIES"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/meijimlax_huskies/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UCtyWyx6RXTLI-nIA2ro6How"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://meijilacrosse17.wixsite.com/website"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/meiji_lax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/meiji_lax/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UC1JNeQKI4oUtqiCAHjzT75Q"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "chuo-u",
       "name": "中央大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/user/bandits8125"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCVL9xPi3mrMj1R6OrOLQtTg"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "gakushuin-u",
       "name": "学習院大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UC_Ri7tiRiZg1YP_6twJnsZA"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://gakushuin-w-lacrosse.com/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/GakushuinLax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/gakushuin_lax/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCoMZVVm3xuyUNZ844gZTe1A"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hosei-u",
       "name": "法政大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://www.hoseiorange.jp/mens-lacrosse"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/hoseilacrosse"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/hoseimlax/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/@hoseimenslacrosse"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://www.hoseiorange.jp/womens-lacrosse"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCrE4Ecz3tfYA2xvEzWaXQFw"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "tokyo-nogyo-u",
       "name": "東京農業大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/Nodai_w_Lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/nodai_w_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "aichi-shukutoku-u",
       "name": "愛知淑徳大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://asu17lacrosse8.wixsite.com/mysite"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/asu12lacrosse"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/asu_lacrosse/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCAumX4iDaxWVCBddoIXavRQ"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "nanzan-u",
       "name": "南山大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://www.nanzanmmlax.com/"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/nanzan_mlax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/nanzan_mlax/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UC-l2boUTLx5orI1t13Ej87Q"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://laschicashp.wixsite.com/mysite"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/Nanzan_wlax"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/nanzanwlax_laschicas/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UCPs9qdWDJS6J6ep991bK7Ng"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "aichi-gakuin-u",
@@ -404,62 +1512,210 @@
     {
       "id": "aichi-kyoiku-u",
       "name": "愛知教育大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/auelacrosse"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kinjo-gakuin-u",
       "name": "金城学院大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/Kinjo_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/kinjo_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "gifu-u",
       "name": "岐阜大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UCd0yfY8H_DH2Ec5KeZwMWdA"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "dokkyo-u",
       "name": "獨協大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://dokkyo-mens-lacrosse.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/dokkyo_men_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/dokkyomlax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "seikei-u",
       "name": "成蹊大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/user/seikeilax"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "meiji-gakuin-u",
       "name": "明治学院大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://pando.life/mgu_lacrosse"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/mgu_lacrosse"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/mgu_lacrosse/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCMm9O3Tt4cUJHMdydiyulLA"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "hitotsubashi-u",
       "name": "一橋大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://serpentslax.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/serpentslax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/serpentslax/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/user/serpentskoho"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "chukyo-u",
       "name": "中京大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/chukyo_lax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "meijo-u",
       "name": "名城大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://meijouniv-laxlions.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/meijolax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/meijolax/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "gold-zealer",
       "name": "GOLD ZEALER",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/goldzealer"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/goldzealer/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "cyl",
       "name": "CYL",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/cyl.blue.panthers/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "help",
       "name": "HELP",
-      "kind": "クラブ"
+      "kind": "クラブ",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/help_lacrosse"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/help_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "raptors",
@@ -474,47 +1730,223 @@
     {
       "id": "ritsumeikan-u",
       "name": "立命館大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト（男子）",
+          "url": "https://ritslax2021.wixsite.com/ritsumeikan-mens-lax"
+        },
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/Rits_Lax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/rits_mens_lax/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UCdcnrR8RLBNp_Np2oGiFssw"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/rits_lacrosse"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/rits_lacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "doshisha-u",
       "name": "同志社大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X（男子）",
+          "url": "https://x.com/doshisha_lax"
+        },
+        {
+          "label": "Instagram（男子）",
+          "url": "https://www.instagram.com/dolax.doshisha/"
+        },
+        {
+          "label": "YouTube（男子）",
+          "url": "https://www.youtube.com/channel/UCu0l_EkePswasf0fl-4NxQg"
+        },
+        {
+          "label": "公式サイト（女子）",
+          "url": "https://www.doshishawomenslacrosse.com/"
+        },
+        {
+          "label": "X（女子）",
+          "url": "https://x.com/DOSHISHA_LAX_wo"
+        },
+        {
+          "label": "Instagram（女子）",
+          "url": "https://www.instagram.com/doshisha_lax_woman/"
+        },
+        {
+          "label": "YouTube（女子）",
+          "url": "https://www.youtube.com/channel/UC9IxWw1TQc65acAVFEhxOHg"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kansai-u",
       "name": "関西大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://kulax1990.wixsite.com/kulax"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/ku_lax_w1989"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/ku_lax_1990/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "mukogawa-joshi-u",
       "name": "武庫川女子大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://www2.hp-ez.com/hp/mwuno1"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/lavys_lax"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kindai-u",
       "name": "近畿大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://pando.life/kindai_w_lax"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/kindai_w_lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/kindai.w.lax/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCOt7UJpaieiSEXCQKohKD0A"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kobe-u",
       "name": "神戸大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://kobelaxmen.amebaownd.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/kobelaxmen"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/kobelax__storms/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCOiXHgq00PXqvGyRwRKbBGQ"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "kyoto-u",
       "name": "京都大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://kyotouniv-lax.jp/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/KyotoUniv_Lax"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/kyotouniv_lax/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCh6SFCmzHpm11KZkhz5UnZA"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "osaka-u",
       "name": "大阪大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "公式サイト",
+          "url": "https://osakalacrosse.amebaownd.com/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/osaka_lax"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCArPEoWWUwE4pIJAPwiA-lw"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     },
     {
       "id": "osaka-keizai-u",
       "name": "大阪経済大学",
-      "kind": "大学"
+      "kind": "大学",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/oue_lax10"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/ouelacrosse/"
+        }
+      ],
+      "links_source": "https://www.lacrosse.gr.jp/news/21525/",
+      "checked_at": "2026-12-02"
     }
   ],
   "leagues": [
