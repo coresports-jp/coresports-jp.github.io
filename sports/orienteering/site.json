@@ -12,10 +12,10 @@
   "org_url": "https://coresports.jp/",
   "operator": "株式会社オクノテ",
   "tracking": {
-    "ga4": "",
+    "ga4": "G-DG9RMLRJLG",
     "google_ads": "",
     "meta_pixel": ""
   },
-  "tracking_disclosed": [],
+  "tracking_disclosed": ["ga4"],
   "image_credit": "AI生成イメージ"
 }
