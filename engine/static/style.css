@@ -554,3 +554,15 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 /* 施設一覧のラベル（施設の公式サイトで確認した情報） */
 .venue-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .venue-tags .chip { font-size: 12px; }
+
+/* 広告（PR）の表示 */
+.ad-pr{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;line-height:1;padding:3px 6px;border-radius:4px;background:var(--ink);color:var(--paper,#fff);margin-right:8px;vertical-align:middle}
+.pr-notice{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.ad-inline{margin:20px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--card)}
+.ad-inline-lead{display:inline;margin:0;font-size:13px;font-weight:700}
+.ad-inline ul{list-style:none;margin:8px 0 0;padding:0}
+.ad-inline li{margin:4px 0;font-size:14px}
+.ad-inline img[width="1"],.ad-raw img[width="1"]{position:absolute;width:1px;height:1px;opacity:0}
+.ad-inline .ad-kind,.ad-raw .ad-kind{display:block;font-size:11px;color:var(--muted)}
+.ad-raw{flex-direction:column;align-items:flex-start}
+.ad-slot .ad-raw + .ad-raw{margin-top:12px}

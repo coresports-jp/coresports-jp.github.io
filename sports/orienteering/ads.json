@@ -19,7 +19,18 @@
     "article-bottom": {
       "size": "rect",
       "note": "観戦メモ：本文の下",
-      "items": []
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "BROOKS",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1LR2GI+5GZE+BXB8X\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"BROOKS（広告）\" src=\"https://www27.a8.net/svt/bgt?aid=261202435097&wid=001&eno=01&mid=s00000025529002003000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIH37+1LR2GI+5GZE+BXB8X\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "エルブレス",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1MCI2A+4ABU+I1NCH\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"エルブレス（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435098&wid=001&eno=01&mid=s00000020001003031000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIH37+1MCI2A+4ABU+I1NCH\" alt=\"\">"
+        }
+      ]
     },
     "team-bottom": {
       "size": "banner",
@@ -30,6 +41,23 @@
       "size": "rect",
       "note": "開催地ページ：大会一覧の下（コンパス・シューズなど）",
       "items": []
+    },
+    "guide-gear": {
+      "size": "text",
+      "note": "ガイド：チェックリストの下（用品のテキスト広告）",
+      "lead": "走りやすいシューズや、雨具などのアウトドア用品を探すなら",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "BROOKS",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1LR2GI+5GZE+BWVTE\" rel=\"nofollow sponsored noopener\" target=\"_blank\">アメリカでシェアNO.1のランニングシューズブランド【BROOKS】</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIH37+1LR2GI+5GZE+BWVTE\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "エルブレス",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1MCI2A+4ABU+HXSGI\" rel=\"nofollow sponsored noopener\" target=\"_blank\">アウトドア用品【L-Breath】</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BIH37+1MCI2A+4ABU+HXSGI\" alt=\"\">"
+        }
+      ]
     }
   },
   "_item_example": {
