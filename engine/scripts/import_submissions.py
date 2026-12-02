@@ -36,9 +36,11 @@ FIELD_COLUMNS = {
     "cheer": {},
     "personal_best": {"種目": "lift", "重さ（kg）": "weight_kg", "用具": "equipment", "男女": "sex", "階級": "weight_class", "体重（kg）": "bodyweight_kg",
                       "達成日": "achieved_on", "大会か練習か": "setting"},
-    "recruit": {"募集の種類": "kind", "団体名": "organizer", "都道府県": "region", "市区町村": "area", "活動日時": "schedule", "対象者": "target",
-                "費用": "fee", "初心者の参加": "beginner_ok", "募集の案内ページのURL": "contact_url", "掲載期限": "expires"},
+    "recruit": {"募集の種類": "kind", "団体名": "organizer", "活動地域（都道府県）": "region", "活動地域（市区町村）": "area", "活動日時": "schedule",
+                "募集の対象者": "target", "費用": "fee", "初心者の参加（募集）": "beginner_ok", "募集の案内ページのURL": "contact_url", "掲載期限": "expires"},
 }
+# 本文の列。フォームで種類ごとに文字数の上限を変えるため、応援メッセージ・自己ベストは専用の質問でもよい（どちらか空でないほうを使う）
+BODY_COLUMNS = {"cheer": ["応援メッセージ（200文字以内）", "本文"], "personal_best": ["ひとこと（200文字以内）", "本文"]}
 SHORT_TYPES = ("cheer", "personal_best")   # 題名なし・本文は200字まで
 PRIVATE_COLUMNS = {"メールアドレス", "投稿者と団体との関係", "審査メモ"}   # 読み込まない
 LIMITS = {"title": 80, "body": 3000, "author_display_name": 30}
@@ -97,7 +99,7 @@ def row_to_submission(row, existing):
     old = existing.get(sid, {})
     s = {"submission_id": sid, "type": t,
          "title": "" if t in SHORT_TYPES else clean(row.get("タイトル"), LIMITS["title"]),
-         "body": clean(row.get("本文"), L.CHEER_MAX if t in SHORT_TYPES else LIMITS["body"]),
+         "body": clean(next((row[c] for c in BODY_COLUMNS.get(t, ["本文"]) if clean(row.get(c))), ""), L.CHEER_MAX if t in SHORT_TYPES else LIMITS["body"]),
          "author_display_name": clean(row.get("表示名"), LIMITS["author_display_name"]),
          "related_event_id": clean(row.get("大会ID")), "related_team_id": clean(row.get("チームID")), "related_venue_id": clean(row.get("施設ID")),
          "source_url": clean(row.get("確認したURL")),
