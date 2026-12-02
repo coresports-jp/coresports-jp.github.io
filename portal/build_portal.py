@@ -59,8 +59,7 @@ def ad_box(ads, name):
     items = ads[name].get("items", [])
     if not items:
         return ""
-    rows = "".join('<div class="ad-item">%s<small class="ad-kind">提供：%s　%s</small></div>' % (
-        it["html"], html.escape(it["advertiser"]), "成果報酬型広告" if it["kind"] == "affiliate" else "広告") for it in items)
+    rows = "".join('<div class="ad-item">%s<small class="ad-kind">提供：%s</small></div>' % (it["html"], html.escape(it["advertiser"])) for it in items)
     return '<div class="ad-box"><p class="ad-label">広告</p>%s</div>' % rows
 
 

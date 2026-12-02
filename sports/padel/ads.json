@@ -1,5 +1,5 @@
 {
-  "_comment": "広告・アフィリエイト枠。items が空の枠は公開ページに出さない（python3 build.py --ads-preview で枠の位置を確認できる）。リンクには自動で rel=\"sponsored noopener\" と「広告」表示が付く。html を使う場合は <script> と on〜 属性は不可（検証でエラー）。 各 item に kind（affiliate / ad）を必ず入れる。affiliate は「成果報酬型広告」と表示する。",
+  "_comment": "広告・アフィリエイト枠。items が空の枠は公開ページに出さない（python3 build.py --ads-preview で枠の位置を確認できる）。リンクには自動で rel=\"sponsored noopener\" と「広告」表示が付く。html を使う場合は <script> と on〜 属性は不可（検証でエラー）。 各 item に kind（affiliate / ad）を必ず入れる。（kind は記録用。画面には枠の「広告」と「提供：広告主」を表示する）",
   "slots": {
     "home-mid": {
       "size": "banner",

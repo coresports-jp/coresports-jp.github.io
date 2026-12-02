@@ -149,7 +149,7 @@ summary: 一覧とmeta descriptionに使う1〜2文
 ## 広告枠（ads.json）
 
 - 枠: `home-mid`（トップ）、`calendar-bottom`、`event-detail`、`article-side`、`team-bottom`、`venue-bottom`。`items` が空の枠は公開ページに出さない。`python3 build.py --ads-preview --out /tmp/ads` で枠の位置を確認できる。
-- 1件 = `{kind, title, text, url, image, advertiser}`。`kind` は `affiliate`（成果報酬型。「成果報酬型広告」と表示）か `ad`（純広告）で必須。リンクには自動で `rel="sponsored noopener"` と「広告」表示が付く（景品表示法のステルスマーケティング規制・検索エンジンの有料リンク指針に対応）。画像は `static/ads/` に置き、`width`/`height` を指定する。
+- 1件 = `{kind, title, text, url, image, advertiser}`。`kind` は `affiliate`（成果報酬型）か `ad`（純広告）で必須（記録用。表示は枠の「広告」と「提供：広告主」）。リンクには自動で `rel="sponsored noopener"` と「広告」表示が付く（景品表示法のステルスマーケティング規制・検索エンジンの有料リンク指針に対応）。画像は `static/ads/` に置き、`width`/`height` を指定する。
 - ASPの広告コードを使う場合は `{"kind": "affiliate", "html": "..."}`。`<script>`・`on〜` 属性・`javascript:` はエラー、リンクに `rel="sponsored"` がないとエラー（画像＋リンク型のコードを使う）。
 - 記事本文にアフィリエイト（ASP・Amazon等）のリンクを置くと検証でエラー。広告主の依頼・対価による記事（PR記事）を表示する仕組みはまだない。導入するときは、記事一覧のカードと記事冒頭に「PR」、記事内に広告主名を出す実装と検証を先に作る（入口サイトの広告掲載ポリシーに明記済み）。
 - 枠は CSS で高さを確保している（`banner` 110px、`rect` 280px）。広告の読み込みでレイアウトがずれないようにするため。

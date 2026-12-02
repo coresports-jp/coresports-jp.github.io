@@ -309,6 +309,11 @@ def check_ads_disclosed(ads, site):
                              "site.json の tracking_disclosed に %s を追加してください" % (key, key))
 
 
+def ad_by(it):
+    """広告の下に添える広告主の表示（「提供：○○」）。広告であることは枠の「広告」「PR」とページ上部の PR 表示で示す。"""
+    return ("提供：%s" % e(it["advertiser"])) if it.get("advertiser") else "広告"
+
+
 def ad_slot(name, ctx):
     """広告・アフィリエイト枠。ads.json の items が空なら何も出さない（--ads-preview では枠の位置を表示）。"""
     slot = ctx["ads"].get("slots", {}).get(name)
@@ -324,16 +329,13 @@ def ad_slot(name, ctx):
     out = []
     for it in items:
         if it.get("html"):
-            out.append('<div class="ad-item ad-raw">%s<small class="ad-kind">%s%s</small></div>' % (
-                it["html"], ("提供：%s　" % e(it["advertiser"])) if it.get("advertiser") else "",
-                "成果報酬型広告" if it.get("kind") == "affiliate" else "広告"))
+            out.append('<div class="ad-item ad-raw">%s<small class="ad-kind">%s</small></div>' % (it["html"], ad_by(it)))
             continue
         img = ('<img src="{{root}}%s" alt="" loading="lazy" width="%d" height="%d">' % (
             e(it["image"]), it.get("width", 120), it.get("height", 120))) if it.get("image") else ""
         out.append('<a class="ad-item" href="%s" rel="sponsored noopener" target="_blank">%s<span class="ad-text"><b>%s</b>%s%s</span></a>' % (
             e(it["url"]), img, e(it["title"]), ("<span>%s</span>" % e(it["text"])) if it.get("text") else "",
-            "<small>%s%s</small>" % (("提供：%s" % e(it["advertiser"])) if it.get("advertiser") else "",
-                                     "（成果報酬型広告）" if it.get("kind") == "affiliate" else "")))
+            "<small>%s</small>" % ad_by(it)))
     return '<aside class="ad-slot ad-%s" aria-label="広告"><p class="ad-label">広告</p>%s</aside>' % (size, "".join(out))
 
 
@@ -346,9 +348,7 @@ def ad_inline(name, ctx):
     if not items:
         return ""
     lead = ('<p class="ad-inline-lead">%s</p>' % e(slot["lead"])) if slot.get("lead") else ""
-    rows = "".join('<li>%s<small class="ad-kind">%s%s</small></li>' % (
-        it["html"], ("提供：%s　" % e(it["advertiser"])) if it.get("advertiser") else "",
-        "成果報酬型広告" if it.get("kind") == "affiliate" else "広告") for it in items)
+    rows = "".join('<li>%s<small class="ad-kind">%s</small></li>' % (it["html"], ad_by(it)) for it in items)
     return '<aside class="ad-inline" aria-label="広告"><span class="ad-pr">PR</span>%s<ul>%s</ul></aside>' % (lead, rows)
 
 
