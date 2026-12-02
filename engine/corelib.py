@@ -50,10 +50,17 @@ ARTICLE_TYPES = {
 LIST_FIELDS = ("events", "leagues", "teams")
 
 
+# ASP（アフィリエイト）の広告コード・リンクのドメイン。ads.json にあれば、プライバシーポリシーへの記載（site.json の tracking_disclosed）が必要
+ASP_HOSTS = {"a8": r"a8\.net", "moshimo": r"moshimo\.com", "valuecommerce": r"valuecommerce\.(?:com|ne\.jp)",
+             "accesstrade": r"accesstrade\.net", "afb": r"afi-b\.com", "felmat": r"felmat\.net", "rentracks": r"rentracks\.jp",
+             "rakuten_affiliate": r"afl\.rakuten\.co\.jp|hb\.afl\.rakuten", "amazon_associates": r"amzn\.to|amazon\.co\.jp/[^\"']*[?&]tag="}
+
+
 def og_key(spec):
     """OGP 画像の内容（題名・日付など）の指紋。make_og.py が画像の JPEG コメントに入れ、ビルドが照合する。"""
     raw = json.dumps([spec.get(k, "") for k in ("label", "title", "sub")], ensure_ascii=False)
-    return "coresports-og:" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+    # og2: 画像の中の「AI生成イメージ」の表記をやめた版（それより前の画像は使わない）
+    return "coresports-og2:" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def og_stamp(path):
@@ -231,7 +238,9 @@ SUBMISSION_TYPES = {
     "venue_profile": {"label": "施設紹介", "provider": "venue", "needs": ["related_venue_id"]},
     "event_listing": {"label": "大会・イベント", "provider": "organizer", "needs": []},
     "report": {"label": "観戦・参加レポート", "provider": "reader", "needs": ["related_event_id"]},
+    "cheer": {"label": "応援メッセージ", "provider": "reader", "needs": []},   # チームか大会あて（related_team_id か related_event_id）。題名なし
 }
+CHEER_MAX = 200   # 応援メッセージの本文の上限（文字）
 PROVIDER_LABELS = {"official": "公式情報ベース", "team": "チーム提供", "venue": "施設提供", "organizer": "主催者提供", "reader": "読者の投稿"}
 SUBMISSION_PUBLIC_KEYS = {"submission_id", "type", "title", "body", "author_display_name", "related_event_id", "related_team_id",
                           "related_venue_id", "source_url", "permission_confirmed", "moderation_status", "submitted_at", "reviewed_at",
@@ -242,6 +251,7 @@ SUBMISSION_FIELDS = {   # 種類ごとの追加項目（fields）。値はすべ
     "event_listing": {"category", "event_kind", "date", "date_end", "start_time", "region", "venue_name", "organizer", "target",
                       "beginner_ok", "spectators_ok", "fee", "deadline", "official_url", "entry_url"},
     "report": {"kind"},
+    "cheer": set(),
 }
 SUB_ID_RE = re.compile(r"^s\d{8}-\d{2,6}$")          # 例 s20261201-102345（受付日と時刻。import_submissions.py が付ける）
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
@@ -283,10 +293,17 @@ def check_submission(s, events=None, teams=None, venues=None, categories=None):
         errs.append("%s: type は %s のいずれか" % (sid, " / ".join(SUBMISSION_TYPES)))
         return errs
     for k in ("title", "body", "reviewed_at", "published_at", "submitted_at"):
+        if k == "title" and t == "cheer":
+            continue
         if not s.get(k):
             errs.append("%s: %s が必要です" % (sid, k))
-    if t == "report" and not s.get("author_display_name"):
-        errs.append("%s: レポートには表示名（author_display_name）が必要です" % sid)
+    if t in ("report", "cheer") and not s.get("author_display_name"):
+        errs.append("%s: レポート・応援メッセージには表示名（author_display_name）が必要です" % sid)
+    if t == "cheer":
+        if not (s.get("related_team_id") or s.get("related_event_id")):
+            errs.append("%s: 応援メッセージには related_team_id か related_event_id（あて先のチームか大会）が必要です" % sid)
+        if len(s.get("body") or "") > CHEER_MAX:
+            errs.append("%s: 応援メッセージの本文は %d 文字まで" % (sid, CHEER_MAX))
     if s.get("permission_confirmed") is not True:
         errs.append("%s: 掲載の許諾（permission_confirmed: true）がありません" % sid)
     if s.get("moderation_status") not in ("published",):

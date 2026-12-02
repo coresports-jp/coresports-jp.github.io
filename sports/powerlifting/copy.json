@@ -48,7 +48,8 @@
     "calendar",
     "notes",
     "venues",
-    "guide"
+    "guide",
+    "rules"
   ],
   "tabbar": [
     "home",

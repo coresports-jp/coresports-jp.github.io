@@ -22,7 +22,7 @@
 ## 文言・画像
 
 - 文言は `copy.json`、ガイドは `guide.html`（3種目・3回の試技・3人の審判の判定など、競技規則の基本だけ。選手の話は書かない）。
-- 画像は `docs/image-prompts.json`（顔・ロゴ・文字なし）で `python3 sport.py powerlifting gen_images` から生成。「AI生成イメージ」を表示する。
+- 画像は `docs/image-prompts.json`（顔・ロゴ・文字なし）で `python3 sport.py powerlifting gen_images` から生成。画像生成AIの画像であることはフッターの脚注で説明する（画像の上には表記を重ねない）。
 
 ## 定期確認と記事
 

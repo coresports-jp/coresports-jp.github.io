@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 FIX = Path(__file__).resolve().parent / "fixtures" / "form_responses.csv"
 SPORT = REPO / "sports" / "lacrosse"
-PRIVATE = ["@example.com", "広報担当", "主催者（テスト）", "非公開のメモ", "保留のテスト"]
+PRIVATE = ["@example.com", "広報担当", "主催者（テスト）", "非公開のメモ", "保留のテスト", "OB（テスト）"]
 failures = []
 
 
@@ -70,6 +70,10 @@ def main():
         check("みんなの投稿" in (dist / "index.html").read_text(encoding="utf-8"), "トップとメニューに「みんなの投稿」が出る")
         acl = (dist / "teams/acl/index.html").read_text(encoding="utf-8")
         check("テスト：はじめての観戦" in acl, "関連するチームのページにレポートが出る")
+        check("テスト：チームへの応援メッセージ" in team and "テスト応援団" in team, "チームページに応援メッセージが出る")
+        check("テスト：大会への応援メッセージ" in kyoto, "大会ページに応援メッセージが出る")
+        check("テスト：長すぎる応援" not in data, "200字を超える応援メッセージは取り込まない")
+        check('id="cheer"' in acl and "応援メッセージを送る" in acl, "メッセージのないチームのページにも応援メッセージの募集が出る")
 
         # 非公開にする
         rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))

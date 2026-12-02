@@ -502,6 +502,15 @@ def validate_copy(path, data):
         err("copy.json tabbar: スマートフォンのタブは5つまでです")
     if not (L.ROOT / "guide.html").exists():
         err("guide.html（はじめての観戦ガイド）がありません")
+    rules = L.ROOT / "rules.html"
+    if any("rules" in c.get(m, []) for m in ("nav", "tabbar")) and not rules.exists():
+        err("copy.json: メニューに rules がありますが rules.html（ルール解説）がありません")
+    if rules.exists():
+        rt = rules.read_text(encoding="utf-8")
+        if 'class="rules-sources"' not in rt or not re.search(r"確認 \d{4}-\d{2}-\d{2}", rt):
+            err("rules.html: 出典と確認日（<aside class=\"rules-sources\"> と「確認 YYYY-MM-DD」）が必要です")
+        if re.search(r'href="http://', rt):
+            err("rules.html: リンクは https だけにしてください")
 
 
 def validate_submissions(path, data, events_by_id):

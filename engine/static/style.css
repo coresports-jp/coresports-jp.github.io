@@ -209,10 +209,14 @@ select{min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding
 .pc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0!important;font-size:13px!important;color:var(--muted)!important}
 .chip{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:12px;font-weight:700}
 .chip-ai{background:var(--lime);color:var(--lime-ink)}
-.post-card.is-lead{grid-column:span 2;grid-row:span 2}
+/* 先頭の記事は横いっぱいの横長カード（左に画像、右に本文）。下に3列のカードが並ぶ */
+.post-card.is-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.post-card.is-lead .pc-link,.post-card.is-lead .cover{height:100%}
 .post-card.is-lead .cover{aspect-ratio:16/9}
-.post-card.is-lead .cv-en{font-size:clamp(44px,7vw,88px);left:22px;bottom:14px}
-.post-card.is-lead h3{font-size:24px}
+.post-card.is-lead .cv-en{font-size:clamp(44px,6vw,80px);left:22px;bottom:14px}
+.post-card.is-lead .pc-body{padding:28px 32px;justify-content:center;gap:10px}
+.post-card.is-lead h3{font-size:clamp(22px,2.2vw,28px)}
+.post-card.is-lead .pc-body p{font-size:15px}
 
 /* ---------- results / leaders ---------- */
 .result-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -266,7 +270,23 @@ select{min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding
 
 /* ---------- article ---------- */
 .read-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40}
-.article-head{max-width:980px}
+/* 記事：左に本文（見出し・画像・本文を同じ幅に揃える）、右に広告と関連する記事 */
+.article-layout{display:grid;grid-template-columns:minmax(0,760px) 300px;justify-content:center;gap:56px;align-items:start}
+.article{min-width:0}
+.article-side{position:sticky;top:84px;display:flex;flex-direction:column;gap:20px;padding-top:32px}
+.article-side .ad-slot{margin:0;padding:12px}
+.article-side .ad-raw{align-items:center}
+.article-side .ad-raw img{max-width:100%;height:auto}
+.side-box h2{font-size:15px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.side-posts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.side-posts a{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;text-decoration:none;color:var(--ink)}
+.sp-img{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--teal-d)}
+.sp-img img{width:100%;height:100%;object-fit:cover}
+.sp-text{display:flex;flex-direction:column;gap:2px}
+.sp-text small{font-size:11px;color:var(--muted);font-weight:700}
+.sp-text b{font-size:14px;line-height:1.5}
+.side-posts a:hover b{text-decoration:underline}
+.article-head{max-width:none}
 .article-head h1{font-size:clamp(30px,4.6vw,52px);line-height:1.25;margin:10px 0 8px}
 .byline{font-size:13px;color:var(--muted);margin:0 0 24px}
 .article-cover{position:relative;aspect-ratio:21/9;border-radius:var(--radius);overflow:hidden;background:var(--teal-d);margin-bottom:12px}
@@ -355,8 +375,15 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 
 /* ---------- mobile ---------- */
 .tabbar{display:none}
+@media (max-width:1080px){
+  .article-layout{grid-template-columns:minmax(0,760px);gap:0}
+  .article-side{position:static;padding-top:8px;max-width:760px}
+  .side-posts{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
 @media (max-width:960px){
   .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .post-card.is-lead{grid-template-columns:1fr}
+  .post-card.is-lead .pc-body{padding:18px 22px 22px}
   .leaders{grid-template-columns:repeat(2,minmax(0,1fr))}
   .site-header nav a{padding:8px 8px}
   .nav-cta{display:none}
@@ -395,7 +422,7 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
   .filter-group select{width:100%}
   .detail>div{grid-template-columns:1fr;gap:2px}
   .post-grid,.related .post-grid{grid-template-columns:1fr}
-  .post-card.is-lead{grid-column:auto;grid-row:auto}
+  .post-card.is-lead{grid-column:auto}
   .post-card.is-lead h3{font-size:20px}
   .leaders{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding-right:18px}
   .leader{flex:0 0 72%;scroll-snap-align:start}
@@ -566,3 +593,25 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .ad-inline .ad-kind,.ad-raw .ad-kind{display:block;font-size:11px;color:var(--muted)}
 .ad-raw{flex-direction:column;align-items:flex-start}
 .ad-slot .ad-raw + .ad-raw{margin-top:12px}
+
+/* 応援メッセージ（読者の投稿） */
+.cheer h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cheer h2 .chip{font-size:12px}
+.cheer-list{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.cheer-msg{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:14px 16px}
+.cheer-msg p{margin:0 0 6px;font-size:15px;line-height:1.7;white-space:pre-line}
+.cheer-msg small{font-size:12px;color:var(--muted);font-weight:700}
+.cheer-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--lime);color:var(--lime-ink);border-radius:var(--radius);padding:16px 20px;margin-top:4px}
+.cheer-cta p{margin:0;font-size:14px;font-weight:700;flex:1 1 320px}
+.cheer-cta .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ルール解説（rules.html） */
+.rules-toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 22px;margin:0 0 8px}
+.rules-toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:32px;font-size:15px;line-height:1.9}
+.rules-toc a{color:var(--ink)}
+.rules h2{scroll-margin-top:84px}
+.rules h3{font-size:19px}
+.rules-sources{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 22px 16px;font-size:14px}
+.rules-sources h2{font-size:17px;border-top:0;padding-top:12px;margin-top:8px}
+.rules-sources li{font-size:14px;color:var(--ink-2)}
+@media (max-width:640px){.rules-toc ol{columns:1}}

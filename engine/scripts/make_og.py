@@ -6,7 +6,7 @@
   python3 sport.py padel make_og --font <path>  # フォントを指定する
 
 描くのは、ビルドが記録した大会名・記事の題名・日付・会場だけ（ページに表示している内容と同じ）。選手の名前や写真は使わない。
-背景は競技のキービジュアル（static/img/hero.jpg）なので、右下に「AI生成イメージ」を入れる（site.json の image_credit）。
+背景は競技のキービジュアル（static/img/hero.jpg）。画像生成AIの画像だが、画像の中には表記を入れない（サイトのフッターの脚注で説明する）。
 画像には内容の指紋を入れ、ビルドは指紋が今の内容と合う画像だけを使う（大会の日程を直して画像を作り直していなければ、共通の画像に戻る）。
 記録にない画像（公開をやめた記事など）は削除する。内容が同じなら同じ画像になるので、git の差分は変わったものだけになる。
 画像がない大会・記事は、これまでどおり競技の共通の画像を使う。
@@ -113,10 +113,6 @@ def render(spec, bg, site, fp):
     sub_f = font(fp, 30, 500)
     sub = wrap(d, spec["sub"], sub_f, W - 2 * x, 1)[0] if spec.get("sub") else ""
     d.text((x, H - 104), sub, font=sub_f, fill=MUTED)
-    if site.get("image_credit"):
-        cf = font(fp, 18, 500)
-        t = site["image_credit"]
-        d.text((W - 28 - d.textlength(t, font=cf), H - 40), t, font=cf, fill=MUTED)
     return img
 
 
