@@ -448,8 +448,8 @@ def validate_ads(path):
         err("ads.json を読めません: %s" % ex)
         return
     for name, slot in ads.get("slots", {}).items():
-        if slot.get("size") not in ("banner", "rect"):
-            err("ads.json[%s]: size は banner / rect" % name)
+        if slot.get("size") not in ("banner", "rect", "text"):
+            err("ads.json[%s]: size は banner / rect / text（本文中のテキスト広告。ガイドの {{ad:枠名}}）" % name)
         for j, it in enumerate(slot.get("items", [])):
             where = "ads.json[%s].items[%d]" % (name, j)
             if it.get("kind") not in ("ad", "affiliate"):

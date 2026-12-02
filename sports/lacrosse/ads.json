@@ -19,7 +19,13 @@
     "article-bottom": {
       "size": "rect",
       "note": "観戦メモ：本文の下",
-      "items": []
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"スーパースポーツゼビオ（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435095&wid=001&eno=01&mid=s00000020001001124000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" alt=\"\">"
+        }
+      ]
     },
     "team-bottom": {
       "size": "banner",
@@ -30,6 +36,18 @@
       "size": "rect",
       "note": "会場ページ：大会一覧の下（交通・宿泊など）",
       "items": []
+    },
+    "guide-gear": {
+      "size": "text",
+      "note": "ガイド：チェックリストの下（用品のテキスト広告）",
+      "lead": "観戦グッズや、ラクロスを始めるときの用品を探すなら",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+5YJRM\" rel=\"nofollow sponsored noopener\" target=\"_blank\">【公式】スポーツ用品総合通販ならスーパースポーツゼビオ</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+5YJRM\" alt=\"\">"
+        }
+      ]
     }
   },
   "_item_example": {

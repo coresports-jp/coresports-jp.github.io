@@ -94,6 +94,9 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     if noindex or kind == "404":
         canonical += '<meta name="robots" content="noindex">\n'
     canonical += "".join(jsonld(x) for x in ld if x)
+    if 'class="ad-item' in content or 'class="ad-inline' in content:
+        # 広告を表示するページは、ファーストビュー（本文の先頭）に「PR」を表示する（景品表示法のステルスマーケティング規制）
+        content = '<div class="wrap">%s</div>\n' % PR_NOTICE + content
     values = {
         "title": e(title),
         "description": e(description or site["description"]),
@@ -321,7 +324,9 @@ def ad_slot(name, ctx):
     out = []
     for it in items:
         if it.get("html"):
-            out.append('<div class="ad-item ad-raw">%s%s</div>' % (it["html"], '<small class="ad-kind">成果報酬型広告</small>' if it.get("kind") == "affiliate" else ""))
+            out.append('<div class="ad-item ad-raw">%s<small class="ad-kind">%s%s</small></div>' % (
+                it["html"], ("提供：%s　" % e(it["advertiser"])) if it.get("advertiser") else "",
+                "成果報酬型広告" if it.get("kind") == "affiliate" else "広告"))
             continue
         img = ('<img src="{{root}}%s" alt="" loading="lazy" width="%d" height="%d">' % (
             e(it["image"]), it.get("width", 120), it.get("height", 120))) if it.get("image") else ""
@@ -330,6 +335,24 @@ def ad_slot(name, ctx):
             "<small>%s%s</small>" % (("提供：%s" % e(it["advertiser"])) if it.get("advertiser") else "",
                                      "（成果報酬型広告）" if it.get("kind") == "affiliate" else "")))
     return '<aside class="ad-slot ad-%s" aria-label="広告"><p class="ad-label">広告</p>%s</aside>' % (size, "".join(out))
+
+
+def ad_inline(name, ctx):
+    """本文の関連する箇所に置くテキスト広告（ガイドの {{ad:枠名}}）。ads.json の枠の items の html を「PR」付きの囲みで出す。"""
+    slot = ctx["ads"].get("slots", {}).get(name)
+    if slot is None:
+        raise SystemExit("ads.json に枠 %s がありません" % name)
+    items = slot.get("items", [])
+    if not items:
+        return ""
+    lead = ('<p class="ad-inline-lead">%s</p>' % e(slot["lead"])) if slot.get("lead") else ""
+    rows = "".join('<li>%s<small class="ad-kind">%s%s</small></li>' % (
+        it["html"], ("提供：%s　" % e(it["advertiser"])) if it.get("advertiser") else "",
+        "成果報酬型広告" if it.get("kind") == "affiliate" else "広告") for it in items)
+    return '<aside class="ad-inline" aria-label="広告"><span class="ad-pr">PR</span>%s<ul>%s</ul></aside>' % (lead, rows)
+
+
+PR_NOTICE = '<p class="pr-notice" role="note"><span class="ad-pr">PR</span>このページには広告（アフィリエイト広告を含む）が表示されます。広告は「PR」「広告」と表示した枠の中にあります。</p>'
 
 
 def first_start(ev):
@@ -858,6 +881,7 @@ def C(ctx, key):
 def guide_html(ctx):
     """はじめての観戦ガイド（sports/<slug>/guide.html）。{{illust:ファイル名}} はイラストに置き換える。"""
     text = (ROOT / "guide.html").read_text(encoding="utf-8").rstrip("\n")
+    text = re.sub(r"\{\{ad:([\w-]+)\}\}", lambda m: ad_inline(m.group(1), ctx), text)
     return re.sub(r"\{\{illust:([\w.-]+)\}\}", lambda m: illust(m.group(1)), text)
 
 

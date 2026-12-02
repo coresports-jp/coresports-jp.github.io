@@ -19,7 +19,18 @@
     "article-bottom": {
       "size": "rect",
       "note": "観戦メモ：本文の下",
-      "items": []
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "GORILLA SQUAD",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1L5MUQ+5XUC+5Z6WX\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"GORILLA SQUAD（広告）\" src=\"https://www20.a8.net/svt/bgt?aid=261202435096&wid=001&eno=01&mid=s00000027714001004000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIH37+1L5MUQ+5XUC+5Z6WX\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "Naturecan",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1O4SVM+4RJK+601S1\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"Naturecan（広告）\" src=\"https://www26.a8.net/svt/bgt?aid=261202435101&wid=001&eno=01&mid=s00000022232001008000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIH37+1O4SVM+4RJK+601S1\" alt=\"\">"
+        }
+      ]
     },
     "team-bottom": {
       "size": "banner",
@@ -30,6 +41,23 @@
       "size": "rect",
       "note": "会場ページ：大会一覧の下（交通・宿泊など）",
       "items": []
+    },
+    "guide-gear": {
+      "size": "text",
+      "note": "ガイド：チェックリストの下（用品のテキスト広告）",
+      "lead": "トレーニングを始めるときのギア・食品を探すなら",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "GORILLA SQUAD",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1L5MUQ+5XUC+5YJRM\" rel=\"nofollow sponsored noopener\" target=\"_blank\">プロ監修ギアで限界を超えろ！筋トレ専門ブランドEC【GORILLA SQUAD】</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIH37+1L5MUQ+5XUC+5YJRM\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "Naturecan",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1O4SVM+4RJK+5YJRM\" rel=\"nofollow sponsored noopener\" target=\"_blank\">Naturecan</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BIH37+1O4SVM+4RJK+5YJRM\" alt=\"\">"
+        }
+      ]
     }
   },
   "_item_example": {
