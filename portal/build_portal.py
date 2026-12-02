@@ -16,6 +16,53 @@ DIST = ROOT / "dist"
 
 
 
+def asp_hosts():
+    """ASP（アフィリエイト）のドメイン。競技サイトと同じ engine/corelib.py の ASP_HOSTS"""
+    import sys
+    sys.path.insert(0, str(ROOT / "engine"))
+    import corelib   # noqa: E402
+    return corelib.ASP_HOSTS
+
+
+PR_NOTICE = ('<div class="wrap"><p class="pr-notice" role="note"><span class="ad-pr">PR</span>このページには広告（アフィリエイト広告を含む）が表示されます。'
+             '広告は「PR」「広告」と表示した枠の中にあります。</p></div>')
+
+
+def load_ads(site):
+    """portal/ads.json。ASP のコードがあるのに tracking_disclosed にない（プライバシーポリシーに未記載）ならビルドを止める。"""
+    path = SRC / "ads.json"
+    if not path.exists():
+        return {}
+    ads = json.loads(path.read_text(encoding="utf-8")).get("slots", {})
+    text = json.dumps(ads, ensure_ascii=False)
+    disclosed = set(site.get("tracking_disclosed", []))
+    for key, pat in asp_hosts().items():
+        if re.search(pat, text, re.I) and key not in disclosed:
+            raise SystemExit("portal/ads.json に %s の広告があります。先にプライバシーポリシー（外部送信）に記載して公開し、"
+                             "portal/site.json の tracking_disclosed に %s を追加してください" % (key, key))
+    for name, slot in ads.items():
+        for it in slot.get("items", []):
+            h = it.get("html", "")
+            if re.search(r"<script|\son\w+\s*=", h, re.I):
+                raise SystemExit("portal/ads.json %s: html に <script> や on〜 属性は使えません" % name)
+            if it.get("kind") not in ("affiliate", "ad") or not it.get("advertiser"):
+                raise SystemExit("portal/ads.json %s: 各 item に kind（affiliate / ad）と advertiser が必要です" % name)
+            if 'rel="nofollow"' in h or ("<a " in h and "sponsored" not in h):
+                raise SystemExit("portal/ads.json %s: 広告のリンクは rel=\"nofollow sponsored\" にしてください" % name)
+    return ads
+
+
+def ad_block(ads, name):
+    if name not in ads:
+        raise SystemExit("portal/ads.json に枠 %s がありません" % name)
+    items = ads[name].get("items", [])
+    if not items:
+        return ""
+    rows = "".join('<div class="ad-item">%s<small class="ad-kind">提供：%s　%s</small></div>' % (
+        it["html"], html.escape(it["advertiser"]), "成果報酬型広告" if it["kind"] == "affiliate" else "広告") for it in items)
+    return '<aside class="ad-slot" aria-label="広告"><div class="wrap"><div class="ad-box"><p class="ad-label">広告</p>%s</div></div></aside>' % rows
+
+
 TRACKING_FORMATS = {"ga4": r"G-[A-Z0-9]{4,}", "google_ads": r"AW-\d{6,}", "meta_pixel": r"\d{10,20}"}
 
 
@@ -136,7 +183,7 @@ def block_sports(feeds, root):
         nxt = next(iter(f["events"]), None)
         nxt_html = ('<a class="sc-next" href="%s%s/events/%s/"><small>次の%s</small>%s<span>%s（%s）・%s</span></a>' % (
             root, f["slug"], nxt["id"], e(nxt["kind"]), e(nxt["title"]), fmt_md(nxt["date"])[0], fmt_md(nxt["date"])[1], e(nxt["region"]))) if nxt else ""
-        credit = ('<small class="img-credit">%s</small>' % e(f["image_credit"])) if f.get("image_credit") else ""
+        credit = ""   # 画像生成AIの画像は、画像に表記を重ねず、フッターの脚注で説明する
         cards.append("""<article class="card">
   <a class="cover" href="%s%s/" data-track="select_sport" data-sport="%s"><img src="%sstatic/%s.jpg" alt="" loading="lazy" width="640" height="400"><b>%s</b>%s</a>
   <div class="body">
@@ -264,6 +311,7 @@ def main(today=None):
     DIST.mkdir(exist_ok=True)
     shutil.copytree(SRC / "static", DIST / "static", dirs_exist_ok=True)
     asset_v = hashlib.sha1((SRC / "static" / "style.css").read_bytes()).hexdigest()[:8]
+    ads = load_ads(site)
     pages = sorted((SRC / "pages").glob("*.html"))
     for p in pages:
         text = p.read_text(encoding="utf-8")
@@ -284,6 +332,10 @@ def main(today=None):
         for k, v in values.items():
             out_html = out_html.replace("{{%s}}" % k, v)
         out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"]).replace("{{submit_form_block}}", site["submit_form_block"])
+        if "{{ad:" in out_html:
+            out_html = re.sub(r"\{\{ad:([\w-]+)\}\}", lambda m: ad_block(ads, m.group(1)), out_html)
+            if 'class="ad-slot"' in out_html:   # 広告を表示するページは、ファーストビュー（本文の先頭）に「PR」を表示する
+                out_html = out_html.replace('<main id="main" data-page="%s">\n' % slug, '<main id="main" data-page="%s">\n%s\n' % (slug, PR_NOTICE), 1)
         if "{{block:" in out_html:
             blocks = dynamic_blocks(site, today_date, root)
             out_html = re.sub(r"\{\{block:(\w+)\}\}", lambda m: blocks[m.group(1)], out_html)

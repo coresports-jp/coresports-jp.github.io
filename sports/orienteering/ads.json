@@ -16,9 +16,9 @@
       "note": "大会ページ：詳細の下（道具・宿泊など）",
       "items": []
     },
-    "article-bottom": {
+    "article-side": {
       "size": "rect",
-      "note": "観戦メモ：本文の下",
+      "note": "記事：右の列（スマートフォンでは本文の下）",
       "items": [
         {
           "kind": "affiliate",

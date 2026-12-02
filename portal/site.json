@@ -40,5 +40,5 @@
     "google_ads": "",
     "meta_pixel": ""
   },
-  "tracking_disclosed": ["ga4"]
+  "tracking_disclosed": ["ga4", "a8"]
 }

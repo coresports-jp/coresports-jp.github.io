@@ -107,7 +107,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
         "canonical": canonical,
         "og_type": og_type,
     }
-    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "community", "guide"):
+    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "community", "guide", "rules"):
         values["nav_" + key] = ' aria-current="page"' if nav == key else ""
     for k in ("brand", "sport_name", "sport_en", "governing_body", "org_url", "operator"):
         values[k] = e(site[k])
@@ -175,7 +175,8 @@ NAV_ITEMS = {
     "teams": "<a href=\"{{root}}teams/\"{{nav_teams}}>チーム</a>",
     "venues": "<a href=\"{{root}}venues/\"{{nav_venues}}>会場</a>",
     "community": "<a href=\"{{root}}community/\"{{nav_community}}>みんなの投稿</a>",
-    "guide": "<a href=\"{{root}}guide/\"{{nav_guide}}>はじめての方へ</a>"
+    "guide": "<a href=\"{{root}}guide/\"{{nav_guide}}>はじめての方へ</a>",
+    "rules": "<a href=\"{{root}}rules/\"{{nav_rules}}>ルール</a>"
 }
 TAB_ITEMS = {
     "home": "<a href=\"{{root}}\"{{nav_home}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>ホーム</a>",
@@ -184,7 +185,8 @@ TAB_ITEMS = {
     "leagues": "<a href=\"{{root}}leagues/\"{{nav_leagues}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>順位</a>",
     "teams": "<a href=\"{{root}}teams/\"{{nav_teams}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z\"/></svg>チーム</a>",
     "venues": "<a href=\"{{root}}venues/\"{{nav_venues}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg>会場</a>",
-    "guide": "<a href=\"{{root}}guide/\"{{nav_guide}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01\"/></svg>ガイド</a>"
+    "guide": "<a href=\"{{root}}guide/\"{{nav_guide}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01\"/></svg>ガイド</a>",
+    "rules": "<a href=\"{{root}}rules/\"{{nav_rules}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 4h11l3 3v13H5z\"/><path d=\"M8 10h8M8 14h8M8 18h5\"/></svg>ルール</a>"
 }
 
 
@@ -294,9 +296,7 @@ def illust(name):
 
 # アフィリエイト（ASP）のドメインと、プライバシーポリシーに記載済みであることを示す tracking_disclosed のキー。
 # ASP の広告コードは、ページを開いただけで計測用の画像などを ASP に読み込ませることがある（外部送信）。
-ASP_HOSTS = {"a8": r"a8\.net", "moshimo": r"moshimo\.com", "valuecommerce": r"valuecommerce\.(?:com|ne\.jp)",
-             "accesstrade": r"accesstrade\.net", "afb": r"afi-b\.com", "felmat": r"felmat\.net", "rentracks": r"rentracks\.jp",
-             "rakuten_affiliate": r"afl\.rakuten\.co\.jp|hb\.afl\.rakuten", "amazon_associates": r"amzn\.to|amazon\.co\.jp/[^\"']*[?&]tag="}
+ASP_HOSTS = L.ASP_HOSTS
 
 
 def check_ads_disclosed(ads, site):
@@ -569,6 +569,20 @@ def reports_section(reports, ctx, heading="観戦・参加レポート"):
         e(heading), "".join(report_card(s, ctx) for s in reports))
 
 
+def cheer_section(msgs, ctx, target):
+    """応援メッセージ（読者の投稿 type: cheer）。編集部が承認したものだけを表示し、投稿の入口（情報掲載ページ）を案内する。"""
+    items = "".join('<li class="cheer-msg"><p>%s</p><small>%s ・ <time datetime="%s">%s</time></small></li>' % (
+        e(m["body"]), e(m["author_display_name"]), m["published_at"], e(L.fmt_date(m["published_at"], with_year=False))) for m in msgs[:12])
+    lst = ('<ul class="cheer-list">%s</ul>' % items) if items else '<p class="empty">まだ応援メッセージはありません。最初のメッセージを送ってみませんか。</p>'
+    return """<section class="related cheer" id="cheer">
+  <h2>応援メッセージ %s</h2>
+  %s
+  <div class="cheer-cta"><p>%sへの応援メッセージを募集しています（%d字まで。表示名はニックネームで構いません）。編集部が内容を確認してから掲載します。</p>
+  <a class="btn" href="{{org_url}}submit/#cheer" data-track="click_submit_content">応援メッセージを送る</a></div>
+  <p class="fine">応援メッセージは読者の投稿で、{{site_title}} 編集部の見解ではありません。選手個人の名前や、誹謗中傷にあたる内容は掲載しません。</p>
+</section>""" % (provider_chip("reader"), lst, e(target), L.CHEER_MAX)
+
+
 def build_community(ctx):
     """みんなの投稿（読者の観戦・参加レポート）。公開中の投稿がなければページを作らない。"""
     reports = subs_of(ctx, "report")
@@ -798,12 +812,15 @@ def league_block(lid, ctx):
         lid, e(lg["name"]), standings_table(lg, ctx), e(lg.get("as_of", "")), e(lg["checked_at"]))
 
 
-# static/img の画像（トップ背景・記事カバー・帯の背景）に添える表記。site.json の image_credit（画像生成AIなら「AI生成イメージ」）
+# static/img の画像（トップ背景・記事カバー・帯の背景）の表記。site.json の image_credit（画像生成AIなら「AI生成イメージ」）。
+# 画像生成AIの画像は、画像の上には表記を重ねず、フッターの脚注でまとめて説明する（base.html）。
 SITE_IMAGE_CREDIT = ""
 
 
-def img_credit():
-    return ('<small class="img-credit">%s</small>' % e(SITE_IMAGE_CREDIT)) if SITE_IMAGE_CREDIT else ""
+def photo_credit(a):
+    """記事の前付け image に重ねる表記。写真の提供元などだけ（画像生成AIの画像はフッターで説明するので重ねない）。"""
+    t = a.get("image_credit", "") if a.get("image") else ""
+    return "" if (not t or "AI生成" in t) else t
 
 
 def type_of(a):
@@ -831,7 +848,7 @@ def cover(a, cls="cover"):
     t = type_of(a)
     img = cover_image(a)
     alt = a.get("image_alt", "")
-    credit_text = a.get("image_credit") if a.get("image") else SITE_IMAGE_CREDIT
+    credit_text = photo_credit(a)
     credit = ('<small class="cv-credit">%s</small>' % e(credit_text)) if credit_text else ""
     load = 'fetchpriority="high"' if cls == "article-cover" else 'loading="lazy" decoding="async"'
     return '<div class="%s"><img src="{{root}}%s" alt="%s" %s><span class="cv-en" aria-hidden="true">%s</span>%s</div>' % (
@@ -854,6 +871,12 @@ def article_card(a, ctx, cls="post-card"):
 </article>""".format(cls=cls, type=e(a.get("type", "memo")), slug=a["slug"], cover=cover(a), label=e(t["label"]), ai=ai_badge(a),
                      date=a["date"], dlabel=e(L.fmt_date(a["date"], with_year=False)), title=e(a["title"]),
                      summary=e(a.get("summary", "")))
+
+
+def side_post(a, ctx):
+    """記事の右の列の「関連する記事」の1行（小さな画像と題名）。"""
+    return '<li><a href="{{root}}notes/%s/"><span class="sp-img"><img src="{{root}}%s" alt="" loading="lazy" decoding="async"></span><span class="sp-text"><small>%s ・ %s</small><b>%s</b></span></a></li>' % (
+        a["slug"], e(cover_image(a)), e(type_of(a)["label"]), e(L.fmt_date(a["date"], with_year=False)), e(a["title"]))
 
 
 def related_articles(ctx, events=(), teams=(), leagues=(), exclude=None, limit=3):
@@ -937,10 +960,18 @@ def next_card(ctx):
 
 def stats_row(ctx):
     n_results = sum(1 for ev in ctx["events"] for g in ev.get("games", []) if L.game_result(g))
-    stats = [(len(ctx["events"]), "大会", "calendar/"), (len(ctx["teams"]), "チーム", "teams/"),
-             (len(ctx["leagues"]), "リーグ順位表", "leagues/"), (n_results, "試合結果", "calendar/?when=finished")]
+    today = ctx["today"]
+    upcoming = [ev for ev in ctx["events"] if ev.get("status") != "cancelled" and L.parse_date(ev.get("date_end") or ev["date"]) >= today]
+    venue_label = ctx["copy"].get("venue_stat_label", VT(ctx))
+    # 数字のある項目から順に4つまで（チーム・リーグのデータがない競技は、会場・開催予定・記事などで埋める）
+    stats = [(len(ctx["events"]), "掲載中の大会" if not ctx["teams"] else "大会", "calendar/"), (len(ctx["teams"]), "チーム", "teams/"),
+             (len(ctx["leagues"]), "リーグ順位表", "leagues/"), (n_results, "試合結果", "calendar/?when=finished"),
+             (len(ctx["venues"]), venue_label, "venues/"), (len(upcoming), "これからの大会", "calendar/"),
+             (sum(1 for ev in upcoming if is_beginner(ev, ctx)), "初心者歓迎", "calendar/?beginner=1"),
+             (len(ctx["articles"]), "記事", "notes/")]
+    stats = [x for x in stats if x[0]][:4]
     return "".join('<a class="stat" href="{{root}}%s"><b data-count="%d">%d</b><span>%s</span></a>' % (href, n, n, e(label))
-                   for n, label, href in stats if n)
+                   for n, label, href in stats)
 
 
 def league_leaders(ctx, limit=None):
@@ -1007,7 +1038,7 @@ def home_stories(ctx):
     <div class="post-grid">%s%s</div>
   </div>
 </section>""" % (section_heading("( STORIES )", "記事<span>大会データから、試合の前後を読む。</span>", "notes/", "すべての記事"),
-                 article_card(arts[0], ctx, "post-card is-lead"), "".join(article_card(a, ctx) for a in arts[1:5]))
+                 article_card(arts[0], ctx, "post-card is-lead"), "".join(article_card(a, ctx) for a in arts[1:4]))
 
 
 def home_results(ctx):
@@ -1070,7 +1101,7 @@ def home_guide(ctx):
     %s
     <div class="step-grid">%s</div>
   </div>
-</section>""" % (img_credit(), section_heading("( FIRST STEP )", C(ctx, "home_guide_heading_html"), "guide/", C(ctx, "home_guide_link"), light=True), steps_html)
+</section>""" % ("", section_heading("( FIRST STEP )", C(ctx, "home_guide_heading_html"), "guide/", C(ctx, "home_guide_link"), light=True), steps_html)
 
 
 def home_join(ctx):
@@ -1123,7 +1154,7 @@ def build_index(ctx):
   </div>
 </section>
 %s
-%s""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), img_credit(), bracket("( %s ・ %s )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])),
+%s""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), "", bracket("( %s ・ %s )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])),
          e(ctx["copy"].get("hero_coord", "DISCOVER. PLAY. SUPPORT.")), lead_mini, next_card(ctx), ticker(ctx), sections)
     wm = ctx["copy"].get("wordmark_size")   # 長い英字の競技名は copy.json で文字の大きさを指定（例 "clamp(40px,12.5vw,185px)"）
     content = content.replace("WMSTYLE", (' style="font-size:%s"' % e(wm)) if wm else "")
@@ -1269,6 +1300,8 @@ def build_event_pages(ctx):
         rel_html = ('<section class="related"><h2>この大会の記事</h2><div class="post-grid">%s</div></section>' % "".join(article_card(a, ctx) for a in related)) if related else ""
         rel_ev = related_events(ev, ctx)
         rep_html = reports_section(subs_of(ctx, "report", related_event_id=ev["id"]), ctx)
+        if ev["status"] != "cancelled":
+            rep_html += cheer_section(subs_of(ctx, "cheer", related_event_id=ev["id"]), ctx, "この大会")
         provided_html = ('<section class="provided"><h2 class="group-h">主催者からの案内 %s</h2><div class="prose">%s</div><p class="fine">主催者から提供いただいた情報です（掲載日 %s）。編集部が主催者の公式案内で確認できた範囲で掲載しています。</p></section>' % (
             provider_chip("organizer"), paras(sub["body"]), e(sub["published_at"]))) if sub else ""
         next_html = ('<section class="related"><h2>%s</h2><ul class="mini-fixtures">%s</ul><p><a class="pill-link" href="{{root}}calendar/">%sを見る</a></p></section>' % (
@@ -1448,6 +1481,7 @@ def build_teams(ctx):
   </table></div>""" % "".join(rows)) if rows else '<p class="empty">{{site_title}} に掲載している全国大会の試合はまだありません。</p>',
                  standings_block(t, ctx) + rel_html, ad_slot("team-bottom", ctx))
         content = content.replace("TEAMPROFILE", prof_html)
+        team_reports += cheer_section(subs_of(ctx, "cheer", related_team_id=t["id"]), ctx, t["name"])
         content = content.replace('<p class="fine contrib">チーム関係者の方へ', team_reports + '\n  <p class="fine contrib">チーム関係者の方へ', 1)
         page("teams/%s/index.html" % t["id"], "%s｜チーム｜%s" % (t["name"], ctx["site"]["title"]), content, ctx,
              description=C(ctx, "team_description") % (t["name"], t["kind"]), kind="team", nav="teams",
@@ -1623,14 +1657,15 @@ def build_notes(ctx):
         disclosure = ""
         if a.get("author") == "ai":
             disclosure = '<aside class="ai-disclosure"><b>この記事のつくり方</b><p>{{site_title}} の大会データ（公式発表から編集部が確認した日程・対戦・スコア・順位表）だけを材料にAIが下書きし、編集部が承認して公開しました（承認日 %s）。取材にもとづく記事ではなく、試合内容の描写や選手個人の情報は含みません。本文のスコアと2桁以上の数字は、公開の処理の中で大会データと自動で照合しています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p></aside>' % e(a.get("reviewed_at", ""))
-        rel = related_articles(ctx, events=a["events"], teams=a.get("teams", []), leagues=a.get("leagues", []), exclude=a)
-        if len(rel) < 3:   # 関連が少ないときは同じ種類の記事、次に新しい記事で埋める
+        rel = related_articles(ctx, events=a["events"], teams=a.get("teams", []), leagues=a.get("leagues", []), exclude=a, limit=4)
+        if len(rel) < 4:   # 関連が少ないときは同じ種類の記事、次に新しい記事で埋める
             rel += [x for x in ctx["articles"] if x is not a and x not in rel and x.get("type") == a.get("type")]
             rel += [x for x in ctx["articles"] if x is not a and x not in rel]
-            rel = rel[:3]
-        rel_html = ('<section class="related"><h2>関連する記事</h2><div class="post-grid">%s</div></section>' % "".join(article_card(x, ctx) for x in rel)) if rel else ""
+            rel = rel[:4]
+        rel_html = ('<section class="side-box side-related"><h2>関連する記事</h2><ul class="side-posts">%s</ul></section>' % "".join(side_post(x, ctx) for x in rel)) if rel else ""
         content = """<div class="read-progress" aria-hidden="true"></div>
-<article class="wrap section article">
+<div class="wrap section article-layout">
+<article class="article">
   <header class="article-head">
     <p class="crumbs"><a href="{{root}}notes/">記事</a> / %s</p>
     %s
@@ -1639,18 +1674,21 @@ def build_notes(ctx):
     <p class="byline"><time datetime="%s">%s</time> 公開 · %s</p>
     %s
   </header>
-  <div class="narrow article-body">
+  <div class="article-body">
     <p class="lead">%s</p>
     <div class="prose">%s</div>
     %s
     <div class="actions"><button type="button" class="btn btn-ghost" data-share>共有</button></div>
-    %s
     <section class="related"><h2>この記事のデータ</h2><ul class="plain">%s</ul>
     <p class="fine">記事内の日程・会場・時刻・チケット・配信・スコア・順位は大会データ（各大会ページ・順位表）から表示しています。</p></section>
   </div>
+</article>
+<aside class="article-side" aria-label="広告と関連する記事">
   %s
-</article>""" % (e(t["label"]), draft, e(t["label"]), ai_badge(a), e(a["title"]), a["date"], e(L.fmt_date(a["date"])), e(author),
-                 cover(a, "article-cover"), e(a.get("summary", "")), body, disclosure, ad_slot("article-bottom", ctx), evlist, rel_html)
+  %s
+</aside>
+</div>""" % (e(t["label"]), draft, e(t["label"]), ai_badge(a), e(a["title"]), a["date"], e(L.fmt_date(a["date"])), e(author),
+                 cover(a, "article-cover"), e(a.get("summary", "")), body, disclosure, evlist, ad_slot("article-side", ctx), rel_html)
         art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"],
                   "image": [abs_url(ctx, cover_image(a))],
                   "author": {"@type": "Organization", "name": "%s 編集部" % ctx["site"]["title"]},
@@ -1668,6 +1706,20 @@ def build_guide(ctx):
     content = guide_html(ctx)
     page("guide/index.html", "%s｜%s" % (C(ctx, "guide_title"), ctx["site"]["title"]), content, ctx, kind="guide", nav="guide",
          description=C(ctx, "guide_description"))
+
+
+def build_rules(ctx):
+    """ルール解説（sports/<slug>/rules.html）。公式の競技規則の要点を編集部がまとめたもの。ファイルがなければ作らない。"""
+    path = ROOT / "rules.html"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8").rstrip("\n")
+    text = re.sub(r"\{\{ad:([\w-]+)\}\}", lambda m: ad_inline(m.group(1), ctx), text)
+    text = re.sub(r"\{\{illust:([\w.-]+)\}\}", lambda m: illust(m.group(1)), text)
+    name = ctx["site"]["sport_name"]
+    page("rules/index.html", "%sのルール｜%s" % (name, ctx["site"]["title"]), text, ctx, kind="rules", nav="rules",
+         description=ctx["copy"].get("rules_description", "%sのルールを、公式の競技規則をもとにわかりやすく解説します。" % name),
+         ld=[breadcrumb_ld(ctx, [("ルール", "rules/")])])
 
 
 def build_404(ctx):
@@ -1699,7 +1751,7 @@ def build_feed(ctx):
                     "kind": "体験会" if any(w in ev["category"] for w in ("体験", "練習")) else "大会"})
     arts = [{"slug": a["slug"], "title": a["title"], "date": a["date"], "label": type_of(a)["label"], "summary": a.get("summary", ""),
              "cover": cover_image(a),
-             "credit": (a.get("image_credit", "") if a.get("image") else SITE_IMAGE_CREDIT)} for a in ctx["articles"][:8]]
+             "credit": photo_credit(a)} for a in ctx["articles"][:8]]
     data = {"slug": L.SPORT_SLUG, "sport_name": ctx["site"]["sport_name"], "sport_en": ctx["site"]["sport_en"], "title": ctx["site"]["title"],
             "pitch": c.get("portal_pitch", ctx["site"]["description"]), "theme": c.get("portal_theme", ""),
             "guide_title": C(ctx, "guide_title"), "guide_description": C(ctx, "guide_description"),
@@ -1747,6 +1799,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
     build_leagues(ctx)
     build_notes(ctx)
     build_guide(ctx)
+    build_rules(ctx)
     build_community(ctx)
     build_404(ctx)
     build_data_json(ctx)

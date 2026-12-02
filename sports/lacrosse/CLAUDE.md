@@ -36,7 +36,7 @@
 - 新しい競技を足すときは、組織にリポジトリ（例 `futsal`）を作れば `coresports.jp/futsal/` になる。入口ページの競技一覧にもリンクを足す。
 - 運営者情報・編集方針・広告掲載ポリシー・プライバシーポリシー・免責事項・お問い合わせは全競技共通で、入口サイト（`coresports-jp.github.io` リポジトリ、`coresports.jp/about/` など）に置く。各競技のフッターは `site.json` の `org_url` からそこへリンクする。運営は `site.json` の `operator`（株式会社オクノテ）。
 - 計測タグ（Google アナリティクス・Google 広告・Meta ピクセル）は `site.json` の `tracking`（`ga4` / `google_ads` / `meta_pixel`）に ID を入れると全ページに出る。空なら出さない。**現在はどれも未導入**で、プライバシーポリシーにも稼働中として載せていない。導入の手順: ① 入口サイトのプライバシーポリシーの外部送信の表にそのサービスを追記して公開 ② `site.json` の `tracking_disclosed` にキー（例 `ga4`）を追加 ③ ID を入れる。`tracking_disclosed` にないタグはビルドがエラーで止める。
-- AI生成画像には画像の近くに「AI生成イメージ」を表示する（トップ背景・帯の背景・記事カバー・カード）。`site.json` の `image_credit` を空にすると表示しない（写真を自前の素材に差し替えたときだけ）。
+- AI生成画像には、画像の上に表記を重ねず、フッターの脚注で「画像生成AIで作ったイメージ」と説明する（トップ背景・帯の背景・記事カバー・カード・OGP 画像）。`site.json` の `image_credit` と記事の前付けの `image_credit` は記録として残す。
 - 2026-11-29 に移行。旧URL（`tokyo-yuzen.site/lax-field/`）は転送されない。旧ドメイン tokyo-yuzen.site は個人アカウントのユーザーサイト（別企画）のまま。
 
 ## 置き場所
@@ -120,7 +120,7 @@ leagues: kanto-u-m-2026-a           # 根拠のリーグID（events か leagues 
 teams: keio-u, waseda-u             # 主役のチームID（関連記事に使う。任意）
 image: static/photos/xxx.jpg        # 任意。なければ種類ごとのカバー（static/img/cover-<type>.jpg）
 image_alt: 画像の説明
-image_credit: AI生成イメージ        # image を使うときは必須（画像の近くに表示）。static/img の画像には site.json の image_credit を表示
+image_credit: AI生成イメージ        # image を使うときは必須。AI生成なら画像には重ねずフッターで説明、写真の提供元などは画像に重ねて表示
 summary: 一覧とmeta descriptionに使う1〜2文
 ---
 本文。## 見出し、- 箇条書き、**強調**、[リンク](https://...) が使える。
@@ -148,7 +148,7 @@ summary: 一覧とmeta descriptionに使う1〜2文
 
 ## 広告枠（ads.json）
 
-- 枠: `home-mid`（トップ）、`calendar-bottom`、`event-detail`、`article-bottom`、`team-bottom`、`venue-bottom`。`items` が空の枠は公開ページに出さない。`python3 build.py --ads-preview --out /tmp/ads` で枠の位置を確認できる。
+- 枠: `home-mid`（トップ）、`calendar-bottom`、`event-detail`、`article-side`、`team-bottom`、`venue-bottom`。`items` が空の枠は公開ページに出さない。`python3 build.py --ads-preview --out /tmp/ads` で枠の位置を確認できる。
 - 1件 = `{kind, title, text, url, image, advertiser}`。`kind` は `affiliate`（成果報酬型。「成果報酬型広告」と表示）か `ad`（純広告）で必須。リンクには自動で `rel="sponsored noopener"` と「広告」表示が付く（景品表示法のステルスマーケティング規制・検索エンジンの有料リンク指針に対応）。画像は `static/ads/` に置き、`width`/`height` を指定する。
 - ASPの広告コードを使う場合は `{"kind": "affiliate", "html": "..."}`。`<script>`・`on〜` 属性・`javascript:` はエラー、リンクに `rel="sponsored"` がないとエラー（画像＋リンク型のコードを使う）。
 - 記事本文にアフィリエイト（ASP・Amazon等）のリンクを置くと検証でエラー。広告主の依頼・対価による記事（PR記事）を表示する仕組みはまだない。導入するときは、記事一覧のカードと記事冒頭に「PR」、記事内に広告主名を出す実装と検証を先に作る（入口サイトの広告掲載ポリシーに明記済み）。

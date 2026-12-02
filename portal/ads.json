@@ -1,0 +1,25 @@
+{
+  "_comment": "入口（coresports.jp のトップ・全競技の記事一覧）の広告枠。ページ内の {{ad:枠名}} に表示する。items が空の枠は出さない。ASP のコードを入れるときは、プライバシーポリシーの外部送信の表に記載してから site.json の tracking_disclosed に ASP のキーを足す（記載がないとビルドが止まる）。html に <script> と on〜 属性は不可。各 item に kind（affiliate / ad）と advertiser を入れる。",
+  "slots": {
+    "home-mid": {
+      "note": "トップ：新着記事の下",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"スーパースポーツゼビオ（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435095&wid=001&eno=01&mid=s00000020001001124000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" alt=\"\">"
+        }
+      ]
+    },
+    "articles-bottom": {
+      "note": "全競技の記事一覧：一覧の下",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"スーパースポーツゼビオ（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435095&wid=001&eno=01&mid=s00000020001001124000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" alt=\"\">"
+        }
+      ]
+    }
+  }
+}

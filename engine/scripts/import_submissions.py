@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import corelib as L  # noqa: E402
 
-TYPE_BY_LABEL = {"チーム紹介": "team_profile", "施設紹介": "venue_profile", "大会・イベント掲載": "event_listing", "観戦・参加レポート": "report"}
+TYPE_BY_LABEL = {"チーム紹介": "team_profile", "施設紹介": "venue_profile", "大会・イベント掲載": "event_listing", "観戦・参加レポート": "report", "応援メッセージ": "cheer"}
 # CSV の列名 → fields の項目（種類ごとに使う列だけを取り込む）
 FIELD_COLUMNS = {
     "team_profile": {"活動拠点": "base_area", "活動内容": "activities", "チームの公式サイト": "website", "チームのSNS": "sns", "メンバー募集": "recruiting",
@@ -32,6 +32,7 @@ FIELD_COLUMNS = {
                       "都道府県": "region", "開催場所": "venue_name", "主催者": "organizer", "対象者": "target", "初心者の参加": "beginner_ok",
                       "観戦": "spectators_ok", "参加費": "fee", "申込の締切": "deadline", "公式ページのURL": "official_url", "申込ページのURL": "entry_url"},
     "report": {"観戦か参加か": "kind"},
+    "cheer": {},
 }
 PRIVATE_COLUMNS = {"メールアドレス", "投稿者と団体との関係", "審査メモ"}   # 読み込まない
 LIMITS = {"title": 80, "body": 3000, "author_display_name": 30}
@@ -89,7 +90,8 @@ def row_to_submission(row, existing):
     reviewed = norm_date(row.get("確認日")) or L.today_jst().isoformat()
     old = existing.get(sid, {})
     s = {"submission_id": sid, "type": t,
-         "title": clean(row.get("タイトル"), LIMITS["title"]), "body": clean(row.get("本文"), LIMITS["body"]),
+         "title": "" if t == "cheer" else clean(row.get("タイトル"), LIMITS["title"]),
+         "body": clean(row.get("本文"), L.CHEER_MAX if t == "cheer" else LIMITS["body"]),
          "author_display_name": clean(row.get("表示名"), LIMITS["author_display_name"]),
          "related_event_id": clean(row.get("大会ID")), "related_team_id": clean(row.get("チームID")), "related_venue_id": clean(row.get("施設ID")),
          "source_url": clean(row.get("確認したURL")),
@@ -167,7 +169,7 @@ def main(argv=None):
         print("エラー: " + e)
     print("追加 %d 件、更新 %d 件、削除 %d 件%s" % (len(added), len(updated), len(removed), "（エラーの行は取り込んでいません）" if errors else ""))
     for sid in added:
-        print("  + %s %s" % (sid, existing[sid]["title"]))
+        print("  + %s %s" % (sid, existing[sid].get("title") or existing[sid]["body"][:30]))
     for sid in removed:
         print("  - %s" % sid)
     if args.dry_run:
