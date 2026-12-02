@@ -453,7 +453,7 @@ def validate_ads(path):
         for j, it in enumerate(slot.get("items", [])):
             where = "ads.json[%s].items[%d]" % (name, j)
             if it.get("kind") not in ("ad", "affiliate"):
-                err("%s: kind は ad（純広告）か affiliate（成果報酬型）を指定してください（読者への表示に使う）" % where)
+                err("%s: kind は ad（純広告）か affiliate（成果報酬型）を指定してください（広告の種類の記録）" % where)
             if it.get("html"):
                 if re.search(r"<script|\son\w+\s*=|javascript:", it["html"], re.I):
                     err("%s: html に script・on〜属性・javascript: は使えません" % where)
