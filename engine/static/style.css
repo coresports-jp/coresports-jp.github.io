@@ -450,7 +450,7 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 /* ---------- motion（「視差効果を減らす」がオンなら止める） ---------- */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  .tk-track{animation:lf-marquee 48s linear infinite}
+  .tk-track{animation:lf-marquee var(--tk-dur,48s) linear infinite}
   .ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
   .hero-bg{animation:lf-kenburns 24s ease-in-out infinite alternate}
   .wordmark{animation:lf-rise .9s cubic-bezier(.2,.7,.2,1) both}
@@ -615,3 +615,15 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .rules-sources h2{font-size:17px;border-top:0;padding-top:12px;margin-top:8px}
 .rules-sources li{font-size:14px;color:var(--ink-2)}
 @media (max-width:640px){.rules-toc ol{columns:1}}
+
+/* トップ：ファーストビューのすぐ下の2カラム（左に最初のセクション、右に広告） */
+.home-split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.home-split .hs-main>.wrap{padding:0;max-width:none}
+.hs-side{position:sticky;top:84px;padding-top:72px;display:flex;flex-direction:column;gap:16px}
+.hs-side .ad-slot{margin:0;padding:12px}
+.hs-side .ad-raw{align-items:center}
+.hs-side .ad-raw img{max-width:100%;height:auto}
+@media (max-width:1080px){
+  .home-split{grid-template-columns:minmax(0,1fr);gap:0}
+  .hs-side{position:static;padding-top:24px}
+}

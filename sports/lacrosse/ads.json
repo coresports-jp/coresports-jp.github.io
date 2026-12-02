@@ -6,6 +6,17 @@
       "note": "トップ：最新の結果と観戦メモの間",
       "items": []
     },
+    "home-side": {
+      "size": "rect",
+      "note": "トップ：ファーストビューのすぐ下、最初のセクションの右（狭い画面では下）",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"スーパースポーツゼビオ（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435095&wid=001&eno=01&mid=s00000020001001124000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" alt=\"\">"
+        }
+      ]
+    },
     "calendar-bottom": {
       "size": "banner",
       "note": "大会日程：一覧の下",

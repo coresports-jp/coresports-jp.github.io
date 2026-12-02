@@ -52,7 +52,8 @@ def load_ads(site):
     return ads
 
 
-def ad_block(ads, name):
+def ad_box(ads, name):
+    """広告の枠の中身（「広告」の表示と広告主）。items が空なら空文字。"""
     if name not in ads:
         raise SystemExit("portal/ads.json に枠 %s がありません" % name)
     items = ads[name].get("items", [])
@@ -60,7 +61,25 @@ def ad_block(ads, name):
         return ""
     rows = "".join('<div class="ad-item">%s<small class="ad-kind">提供：%s　%s</small></div>' % (
         it["html"], html.escape(it["advertiser"]), "成果報酬型広告" if it["kind"] == "affiliate" else "広告") for it in items)
-    return '<aside class="ad-slot" aria-label="広告"><div class="wrap"><div class="ad-box"><p class="ad-label">広告</p>%s</div></div></aside>' % rows
+    return '<div class="ad-box"><p class="ad-label">広告</p>%s</div>' % rows
+
+
+def ad_block(ads, name):
+    box = ad_box(ads, name)
+    return ('<aside class="ad-slot" aria-label="広告"><div class="wrap">%s</div></aside>' % box) if box else ""
+
+
+def split_with_ad(block, ads, name):
+    """ファーストビューのすぐ下の2カラム：ブロックの中身の右に広告（狭い画面では下）。ブロックがなければ広告だけを置く。"""
+    box = ad_box(ads, name)
+    if not box:
+        return block
+    side = '<aside class="ad-slot ad-side" aria-label="広告">%s</aside>' % box
+    if not block:
+        return '<section class="block"><div class="wrap">%s</div></section>' % side
+    i = block.index('<div class="wrap">') + len('<div class="wrap">')
+    j = block.rindex("</div></section>")
+    return block[:i] + '<div class="split"><div class="split-main">' + block[i:j] + "</div>" + side + "</div>" + block[j:]
 
 
 TRACKING_FORMATS = {"ga4": r"G-[A-Z0-9]{4,}", "google_ads": r"AW-\d{6,}", "meta_pixel": r"\d{10,20}"}
@@ -275,10 +294,11 @@ def block_all_articles(feeds, root):
     return ('<div class="posts">%s</div>' % cards) if n else '<p class="note">記事は準備中です。</p>'
 
 
-def dynamic_blocks(site, today, root):
+def dynamic_blocks(site, today, root, ads=None):
     feeds = load_feeds(site)
     return {
-        "weekend": block_weekend(feeds, today, root), "sport_cards": block_sports(feeds, root), "latest": block_latest(feeds, root),
+        "weekend": block_weekend(feeds, today, root),
+        "weekend_ad": split_with_ad(block_weekend(feeds, today, root), ads or {}, "home-top"), "sport_cards": block_sports(feeds, root), "latest": block_latest(feeds, root),
         "community": block_community(feeds, root), "first_step": block_first_step(feeds, root),
         "all_events": block_all_events(feeds, root), "all_articles": block_all_articles(feeds, root),
     }
@@ -334,11 +354,11 @@ def main(today=None):
         out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"]).replace("{{submit_form_block}}", site["submit_form_block"])
         if "{{ad:" in out_html:
             out_html = re.sub(r"\{\{ad:([\w-]+)\}\}", lambda m: ad_block(ads, m.group(1)), out_html)
-            if 'class="ad-slot"' in out_html:   # 広告を表示するページは、ファーストビュー（本文の先頭）に「PR」を表示する
-                out_html = out_html.replace('<main id="main" data-page="%s">\n' % slug, '<main id="main" data-page="%s">\n%s\n' % (slug, PR_NOTICE), 1)
         if "{{block:" in out_html:
-            blocks = dynamic_blocks(site, today_date, root)
+            blocks = dynamic_blocks(site, today_date, root, ads)
             out_html = re.sub(r"\{\{block:(\w+)\}\}", lambda m: blocks[m.group(1)], out_html)
+        if 'class="ad-slot' in out_html:   # 広告を表示するページは、ファーストビュー（本文の先頭）に「PR」を表示する
+            out_html = out_html.replace('<main id="main" data-page="%s">\n' % slug, '<main id="main" data-page="%s">\n%s\n' % (slug, PR_NOTICE), 1)
         sw = "".join('<li><a href="%s%s" data-track="select_sport" data-sport="%s">%s</a></li>' % (root, s["path"], html.escape(s["path"].strip("/")), html.escape(s["name"])) for s in site["sports"])
         out_html = out_html.replace("{{sport_menu}}", sw).replace("{{sport_menu_flat}}", "".join(
             '<a href="%s%s">%s</a>' % (root, s["path"], html.escape(s["name"])) for s in site["sports"]))

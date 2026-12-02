@@ -6,6 +6,22 @@
       "note": "トップ：最新の結果と観戦メモの間",
       "items": []
     },
+    "home-side": {
+      "size": "rect",
+      "note": "トップ：ファーストビューのすぐ下、最初のセクションの右（狭い画面では下）",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "BROOKS",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1LR2GI+5GZE+BXB8X\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"BROOKS（広告）\" src=\"https://www27.a8.net/svt/bgt?aid=261202435097&wid=001&eno=01&mid=s00000025529002003000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIH37+1LR2GI+5GZE+BXB8X\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "エルブレス",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1MCI2A+4ABU+I1NCH\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"エルブレス（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435098&wid=001&eno=01&mid=s00000020001003031000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIH37+1MCI2A+4ABU+I1NCH\" alt=\"\">"
+        }
+      ]
+    },
     "calendar-bottom": {
       "size": "banner",
       "note": "大会日程：一覧の下",
