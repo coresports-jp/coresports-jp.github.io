@@ -8,6 +8,7 @@ build.py / scripts/validate.py / scripts/diff_events.py から共通で使う。
 import datetime as dt
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -31,6 +32,11 @@ SPORT_FILE = ROOT / "sport.json"   # 競技ごとに変える設定（区分・�
 WEEKDAYS = "月火水木金土日"
 SPORT = json.loads(SPORT_FILE.read_text(encoding="utf-8"))
 CATEGORIES = SPORT["categories"]
+
+
+def records_config():
+    """自己ベスト・記録のページの設定（sport.json の records）。ない競技は None。"""
+    return SPORT.get("records")
 TEAM_KINDS = SPORT["team_kinds"]
 DIVISIONS = SPORT["divisions"]
 STATUSES = {"scheduled": "開催予定", "postponed": "延期", "cancelled": "中止"}
@@ -237,11 +243,19 @@ SUBMISSION_TYPES = {
     "team_profile": {"label": "チーム紹介", "provider": "team", "needs": ["related_team_id"]},
     "venue_profile": {"label": "施設紹介", "provider": "venue", "needs": ["related_venue_id"]},
     "event_listing": {"label": "大会・イベント", "provider": "organizer", "needs": []},
-    "report": {"label": "観戦・参加レポート", "provider": "reader", "needs": ["related_event_id"]},
+    "report": {"label": "観戦・参加レポート", "provider": "reader", "needs": []},   # 観戦・参加は大会あて、施設体験は施設あて
     "cheer": {"label": "応援メッセージ", "provider": "reader", "needs": []},   # チームか大会あて（related_team_id か related_event_id）。題名なし
+    "personal_best": {"label": "自己ベスト報告", "provider": "self", "needs": []},   # 自己申告の記録。sport.json に records がある競技だけ。題名なし
+    "recruit": {"label": "メンバー・練習会募集", "provider": "organizer", "needs": []},   # 掲載期限（fields.expires）を過ぎたら表示しない
 }
+REPORT_KINDS = ("観戦", "参加", "施設体験")
+PB_EQUIPMENT = ("ノーギア", "フルギア")
+PB_SEXES = ("男子", "女子")
+PB_SETTINGS = ("大会", "練習")
+RECRUIT_KINDS = ("メンバー募集", "練習会の参加者募集")
+RECRUIT_MAX_DAYS = 183   # 募集の掲載期限は掲載日から半年まで
 CHEER_MAX = 200   # 応援メッセージの本文の上限（文字）
-PROVIDER_LABELS = {"official": "公式情報ベース", "team": "チーム提供", "venue": "施設提供", "organizer": "主催者提供", "reader": "読者の投稿"}
+PROVIDER_LABELS = {"official": "公式情報ベース", "team": "チーム提供", "venue": "施設提供", "organizer": "主催者提供", "reader": "読者の投稿", "self": "自己申告の記録"}
 SUBMISSION_PUBLIC_KEYS = {"submission_id", "type", "title", "body", "author_display_name", "related_event_id", "related_team_id",
                           "related_venue_id", "source_url", "permission_confirmed", "moderation_status", "submitted_at", "reviewed_at",
                           "published_at", "updated_at", "fields"}
@@ -252,7 +266,33 @@ SUBMISSION_FIELDS = {   # 種類ごとの追加項目（fields）。値はすべ
                       "beginner_ok", "spectators_ok", "fee", "deadline", "official_url", "entry_url"},
     "report": {"kind"},
     "cheer": set(),
+    "personal_best": {"lift", "weight_kg", "equipment", "sex", "weight_class", "bodyweight_kg", "achieved_on", "setting"},
+    "recruit": {"kind", "organizer", "region", "area", "schedule", "target", "fee", "beginner_ok", "contact_url", "expires"},
 }
+
+
+def submission_provider(s):
+    """投稿の出どころ（ラベルの種類）。募集はあて先のチーム・施設があればチーム提供・施設提供。"""
+    if s["type"] == "recruit":
+        return "team" if s.get("related_team_id") else "venue" if s.get("related_venue_id") else "organizer"
+    return SUBMISSION_TYPES[s["type"]]["provider"]
+
+
+def recruit_active(s, today):
+    """募集が掲載期限内か（期限の日までは表示する）。"""
+    try:
+        return parse_date(s.get("fields", {}).get("expires", "")) >= today
+    except ValueError:
+        return False
+
+
+def num(v):
+    """数値の項目（文字列でもよい）を float に。読めなければ None。"""
+    try:
+        x = float(str(v).replace("kg", "").strip())
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
 SUB_ID_RE = re.compile(r"^s\d{8}-\d{2,6}$")          # 例 s20261201-102345（受付日と時刻。import_submissions.py が付ける）
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE_RE = re.compile(r"(?<!\d)0\d{1,4}[-ー－ ]?\d{1,4}[-ー－ ]?\d{3,4}(?!\d)")
@@ -293,12 +333,14 @@ def check_submission(s, events=None, teams=None, venues=None, categories=None):
         errs.append("%s: type は %s のいずれか" % (sid, " / ".join(SUBMISSION_TYPES)))
         return errs
     for k in ("title", "body", "reviewed_at", "published_at", "submitted_at"):
-        if k == "title" and t == "cheer":
+        if k == "title" and t in ("cheer", "personal_best"):
+            continue
+        if k == "body" and t == "personal_best":   # 自己ベストのひとことは任意
             continue
         if not s.get(k):
             errs.append("%s: %s が必要です" % (sid, k))
-    if t in ("report", "cheer") and not s.get("author_display_name"):
-        errs.append("%s: レポート・応援メッセージには表示名（author_display_name）が必要です" % sid)
+    if t in ("report", "cheer", "personal_best") and not s.get("author_display_name"):
+        errs.append("%s: レポート・応援メッセージ・自己ベストには表示名（author_display_name）が必要です" % sid)
     if t == "cheer":
         if not (s.get("related_team_id") or s.get("related_event_id")):
             errs.append("%s: 応援メッセージには related_team_id か related_event_id（あて先のチームか大会）が必要です" % sid)
@@ -339,14 +381,54 @@ def check_submission(s, events=None, teams=None, venues=None, categories=None):
                     parse_date(f[k])
                 except ValueError:
                     errs.append("%s: fields.%s は YYYY-MM-DD" % (sid, k))
-    if t == "report" and f.get("kind") not in ("観戦", "参加"):
-        errs.append("%s: レポートの fields.kind は 観戦 か 参加" % sid)
+    if t == "report":
+        if f.get("kind") not in REPORT_KINDS:
+            errs.append("%s: レポートの fields.kind は %s のいずれか" % (sid, " / ".join(REPORT_KINDS)))
+        elif f["kind"] == "施設体験" and not s.get("related_venue_id"):
+            errs.append("%s: 施設体験レポートには related_venue_id（施設）が必要です" % sid)
+        elif f["kind"] != "施設体験" and not s.get("related_event_id"):
+            errs.append("%s: 観戦・参加レポートには related_event_id（大会）が必要です" % sid)
+    if t == "personal_best":
+        lifts = (records_config() or {}).get("lifts", [])
+        if f.get("lift") not in lifts:
+            errs.append("%s: 自己ベストの fields.lift は %s のいずれか（sport.json の records.lifts）" % (sid, " / ".join(lifts) or "（この競技は自己ベストを受け付けていません）"))
+        w = num(f.get("weight_kg"))
+        if w is None or not 0 < w <= 600 or (w * 2) != int(w * 2):
+            errs.append("%s: fields.weight_kg は 0.5kg 単位の重さ（600kg まで）" % sid)
+        if f.get("equipment") not in PB_EQUIPMENT:
+            errs.append("%s: fields.equipment は %s" % (sid, " / ".join(PB_EQUIPMENT)))
+        if f.get("sex") not in PB_SEXES:
+            errs.append("%s: fields.sex は %s" % (sid, " / ".join(PB_SEXES)))
+        if f.get("setting") not in PB_SETTINGS:
+            errs.append("%s: fields.setting は %s" % (sid, " / ".join(PB_SETTINGS)))
+        if "bodyweight_kg" in f and (num(f["bodyweight_kg"]) is None or not 30 <= num(f["bodyweight_kg"]) <= 250):
+            errs.append("%s: fields.bodyweight_kg は 30〜250 の数" % sid)
+        try:
+            parse_date(f.get("achieved_on", ""))
+        except ValueError:
+            errs.append("%s: fields.achieved_on（達成日）は YYYY-MM-DD" % sid)
+        if len(s.get("body") or "") > CHEER_MAX:
+            errs.append("%s: 自己ベストのひとことは %d 文字まで" % (sid, CHEER_MAX))
+    if t == "recruit":
+        if f.get("kind") not in RECRUIT_KINDS:
+            errs.append("%s: 募集の fields.kind は %s" % (sid, " / ".join(RECRUIT_KINDS)))
+        for k in ("organizer", "region", "contact_url", "expires"):
+            if not f.get(k):
+                errs.append("%s: 募集には fields.%s が必要です" % (sid, k))
+        try:
+            days = (parse_date(f.get("expires", "")) - parse_date(s.get("published_at", ""))).days
+            if days > RECRUIT_MAX_DAYS:
+                errs.append("%s: 募集の掲載期限（fields.expires）は掲載日から %d 日まで" % (sid, RECRUIT_MAX_DAYS))
+        except ValueError:
+            errs.append("%s: 募集の fields.expires は YYYY-MM-DD" % sid)
+        if f.get("contact_url") and not f["contact_url"].startswith("https://"):
+            errs.append("%s: 募集の問い合わせ先（fields.contact_url）は https のページだけ" % sid)
     # URL と、公開する文字列の個人情報
-    urls = [s.get("source_url")] + [f.get(k) for k in ("website", "booking_url", "official_url", "entry_url", "recruiting_url")] + list(f.get("sns") or [])
+    urls = [s.get("source_url")] + [f.get(k) for k in ("website", "booking_url", "official_url", "entry_url", "recruiting_url", "contact_url")] + list(f.get("sns") or [])
     for u in urls:
         if u and not URL_RE.match(u):
             errs.append("%s: URL の形式が違います: %r" % (sid, u))
-    texts = [s.get("title"), s.get("body"), s.get("author_display_name")] + [v for v in f.values() if isinstance(v, str)]
+    texts = [s.get("title"), s.get("body"), s.get("author_display_name")] + [v for k, v in f.items() if isinstance(v, str) and not k.endswith("_url")]
     for x in texts:
         kind = personal_info_in(x)
         if kind:

@@ -350,6 +350,8 @@ def main(today=None):
         out_html = layout
         for k, v in values.items():
             out_html = out_html.replace("{{%s}}" % k, v)
+        if "<!-- noindex -->" in body:   # 閲覧者ごとに中身が変わるページ（お気に入り）は検索エンジンに登録しない
+            out_html = out_html.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
         out_html = out_html.replace("{{contact_form_block}}", site["contact_form_block"]).replace("{{submit_form_block}}", site["submit_form_block"])
         if "{{ad:" in out_html:
             out_html = re.sub(r"\{\{ad:([\w-]+)\}\}", lambda m: ad_block(ads, m.group(1)), out_html)

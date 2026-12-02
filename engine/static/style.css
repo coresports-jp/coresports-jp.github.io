@@ -627,3 +627,53 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
   .home-split{grid-template-columns:minmax(0,1fr);gap:0}
   .hs-side{position:static;padding-top:24px}
 }
+
+/* お気に入り（端末のブラウザにだけ保存） */
+.fav-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.fav-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fav-btn .fav-on{display:none}
+.fav-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fav-btn[aria-pressed="true"] svg{fill:var(--lime);stroke:var(--lime)}
+.fav-btn[aria-pressed="true"] .fav-on{display:inline}.fav-btn[aria-pressed="true"] .fav-off{display:none}
+.event-head .fav-btn,.page-head .fav-btn{margin-top:14px}
+.fav-toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 20px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:50;
+  background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.fav-toast.is-on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fav-toast a{color:var(--lime);margin-left:6px}
+@media (min-width:900px){.fav-toast{bottom:28px}}
+
+/* メンバー・練習会の募集 */
+.recruit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:12px 0 16px}
+.recruit-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.recruit-card h3{margin:6px 0 10px}
+.recruit-card .detail{margin:0 0 10px}
+.recruit-card .prose{font-size:15px}
+.recruit-card .actions{margin:12px 0 4px}
+
+/* 記録（自己ベスト）・施設の比較：絞り込み */
+.rec-filters,.cmp-filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 14px;font-size:14px}
+.rec-filters select,.cmp-filters select{margin-left:6px;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.rec-count{margin-left:auto;color:var(--muted);font-size:13px}
+.pb-note{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.cmp-table .yes{font-weight:700;color:var(--teal-2)}
+.cmp-table .unk{color:var(--muted)}
+
+/* ツール */
+.tool-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;display:grid;gap:16px;max-width:640px}
+.tool-form fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.tool-form legend{font-weight:900;margin-bottom:6px;width:100%}
+.tool-num{display:grid;gap:4px;font-weight:700}
+.tool-num input{font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:1px solid #cfd3ce;max-width:220px}
+.gl-out{display:grid;gap:2px;background:var(--teal-d);color:#fff;border-radius:16px;padding:16px 20px}
+.gl-out .gl-label{font-size:13px;color:#cfe}
+.gl-out b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.1;color:var(--lime)}
+.gl-out small{font-size:12px;color:#cfe}
+.tool-notes{max-width:780px;margin-top:28px}
+.checklist{max-width:720px}
+.check-items{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.check-items label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.check-items input{width:22px;height:22px;margin-top:3px;accent-color:var(--teal-2);flex:none}
+.check-items input:checked+*{color:var(--muted)}
+.team-cal li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.team-cal .pill-link{margin-left:auto}

@@ -53,3 +53,38 @@
   if (beginner) beginner.addEventListener("change", function () { state.beginner = beginner.checked; apply(true); });
   apply(false);
 })();
+
+// お気に入りの一覧（/favorites/）。各競技のページで site.js が保存したもの（localStorage）を表示する。どこにも送らない。
+(function () {
+  "use strict";
+  var box = document.getElementById("fav-list");
+  if (!box) return;
+  var KEY = "coresports:favorites";
+  var KINDS = [["team", "チーム"], ["event", "大会・イベント"], ["venue", "施設・会場"]];
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function safeUrl(u) { return /^\/[\w\-\/]*$/.test(u || "") ? u : "/"; }   // サイト内のパスだけ
+  function render() {
+    var list = load();
+    if (!list.length) { box.innerHTML = '<p class="empty">まだお気に入りはありません。</p>'; return; }
+    var html = "";
+    KINDS.forEach(function (k) {
+      var items = list.filter(function (x) { return x.kind === k[0]; });
+      if (k[0] === "event") items.sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+      if (!items.length) return;
+      html += "<h2>" + k[1] + "</h2><ul class=\"fav-items\">" + items.map(function (x) {
+        return '<li><a href="' + esc(safeUrl(x.url)) + '">' + esc(x.title) + "</a><small>" + esc(x.sport) + (x.date ? " ・ " + esc(x.date.replace(/-/g, "/")) : "") +
+          '</small><button type="button" class="fav-remove" data-id="' + esc(x.id) + '">外す</button></li>';
+      }).join("") + "</ul>";
+    });
+    box.innerHTML = html;
+  }
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".fav-remove");
+    if (!b) return;
+    var list = load().filter(function (x) { return x.id !== b.dataset.id; });
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* 何もしない */ }
+    render();
+  });
+  render();
+})();

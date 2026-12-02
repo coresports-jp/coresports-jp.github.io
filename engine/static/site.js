@@ -276,3 +276,118 @@ document.addEventListener("click", function (ev) {
   if (div) div.addEventListener("change", apply);
   apply();
 })();
+
+// お気に入り：閲覧者の端末（localStorage）にだけ保存する。サーバーにも計測にも中身は送らない（計測には「追加した」ことと種類だけ）。
+// 入口の /favorites/ が同じキーを読んで一覧にする（portal.js）。
+(function () {
+  "use strict";
+  var KEY = "coresports:favorites";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  var btns = document.querySelectorAll("[data-fav]");
+  if (!btns.length) return;
+  function sync() {
+    var ids = load().map(function (x) { return x.id; });
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", String(ids.indexOf(b.dataset.fav) >= 0)); });
+  }
+  var toast;
+  function say(html) {
+    if (!toast) { toast = document.createElement("div"); toast.className = "fav-toast"; toast.setAttribute("role", "status"); document.body.appendChild(toast); }
+    toast.innerHTML = html; toast.classList.add("is-on");
+    clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove("is-on"); }, 3200);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var list = load(), id = b.dataset.fav, i = -1;
+      list.forEach(function (x, k) { if (x.id === id) i = k; });
+      if (i >= 0) { list.splice(i, 1); }
+      else {
+        list.unshift({ id: id, kind: b.dataset.favKind, title: b.dataset.favTitle, url: b.dataset.favUrl, sport: b.dataset.favSport,
+                       date: b.dataset.favDate || "", added: new Date().toISOString().slice(0, 10) });
+        list = list.slice(0, 200);
+      }
+      if (!save(list)) { say("この端末ではお気に入りを保存できません（ブラウザの設定をご確認ください）"); return; }
+      sync();
+      if (i < 0) {
+        track("add_favorite", { content_type: b.dataset.favKind });
+        say('お気に入りに追加しました　<a href="/favorites/">一覧を見る</a>');
+      } else {
+        say("お気に入りから外しました");
+      }
+    });
+  });
+  sync();
+})();
+
+// 表の絞り込み（記録・施設の比較）。<select data-rec-filter="lift"> などの値と、行の data-* を比べる。
+(function () {
+  "use strict";
+  [["[data-rec-filter]", ".rec-table", "recFilter"], ["[data-cmp]", ".cmp-table", "cmp"]].forEach(function (cfg) {
+    var ctrls = Array.prototype.slice.call(document.querySelectorAll(cfg[0]));
+    var table = document.querySelector(cfg[1]);
+    if (!ctrls.length || !table) return;
+    var count = ctrls[0].closest("div").querySelector(".rec-count");
+    function apply() {
+      var shown = 0;
+      table.querySelectorAll("tbody tr").forEach(function (tr) {
+        var ok = ctrls.every(function (c) {
+          var key = c.dataset[cfg[2]];
+          if (c.type === "checkbox") return !c.checked || tr.dataset[key] === "1";
+          return !c.value || tr.dataset[key] === c.value;
+        });
+        tr.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (count) count.textContent = shown + "件";
+    }
+    ctrls.forEach(function (c) { c.addEventListener("change", function () { apply(); track("filter_events", { content_type: cfg[1].slice(1) }); }); });
+    apply();
+  });
+})();
+
+// IPF GL ポイントの計算（係数はページの #gl-data。IPF の文書のとおり、係数を小数6桁に丸めてから記録に掛ける）。入力は送信しない。
+(function () {
+  "use strict";
+  var form = document.querySelector("[data-gl-calc]");
+  var dataEl = document.getElementById("gl-data");
+  if (!form || !dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var out = form.querySelector("[data-gl-points]"), coefEl = form.querySelector("[data-gl-coef]");
+  function val(name) { var x = form.querySelector('input[name="' + name + '"]:checked'); return x ? x.value : ""; }
+  function calc() {
+    var sex = val("sex"), eq = val("equipment"), lift = val("lift");
+    var bw = parseFloat(form.bw.value), res = parseFloat(form.result.value);
+    var k = ((D.gl[sex] || {})[eq] || {})[lift];
+    if (!k || !(bw > 0) || !(res > 0)) { out.textContent = "–"; coefEl.textContent = ""; return; }
+    if (bw < (D.min[sex] || 0)) { out.textContent = "–"; coefEl.textContent = "体重 " + D.min[sex] + "kg 以上が対象です"; return; }
+    var coef = Math.round(100 / (k[0] - k[1] * Math.exp(-k[2] * bw)) * 1e6) / 1e6;
+    out.textContent = (Math.round(coef * res * 1000) / 1000).toFixed(3);
+    coefEl.textContent = "係数 " + coef.toFixed(6) + "（" + sex + " ・ " + eq + " ・ " + lift + "）";
+  }
+  form.addEventListener("input", calc);
+  form.addEventListener("change", calc);
+  calc();
+})();
+
+// チェックリスト：チェックの状態を端末（localStorage）にだけ保存する。
+(function () {
+  "use strict";
+  document.querySelectorAll("[data-checklist]").forEach(function (box) {
+    var key = "coresports:checklist:" + box.dataset.checklist;
+    var boxes = box.querySelectorAll("[data-check]");
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { state = {}; }
+    boxes.forEach(function (c) {
+      c.checked = !!state[c.dataset.check];
+      c.addEventListener("change", function () {
+        state[c.dataset.check] = c.checked;
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) { /* 保存できなくても画面は動く */ }
+      });
+    });
+    var reset = box.querySelector("[data-check-reset]");
+    if (reset) reset.addEventListener("click", function () {
+      state = {}; boxes.forEach(function (c) { c.checked = false; });
+      try { localStorage.removeItem(key); } catch (e) { /* 何もしない */ }
+    });
+  });
+})();

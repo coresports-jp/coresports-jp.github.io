@@ -107,7 +107,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
         "canonical": canonical,
         "og_type": og_type,
     }
-    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "community", "guide", "rules"):
+    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "community", "guide", "rules", "records", "recruit", "tools"):
         values["nav_" + key] = ' aria-current="page"' if nav == key else ""
     for k in ("brand", "sport_name", "sport_en", "governing_body", "org_url", "operator"):
         values[k] = e(site[k])
@@ -176,7 +176,10 @@ NAV_ITEMS = {
     "venues": "<a href=\"{{root}}venues/\"{{nav_venues}}>会場</a>",
     "community": "<a href=\"{{root}}community/\"{{nav_community}}>みんなの投稿</a>",
     "guide": "<a href=\"{{root}}guide/\"{{nav_guide}}>はじめての方へ</a>",
-    "rules": "<a href=\"{{root}}rules/\"{{nav_rules}}>ルール</a>"
+    "rules": "<a href=\"{{root}}rules/\"{{nav_rules}}>ルール</a>",
+    "records": "<a href=\"{{root}}records/\"{{nav_records}}>記録</a>",
+    "recruit": "<a href=\"{{root}}recruit/\"{{nav_recruit}}>メンバー募集</a>",
+    "tools": "<a href=\"{{root}}tools/\"{{nav_tools}}>ツール</a>"
 }
 TAB_ITEMS = {
     "home": "<a href=\"{{root}}\"{{nav_home}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>ホーム</a>",
@@ -199,6 +202,11 @@ def menu_keys(ctx, key):
         keys.insert(keys.index("guide") if "guide" in keys else len(keys), "community")
     if not has_reports:
         keys = [k for k in keys if k != "community"]
+    # メンバー・練習会の募集が掲載期限内にあるときだけ、ヘッダーのメニューに「メンバー募集」を加える
+    if key == "nav" and active_recruits(ctx) and "recruit" not in keys:
+        keys.insert(keys.index("guide") if "guide" in keys else len(keys), "recruit")
+    if not active_recruits(ctx):
+        keys = [k for k in keys if k != "recruit"]
     return keys
 
 
@@ -396,6 +404,26 @@ def ics_text(ev, ctx):
     return "\r\n".join(lines) + "\r\n"
 
 
+def team_ics(team, games, ctx):
+    """チームの試合をまとめた .ics（掲載している大会のうち、そのチームが出る試合）。中身は大会1件の .ics と同じ作り方。"""
+    import datetime as dt
+    events = []
+    for ev, g, opp in games:
+        one = ics_text(ev, ctx)
+        body = one.split("BEGIN:VEVENT\r\n", 1)[1].split("END:VEVENT", 1)[0]
+        body = body.replace("UID:%s@laxfield" % ev["id"], "UID:%s-%s@coresports" % (ev["id"], team["id"]))
+        if g.get("start"):   # その試合の開始時刻（大会の最初の試合ではなく）
+            h, m = map(int, g["start"].split(":"))
+            d = L.parse_date(ev["date"])
+            utc = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=L.JST).astimezone(dt.timezone.utc)
+            body = re.sub(r"DTSTART[^\r]*", "DTSTART:%s" % utc.strftime("%Y%m%dT%H%M%SZ"), body, count=1)
+        body = re.sub(r"SUMMARY:[^\r]*", lambda m_: m_.group(0) + " " + ("%s vs %s" % (g["division"], ctx["teams_by_id"][opp]["name"] if opp in ctx["teams_by_id"] else "")).replace(",", "\\,").replace(";", "\\;"), body, count=1)
+        events.append("BEGIN:VEVENT\r\n" + body + "END:VEVENT")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//%s//JA" % ctx["site"]["title"], "CALSCALE:GREGORIAN",
+             "X-WR-CALNAME:%s の試合（%s）" % (team["name"], ctx["site"]["title"])] + events + ["END:VCALENDAR"]
+    return "\r\n".join(lines) + "\r\n"
+
+
 def monogram(name):
     """チームの頭文字アイコン（ロゴは使わない）。色は名前から決める。"""
     import hashlib
@@ -486,6 +514,26 @@ def paras(text):
     return "".join("<p>%s</p>" % e(p).replace("\n", "<br>") for p in re.split(r"\n\s*\n", text.strip()) if p.strip())
 
 
+def active_recruits(ctx, **rel):
+    """掲載期限内のメンバー・練習会の募集。"""
+    return [x for x in subs_of(ctx, "recruit", **rel) if L.recruit_active(x, ctx["today"])] if ctx.get("submissions") else []
+
+
+def site_path(ctx, rel=""):
+    """サイト内のページの、ドメインからのパス（例 /lacrosse/teams/x/）。お気に入りの保存に使う（競技をまたいで同じ一覧に入れる）。"""
+    from urllib.parse import urlparse
+    return urlparse(ctx["site"]["base_url"]).path.rstrip("/") + "/" + rel
+
+
+def fav_button(ctx, kind, oid, title, rel, date=""):
+    """お気に入りのボタン。保存は閲覧者の端末（ブラウザの localStorage）だけで、どこにも送らない（site.js）。"""
+    return ('<button type="button" class="fav-btn" aria-pressed="false" data-fav="%s:%s:%s" data-fav-kind="%s" data-fav-title="%s" data-fav-url="%s" '
+            'data-fav-sport="%s"%s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>'
+            '<span class="fav-on">お気に入りに登録済み</span><span class="fav-off">お気に入りに追加</span></button>') % (
+        L.SPORT_SLUG, kind, e(oid), kind, e(title), e(site_path(ctx, rel)), e(ctx["site"]["sport_name"]),
+        (' data-fav-date="%s"' % e(date)) if date else "")
+
+
 def subs_of(ctx, type_, **rel):
     out = [s for s in ctx["submissions"] if s["type"] == type_ and all(s.get(k) == v for k, v in rel.items())]
     return sorted(out, key=lambda s: (s["published_at"], s["submission_id"]), reverse=True)
@@ -550,6 +598,15 @@ def profile_block(s, title):
                  ("・更新日 %s" % e(s["updated_at"])) if s.get("updated_at") and s["updated_at"] != s["published_at"] else "")
 
 
+def report_target(s, ctx):
+    """レポートのあて先の名前（大会名か施設名）。"""
+    ev = ctx["events_by_id"].get(s.get("related_event_id"))
+    if ev:
+        return event_title(ev, ctx["series"])
+    v = ctx["venues_by_id"].get(s.get("related_venue_id"))
+    return v["name"] if v else ""
+
+
 def report_card(s, ctx):
     ev = ctx["events_by_id"].get(s.get("related_event_id"))
     return """<article class="report-card">
@@ -559,7 +616,7 @@ def report_card(s, ctx):
   <p>%s</p>
 </article>""" % (provider_chip("reader"), e(s.get("fields", {}).get("kind", "")), s["published_at"], e(L.fmt_date(s["published_at"], with_year=False)),
                  s["submission_id"], e(s["title"]), e(s["author_display_name"]),
-                 (" ・ %s" % e(event_title(ev, ctx["series"]))) if ev else "", e(s["body"][:90] + ("…" if len(s["body"]) > 90 else "")))
+                 (" ・ %s" % e(report_target(s, ctx))) if report_target(s, ctx) else "", e(s["body"][:90] + ("…" if len(s["body"]) > 90 else "")))
 
 
 def reports_section(reports, ctx, heading="観戦・参加レポート"):
@@ -591,7 +648,7 @@ def build_community(ctx):
     content = """<section class="wrap section page-head">
   <p class="eyebrow">( COMMUNITY )</p>
   <h1>みんなの投稿</h1>
-  <p class="lead">大会を観に行った人、出てみた人のレポートです。編集部が確認して掲載しています。</p>
+  <p class="lead">大会を観に行った人、出てみた人、施設で体験した人のレポートです。編集部が確認して掲載しています。</p>
 </section>
 <section class="wrap section">
   <div class="report-grid">%s</div>
@@ -602,7 +659,11 @@ def build_community(ctx):
          description="%sの観戦・参加レポート（読者の投稿）。" % ctx["site"]["sport_name"], ld=[breadcrumb_ld(ctx, [("みんなの投稿", "community/")])])
     for s in reports:
         ev = ctx["events_by_id"].get(s.get("related_event_id"))
-        rel = [x for x in reports if x is not s and x.get("related_event_id") == s.get("related_event_id")][:3]
+        ven = ctx["venues_by_id"].get(s.get("related_venue_id")) if not ev else None
+        if ev:
+            rel = [x for x in reports if x is not s and x.get("related_event_id") == s.get("related_event_id")][:3]
+        else:
+            rel = [x for x in reports if x is not s and x.get("related_venue_id") and x.get("related_venue_id") == s.get("related_venue_id")][:3]
         content = """<article class="wrap section article">
   <header class="article-head">
     <p class="crumbs"><a href="{{root}}community/">みんなの投稿</a> / %s</p>
@@ -619,14 +680,15 @@ def build_community(ctx):
   </div>
 </article>""" % (e(s.get("fields", {}).get("kind", "")), provider_chip("reader"), e(s.get("fields", {}).get("kind", "")), e(s["title"]),
                  e(s["author_display_name"]), s["published_at"], e(L.fmt_date(s["published_at"])), paras(s["body"]),
-                 ('<section class="related"><h2>この投稿の大会</h2><ul class="mini-fixtures">%s</ul></section>' % mini_fixture(ev, ctx)) if ev else "",
-                 reports_section(rel, ctx, "同じ大会のレポート"))
+                 ('<section class="related"><h2>この投稿の大会</h2><ul class="mini-fixtures">%s</ul></section>' % mini_fixture(ev, ctx)) if ev else
+                 ('<section class="related"><h2>この投稿の施設</h2><p><a class="pill-link" href="{{root}}venues/%s/">%s</a> <small>%s</small></p></section>' % (ven["id"], e(ven["name"]), e(ven.get("area") or ven["region"]))) if ven else "",
+                 reports_section(rel, ctx, "同じ大会のレポート" if ev else "同じ施設のレポート"))
         art = {"@context": "https://schema.org", "@type": "Article", "headline": s["title"], "datePublished": s["published_at"],
                "author": {"@type": "Person", "name": s["author_display_name"]}, "mainEntityOfPage": abs_url(ctx, "community/%s/" % s["submission_id"])}
         page("community/%s/index.html" % s["submission_id"], "%s｜みんなの投稿｜%s" % (s["title"], ctx["site"]["title"]), content, ctx,
              description="%s（読者の%sレポート）" % (s["body"][:80], s.get("fields", {}).get("kind", "")), kind="report", nav="community", og_type="article",
              image=og_image(ctx, "static/og/report-%s.jpg" % s["submission_id"], "読者の%sレポート" % s.get("fields", {}).get("kind", ""), s["title"],
-                            ("%s ・ %s" % (event_title(ev, ctx["series"]), L.fmt_event_date(ev))) if ev else L.fmt_date(s["published_at"])),
+                            ("%s ・ %s" % (event_title(ev, ctx["series"]), L.fmt_event_date(ev))) if ev else (ven["name"] if ven else L.fmt_date(s["published_at"]))),
              ld=[art, breadcrumb_ld(ctx, [("みんなの投稿", "community/"), (s["title"], "community/%s/" % s["submission_id"])])])
 
 
@@ -1331,6 +1393,7 @@ def build_event_pages(ctx):
   <div class="meta">{cat} · {region} {badges}{prov}</div>
   <h1>{title}</h1>
   <p class="lead">{summary}</p>
+  {fav}
   {status_line}{done}
 </section>
 <section class="wrap section narrow">
@@ -1347,7 +1410,7 @@ def build_event_pages(ctx):
   <p class="fine">{fine}</p>
   <p class="fine contrib">大会の主催者・関係者の方へ：掲載内容の追加・訂正は<a href="{{{{org_url}}}}submit/" data-track="click_submit_content">情報掲載について</a>からお知らせください。</p>
 </section>""".format(caltitle=e(ctx["copy"].get("calendar_title", "大会日程")), done=done_html, provided=provided_html, reports=rep_html, prov=provider_chip(ev["provided_by"]) if ev.get("provided_by") else "", next_first=next_html if when == "finished" else "", next_last="" if when == "finished" else next_html,
-            cal=cal_btns, guide=guide_html_, 
+            cal=cal_btns, guide=guide_html_, fav=fav_button(ctx, "event", ev["id"], title, "events/%s/" % ev["id"], ev["date"]),
             status=ev["status"], when=when, date=ev["date"], end_attr=end_attr(ev), cat=e(ev["category"]), region=e(ev["region"]),
             badges=status_badges(ev, when), title=e(title), summary=e(ev.get("summary", "")),
             status_line=status_line(ev),
@@ -1474,6 +1537,7 @@ def build_teams(ctx):
         content = """<section class="wrap section page-head">
   <p class="crumbs"><a href="{{root}}teams/">チーム</a> / %s</p>
   <div class="team-title">%s<h1>%s</h1></div>
+  TEAMFAV
 </section>
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
@@ -1490,7 +1554,13 @@ def build_teams(ctx):
     <tbody>%s</tbody>
   </table></div>""" % "".join(rows)) if rows else '<p class="empty">{{site_title}} に掲載している全国大会の試合はまだありません。</p>',
                  standings_block(t, ctx) + rel_html, ad_slot("team-bottom", ctx))
-        content = content.replace("TEAMPROFILE", prof_html)
+        content = content.replace("TEAMPROFILE", prof_html).replace("TEAMFAV", fav_button(ctx, "team", t["id"], t["name"], "teams/%s/" % t["id"]))
+        tcal = '<p class="actions"><a class="btn btn-ghost" href="team.ics" download data-track="add_to_calendar" data-content="%s" data-link-type="ics_team">このチームの試合をカレンダーに追加（.ics）</a></p>' % t["id"] if games and any(L.event_when(ev, ctx["today"]) != "finished" for ev, _, _ in games) else ""
+        if games:
+            (DIST / "teams" / t["id"]).mkdir(parents=True, exist_ok=True)
+            (DIST / "teams" / t["id"] / "team.ics").write_bytes(team_ics(t, games, ctx).encode("utf-8"))
+        content = content.replace('<p class="fine">成績は', tcal + '\n  <p class="fine">成績は', 1)
+        team_reports = recruit_section(active_recruits(ctx, related_team_id=t["id"]), ctx) + team_reports
         team_reports += cheer_section(subs_of(ctx, "cheer", related_team_id=t["id"]), ctx, t["name"])
         content = content.replace('<p class="fine contrib">チーム関係者の方へ', team_reports + '\n  <p class="fine contrib">チーム関係者の方へ', 1)
         page("teams/%s/index.html" % t["id"], "%s｜チーム｜%s" % (t["name"], ctx["site"]["title"]), content, ctx,
@@ -1546,6 +1616,7 @@ def build_venues(ctx):
         content = """<section class="wrap section page-head">
   <p class="crumbs"><a href="{{root}}venues/">VENUESTITLE</a> / %s</p>
   <div class="venue-head"><h1>%s</h1><div class="venue-art">%s</div></div>
+  VENUEFAV
 </section>
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
@@ -1560,6 +1631,10 @@ def build_venues(ctx):
                  ('<h2 class="group-h">アクセス・来場の注意</h2><ul class="plain">%s</ul>' % "".join(notes)) if notes else "",
                  "\n".join(fixture(ev, ctx) for ev in evs) or ('<p class="empty">%s</p>' % e(ctx["copy"].get("venue_no_events", "この会場で開かれる大会は、いま掲載していません。"))),
                  ad_slot("venue-bottom", ctx))
+        content = content.replace("VENUEFAV", fav_button(ctx, "venue", v["id"], v["name"], "venues/%s/" % v["id"]))
+        vrep = [x for x in subs_of(ctx, "report") if x.get("related_venue_id") == v["id"]][:4]
+        content = content.replace("NEARBY", recruit_section(active_recruits(ctx, related_venue_id=v["id"]), ctx)
+                                  + reports_section(vrep, ctx, "施設体験レポート") + "NEARBY", 1)
         vprof = subs_of(ctx, "venue_profile", related_venue_id=v["id"])
         content = content.replace("NEARBY", (profile_block(vprof[0], "施設から") if vprof else "") + "NEARBY", 1)
         near = [x for x in venues if x["region"] == v["region"] and x["id"] != v["id"]][:6]
@@ -1732,6 +1807,224 @@ def build_rules(ctx):
          ld=[breadcrumb_ld(ctx, [("ルール", "rules/")])])
 
 
+def recruit_card(s, ctx):
+    f = s.get("fields", {})
+    rows = [("団体", e(f["organizer"])), ("地域", e(f["region"] + (" " + f["area"] if f.get("area") else "")))]
+    for key, label in (("schedule", "活動日時"), ("target", "対象"), ("fee", "費用")):
+        if f.get(key):
+            rows.append((label, e(f[key])))
+    if "beginner_ok" in f:
+        rows.append(("初心者", yesno(f["beginner_ok"], "歓迎", "経験者向け")))
+    t = ctx["teams_by_id"].get(s.get("related_team_id"))
+    v = ctx["venues_by_id"].get(s.get("related_venue_id"))
+    if t:
+        rows.append(("チーム", team_link(t["id"], ctx)))
+    if v:
+        rows.append(("施設", '<a href="{{root}}venues/%s/">%s</a>' % (v["id"], e(v["name"]))))
+    return """<article class="recruit-card" id="r-%s">
+  <p class="pc-meta">%s<span class="chip">%s</span></p>
+  <h3>%s</h3>
+  <dl class="detail">%s</dl>
+  <div class="prose">%s</div>
+  <p class="actions"><a class="btn" href="%s" rel="noopener" target="_blank" data-track="click_official_link" data-content="%s" data-link-type="recruit">募集の案内・問い合わせ</a></p>
+  <p class="fine">掲載 %s ・ 掲載期限 %s</p>
+</article>""" % (s["submission_id"], provider_chip(L.submission_provider(s)), e(f["kind"]), e(s["title"]),
+                 "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), x) for k, x in rows), paras(s["body"]),
+                 e(f["contact_url"]), s["submission_id"], e(L.fmt_date(s["published_at"])), e(L.fmt_date(f["expires"])))
+
+
+def recruit_section(items, ctx):
+    if not items:
+        return ""
+    return '<section class="related" id="recruit"><h2>メンバー・練習会の募集</h2><div class="recruit-grid">%s</div><p class="fine">募集の内容は、募集する団体から提供いただいた情報です。参加の条件・連絡先は募集の案内で確認してください。</p></section>' % "".join(recruit_card(x, ctx) for x in items)
+
+
+def build_recruit(ctx):
+    """メンバー・練習会の募集（掲載期限内のもの）。なければページを作らない。"""
+    items = active_recruits(ctx)
+    if not items:
+        return
+    content = """<section class="wrap section page-head">
+  <p class="eyebrow">( JOIN A TEAM )</p>
+  <h1>メンバー・練習会の募集</h1>
+  <p class="lead">チーム・クラブ・施設から届いた、メンバーと練習会の参加者の募集です。編集部が募集の案内ページを確認して掲載しています。</p>
+</section>
+<section class="wrap section">
+  <div class="recruit-grid">%s</div>
+  <p class="fine">募集は掲載期限を過ぎると表示しません。参加の条件・費用・連絡先は、かならず募集の案内ページで確認してください。{{site_title}} は参加の申込や連絡の仲介をしていません。</p>
+  <p class="actions"><a class="btn" href="{{org_url}}submit/#recruit" data-track="click_submit_content">募集を掲載する</a></p>
+</section>""" % "".join(recruit_card(x, ctx) for x in items)
+    page("recruit/index.html", "メンバー・練習会の募集｜%s" % ctx["site"]["title"], content, ctx, kind="recruit", nav="recruit",
+         description="%sのメンバー・練習会の参加者の募集（チーム・クラブ・施設から）。" % ctx["site"]["sport_name"],
+         ld=[breadcrumb_ld(ctx, [("メンバー募集", "recruit/")])])
+
+
+def gl_points(rec, sex, equipment, lift, bodyweight, result):
+    """IPF GL ポイント（IPF の公式文書のとおり：係数を小数6桁に丸め、結果を掛けて小数6桁に丸める）。計算できなければ None。"""
+    from decimal import Decimal, ROUND_HALF_UP
+    import math
+    try:
+        a, b, c = rec["gl"][sex][equipment][lift]
+    except KeyError:
+        return None
+    if bodyweight is None or bodyweight < rec.get("gl_min_bodyweight", {}).get(sex, 0) or not result:
+        return None
+    coef = Decimal(str(100 / (a - b * math.exp(-c * bodyweight)))).quantize(Decimal("0.000001"), ROUND_HALF_UP)
+    return (coef * Decimal(str(result))).quantize(Decimal("0.001"), ROUND_HALF_UP)
+
+
+def build_records(ctx):
+    """記録（sport.json の records がある競技）：公式記録への案内と、読者の自己ベスト（自己申告記録）のデータベース。"""
+    rec = L.records_config()
+    if not rec:
+        return
+    pbs = sorted(subs_of(ctx, "personal_best"), key=lambda s: (rec["lifts"].index(s["fields"]["lift"]), -L.num(s["fields"]["weight_kg"]), s["submission_id"]))
+    rows = []
+    for s in pbs:
+        f = s["fields"]
+        bw = L.num(f.get("bodyweight_kg"))
+        glp = gl_points(rec, f["sex"], f["equipment"], f["lift"], bw, L.num(f["weight_kg"])) if f["lift"] in ("トータル", "ベンチプレス") else None
+        ev = ctx["events_by_id"].get(s.get("related_event_id"))
+        where = f["setting"] + ((' <a href="{{root}}events/%s/">%s</a>' % (ev["id"], e(event_title(ev, ctx["series"])))) if ev else "")
+        rows.append('<tr data-lift="%s" data-sex="%s" data-equipment="%s"><td data-label="種目">%s</td><td data-label="記録"><b>%s kg</b></td><td data-label="区分">%s ・ %s%s</td>'
+                    '<td data-label="体重">%s</td><td data-label="GL（参考）">%s</td><td data-label="達成日"><time datetime="%s">%s</time></td><td data-label="場面">%s</td><td data-label="表示名">%s%s</td></tr>' % (
+                        e(f["lift"]), e(f["sex"]), e(f["equipment"]), e(f["lift"]), e(("%g" % L.num(f["weight_kg"]))), e(f["sex"]), e(f["equipment"]),
+                        (" ・ " + e(f["weight_class"])) if f.get("weight_class") else "", ("%g kg" % bw) if bw else "–", glp if glp is not None else "–",
+                        f["achieved_on"], e(L.fmt_date(f["achieved_on"])), where, e(s["author_display_name"]),
+                        ('<small class="pb-note">%s</small>' % e(s["body"])) if s.get("body") else ""))
+    sel = lambda name, label, opts: '<label>%s<select data-rec-filter="%s"><option value="">すべて</option>%s</select></label>' % (
+        label, name, "".join('<option>%s</option>' % e(o) for o in opts))
+    table = ("""<div class="rec-filters">%s%s%s<span class="rec-count" aria-live="polite"></span></div>
+  <div class="table-wrap"><table class="data stack rec-table">
+    <thead><tr><th>種目</th><th>記録</th><th>区分</th><th>体重</th><th>GL（参考）</th><th>達成日</th><th>場面</th><th>表示名</th></tr></thead>
+    <tbody>%s</tbody>
+  </table></div>""" % (sel("lift", "種目", rec["lifts"]), sel("sex", "男女", L.PB_SEXES), sel("equipment", "用具", L.PB_EQUIPMENT), "".join(rows))) if rows else \
+        '<p class="empty">まだ自己ベストの報告はありません。最初の記録を報告してみませんか。</p>'
+    gs = rec["gl_source"]
+    content = """<section class="wrap section page-head">
+  <p class="eyebrow">( RECORDS )</p>
+  <h1>記録</h1>
+  <p class="lead">公式の記録は競技団体の発表で確認できます。このページの「みんなの自己ベスト」は、読者の自己申告の記録です。公式記録とは別のものとして掲載しています。</p>
+</section>
+<section class="wrap section">
+  <h2 class="group-h">公式の記録</h2>
+  <ul class="plain">%s</ul>
+  <p class="fine">日本記録・ランキングは、競技団体が公開している最新の資料をご覧ください（{{site_title}} では転載していません。確認日 %s）。</p>
+  <h2 class="group-h">みんなの自己ベスト %s</h2>
+  <p>読者から報告いただいた自己ベストです。表示名はニックネームです。</p>
+  %s
+  <p class="fine">自己申告の記録で、公式の記録ではありません。編集部は記録が正しいかどうかを確かめていません（審判・計量の有無も、報告した人によります）。GL は IPF GL ポイント（<a href="%s" rel="noopener" target="_blank">%s</a>の係数で計算した参考値）で、トータルとベンチプレスだけに付けています。ベンチプレスの GL は、ベンチプレス単独の大会の係数です。</p>
+  <p class="actions"><a class="btn" href="{{org_url}}submit/#pb" data-track="click_submit_content">自己ベストを報告する</a><a class="btn btn-ghost" href="{{root}}tools/gl/">GL ポイントを計算する</a></p>
+</section>""" % ("".join('<li>%s</li>' % ext_link(x["url"], x["label"]) for x in rec["official"]), e(rec.get("official_checked_at", "")),
+                 provider_chip("self"), table, e(gs["doc_url"]), e(gs["doc_label"]))
+    page("records/index.html", "記録・みんなの自己ベスト｜%s" % ctx["site"]["title"], content, ctx, kind="records", nav="records",
+         description="%sの公式記録の案内と、読者の自己ベスト（自己申告記録）。" % ctx["site"]["sport_name"], noindex=not rows,
+         ld=[breadcrumb_ld(ctx, [("記録", "records/")])])
+
+
+def tool_gl(ctx, tool):
+    rec = L.records_config()
+    gs = rec["gl_source"]
+    data = json.dumps({"gl": rec["gl"], "min": rec.get("gl_min_bodyweight", {})}, ensure_ascii=False).replace("</", "<\\/")
+    radios = lambda name, opts: "".join('<label><input type="radio" name="%s" value="%s"%s> %s</label>' % (name, e(o), " checked" if i == 0 else "", e(o)) for i, o in enumerate(opts))
+    return """<form class="tool-form gl-calc" data-gl-calc onsubmit="return false">
+  <fieldset><legend>男女</legend>%s</fieldset>
+  <fieldset><legend>用具</legend>%s</fieldset>
+  <fieldset><legend>種目</legend><label><input type="radio" name="lift" value="トータル" checked> 3種目（トータル）</label><label><input type="radio" name="lift" value="ベンチプレス"> ベンチプレス（単独の大会）</label></fieldset>
+  <label class="tool-num">体重（kg）<input type="number" name="bw" inputmode="decimal" min="0" step="0.01" placeholder="例 74.5"></label>
+  <label class="tool-num">記録（kg）<input type="number" name="result" inputmode="decimal" min="0" step="0.5" placeholder="例 500"></label>
+  <output class="gl-out" aria-live="polite"><span class="gl-label">IPF GL ポイント</span><b data-gl-points>–</b><small data-gl-coef></small></output>
+</form>
+<script type="application/json" id="gl-data">%s</script>
+<div class="prose tool-notes">
+  <h2>計算のしかた</h2>
+  <p>IPF（国際パワーリフティング連盟）が公開している IPF GL Formula で計算します。GL ポイント＝記録×係数、係数＝100÷(A−B×e<sup>−C×体重</sup>)です。A・B・C は男女・用具・種目ごとの定数で、IPF の文書の表のとおりです。係数は小数6桁に丸めてから記録に掛けます。体重は男子 %skg 以上、女子 %skg 以上が対象です。</p>
+  <p>使っている係数は、IPF の公式ページ（<a href="%s" rel="noopener" target="_blank">%s</a>）に掲載されている「<a href="%s" rel="noopener" target="_blank">%s</a>」の値です。この文書には適用期間として %s と書かれています（確認 %s）。大会の公式の得点・順位は、各大会の公式の結果で確認してください。</p>
+  <p>ここで計算した数字は、端末の中だけで計算しています（入力した体重・記録は送信しません）。</p>
+</div>""" % (radios("sex", L.PB_SEXES), radios("equipment", L.PB_EQUIPMENT), data, rec["gl_min_bodyweight"]["男子"], rec["gl_min_bodyweight"]["女子"],
+             e(gs["url"]), e(gs["label"]), e(gs["doc_url"]), e(gs["doc_label"]), e(gs["period"]), e(gs["checked_at"]))
+
+
+def tool_checklist(ctx, tool):
+    items = "".join('<li><label><input type="checkbox" data-check="%d"> %s</label></li>' % (i, e(x)) for i, x in enumerate(tool["items"]))
+    return """<div class="checklist" data-checklist="%s:%s">
+  <ul class="check-items">%s</ul>
+  <p class="actions"><button type="button" class="btn btn-ghost" data-check-reset>チェックをすべて外す</button></p>
+  <p class="fine">チェックした状態は、この端末のブラウザにだけ保存します（送信しません）。大会ごとの持ち物・注意は、かならず大会の公式案内（要項）で確認してください。</p>
+</div>""" % (L.SPORT_SLUG, e(tool["id"]), items)
+
+
+def tool_venue_compare(ctx, tool):
+    vs = [v for v in ctx["venues"] if v.get("facility")]
+    regions = []
+    for v in vs:
+        if v["region"] not in regions:
+            regions.append(v["region"])
+    mark = lambda f, k: '<span class="yes">あり</span>' if f.get(k) is True else '<span class="unk">–</span>'
+    rows = "".join('<tr data-region="%s" data-lessons="%d" data-trial="%d" data-rental="%d"><td data-label="施設"><a href="{{root}}venues/%s/">%s</a></td><td data-label="所在地">%s</td>'
+                   '<td data-label="屋内・屋外">%s</td><td data-label="レッスン">%s</td><td data-label="体験会">%s</td><td data-label="レンタル">%s</td><td data-label="予約">%s</td><td data-label="確認日">%s</td></tr>' % (
+                       e(v["region"]), v["facility"].get("lessons") is True, v["facility"].get("trial") is True, v["facility"].get("rental") is True,
+                       v["id"], e(v["name"]), e(v.get("area") or v["region"]), e(v["facility"].get("indoor", "–")),
+                       mark(v["facility"], "lessons"), mark(v["facility"], "trial"), mark(v["facility"], "rental"),
+                       ext_link(v["facility"]["booking_url"], "予約ページ") if v["facility"].get("booking_url") else "–", e(v["facility"].get("checked_at", "")))
+                   for v in sorted(vs, key=lambda v: (regions.index(v["region"]), v["name"])))
+    return """<div class="cmp-filters" data-compare>
+  <label>地域<select data-cmp="region"><option value="">すべて</option>%s</select></label>
+  <label><input type="checkbox" data-cmp="lessons"> 初心者向けレッスンあり</label>
+  <label><input type="checkbox" data-cmp="trial"> 体験会あり</label>
+  <label><input type="checkbox" data-cmp="rental"> レンタル用具あり</label>
+  <span class="rec-count" aria-live="polite"></span>
+</div>
+<div class="table-wrap"><table class="data stack cmp-table">
+  <thead><tr><th>施設</th><th>所在地</th><th>屋内・屋外</th><th>レッスン</th><th>体験会</th><th>レンタル</th><th>予約</th><th>確認日</th></tr></thead>
+  <tbody>%s</tbody>
+</table></div>
+<p class="fine">各施設の公式サイトで確認できた項目だけを「あり」と表示しています。「–」は公式サイトで確認できていない項目で、「ない」という意味ではありません。料金・空き状況・最新の内容は、施設の公式サイトで確認してください。施設の情報がまだない施設は、この表に入っていません（<a href="{{root}}venues/">一覧</a>）。</p>""" % (
+        "".join('<option>%s</option>' % e(r) for r in regions), rows)
+
+
+def tool_team_calendar(ctx, tool):
+    teams = []
+    for t in ctx["teams"]:
+        games = [x for x in team_games(t["id"], ctx) if L.event_when(x[0], ctx["today"]) != "finished" and x[0]["status"] == "scheduled"]
+        if games:
+            teams.append((t, games))
+    if not teams:
+        return '<p class="empty">いま掲載している、これからの試合はありません。</p>'
+    rows = "".join('<li><a href="{{root}}teams/%s/">%s</a> <small>これからの試合 %d ・ 次は %s</small> <a class="pill-link" href="{{root}}teams/%s/team.ics" download data-track="add_to_calendar" data-content="%s" data-link-type="ics_team">カレンダーに追加（.ics）</a></li>' % (
+        t["id"], e(t["name"]), len(g), e(L.fmt_event_date(g[0][0], with_year=False)), t["id"], t["id"]) for t, g in teams)
+    return """<ul class="plain team-cal">%s</ul>
+<p class="fine">.ics ファイルを開くと、そのチームの試合（{{site_title}} に掲載している全国大会の試合）をまとめてカレンダーに登録できます。ファイルはダウンロードした時点の内容です。日程の変更は大会ページと公式発表で確認してください。</p>""" % rows
+
+
+TOOL_KINDS = {"gl_calc": tool_gl, "checklist": tool_checklist, "venue_compare": tool_venue_compare, "team_calendar": tool_team_calendar}
+
+
+def build_tools(ctx):
+    """競技別の実用ツール（copy.json の tools）。/tools/ に一覧、/tools/<id>/ に各ツール。"""
+    tools = ctx["copy"].get("tools", [])
+    if not tools:
+        return
+    cards = "".join('<article class="note-card"><h3><a href="{{root}}tools/%s/">%s</a></h3><p>%s</p></article>' % (t["id"], e(t["title"]), e(t["lead"])) for t in tools)
+    page("tools/index.html", "ツール｜%s" % ctx["site"]["title"], """<section class="wrap section page-head">
+  <p class="eyebrow">( TOOLS )</p>
+  <h1>ツール</h1>
+  <p class="lead">%sをする人・観る人のための、ちょっと便利な道具です。</p>
+</section>
+<section class="wrap section"><div class="note-grid">%s</div></section>""" % (e(ctx["site"]["sport_name"]), cards), ctx, kind="tools", nav="tools",
+         description="%sの実用ツール：%s" % (ctx["site"]["sport_name"], "、".join(t["title"] for t in tools)), ld=[breadcrumb_ld(ctx, [("ツール", "tools/")])])
+    for t in tools:
+        body = TOOL_KINDS[t["kind"]](ctx, t)
+        content = """<section class="wrap section page-head">
+  <p class="crumbs"><a href="{{root}}tools/">ツール</a> / %s</p>
+  <h1>%s</h1>
+  <p class="lead">%s</p>
+</section>
+<section class="wrap section">%s</section>""" % (e(t["title"]), e(t["title"]), e(t["lead"]), body)
+        page("tools/%s/index.html" % t["id"], "%s｜%s" % (t["title"], ctx["site"]["title"]), content, ctx, kind="tool", nav="tools",
+             description=t["lead"], ld=[breadcrumb_ld(ctx, [("ツール", "tools/"), (t["title"], "tools/%s/" % t["id"])])])
+
+
 def build_404(ctx):
     content = """<section class="wrap section page-head"><h1>ページが見つかりません</h1>
 <p class="lead">URLが変わったか、削除された可能性があります。</p>
@@ -1811,6 +2104,9 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
     build_guide(ctx)
     build_rules(ctx)
     build_community(ctx)
+    build_recruit(ctx)
+    build_records(ctx)
+    build_tools(ctx)
     build_404(ctx)
     build_data_json(ctx)
     build_feed(ctx)
