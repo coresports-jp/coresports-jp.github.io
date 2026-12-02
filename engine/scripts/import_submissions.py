@@ -21,7 +21,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import corelib as L  # noqa: E402
 
-TYPE_BY_LABEL = {"チーム紹介": "team_profile", "施設紹介": "venue_profile", "大会・イベント掲載": "event_listing", "観戦・参加レポート": "report", "応援メッセージ": "cheer"}
+TYPE_BY_LABEL = {"チーム紹介": "team_profile", "施設紹介": "venue_profile", "大会・イベント掲載": "event_listing", "観戦・参加レポート": "report", "応援メッセージ": "cheer",
+                 "自己ベスト報告": "personal_best", "メンバー・練習会募集": "recruit"}
 # CSV の列名 → fields の項目（種類ごとに使う列だけを取り込む）
 FIELD_COLUMNS = {
     "team_profile": {"活動拠点": "base_area", "活動内容": "activities", "チームの公式サイト": "website", "チームのSNS": "sns", "メンバー募集": "recruiting",
@@ -33,7 +34,12 @@ FIELD_COLUMNS = {
                       "観戦": "spectators_ok", "参加費": "fee", "申込の締切": "deadline", "公式ページのURL": "official_url", "申込ページのURL": "entry_url"},
     "report": {"観戦か参加か": "kind"},
     "cheer": {},
+    "personal_best": {"種目": "lift", "重さ（kg）": "weight_kg", "用具": "equipment", "男女": "sex", "階級": "weight_class", "体重（kg）": "bodyweight_kg",
+                      "達成日": "achieved_on", "大会か練習か": "setting"},
+    "recruit": {"募集の種類": "kind", "団体名": "organizer", "都道府県": "region", "市区町村": "area", "活動日時": "schedule", "対象者": "target",
+                "費用": "fee", "初心者の参加": "beginner_ok", "募集の案内ページのURL": "contact_url", "掲載期限": "expires"},
 }
+SHORT_TYPES = ("cheer", "personal_best")   # 題名なし・本文は200字まで
 PRIVATE_COLUMNS = {"メールアドレス", "投稿者と団体との関係", "審査メモ"}   # 読み込まない
 LIMITS = {"title": 80, "body": 3000, "author_display_name": 30}
 YES = {"できる", "はい", "あり", "募集中", "true", "TRUE"}
@@ -90,8 +96,8 @@ def row_to_submission(row, existing):
     reviewed = norm_date(row.get("確認日")) or L.today_jst().isoformat()
     old = existing.get(sid, {})
     s = {"submission_id": sid, "type": t,
-         "title": "" if t == "cheer" else clean(row.get("タイトル"), LIMITS["title"]),
-         "body": clean(row.get("本文"), L.CHEER_MAX if t == "cheer" else LIMITS["body"]),
+         "title": "" if t in SHORT_TYPES else clean(row.get("タイトル"), LIMITS["title"]),
+         "body": clean(row.get("本文"), L.CHEER_MAX if t in SHORT_TYPES else LIMITS["body"]),
          "author_display_name": clean(row.get("表示名"), LIMITS["author_display_name"]),
          "related_event_id": clean(row.get("大会ID")), "related_team_id": clean(row.get("チームID")), "related_venue_id": clean(row.get("施設ID")),
          "source_url": clean(row.get("確認したURL")),
@@ -104,8 +110,13 @@ def row_to_submission(row, existing):
         raw = row.get(col)
         if raw is None or not clean(raw):
             continue
-        if key in ("date", "date_end"):
+        if key in ("date", "date_end", "achieved_on", "expires"):
             fields[key] = norm_date(raw)
+        elif key in ("weight_kg", "bodyweight_kg"):
+            x = L.num(clean(raw).replace("ｋｇ", "").replace("，", "."))
+            if x is None:
+                raise ValueError("%s は数字で: %r" % (col, raw))
+            fields[key] = x
         elif key in ("beginner_ok", "spectators_ok", "recruiting", "lessons", "trial"):
             b = to_bool(raw)
             fields[key] = b if b is not None else clean(raw, 200)
@@ -169,7 +180,7 @@ def main(argv=None):
         print("エラー: " + e)
     print("追加 %d 件、更新 %d 件、削除 %d 件%s" % (len(added), len(updated), len(removed), "（エラーの行は取り込んでいません）" if errors else ""))
     for sid in added:
-        print("  + %s %s" % (sid, existing[sid].get("title") or existing[sid]["body"][:30]))
+        print("  + %s %s" % (sid, existing[sid].get("title") or existing[sid].get("body", "")[:30] or existing[sid]["type"]))
     for sid in removed:
         print("  - %s" % sid)
     if args.dry_run:

@@ -502,6 +502,30 @@ def validate_copy(path, data):
         err("copy.json tabbar: スマートフォンのタブは5つまでです")
     if not (L.ROOT / "guide.html").exists():
         err("guide.html（はじめての観戦ガイド）がありません")
+    tool_kinds = {"gl_calc", "checklist", "venue_compare", "team_calendar"}   # engine/sitegen.py の TOOL_KINDS
+    for t in c.get("tools", []):
+        for k in ("id", "kind", "title", "lead"):
+            if not t.get(k):
+                err("copy.json tools: %s が必要です（%r）" % (k, t.get("id")))
+        if t.get("kind") not in tool_kinds:
+            err("copy.json tools: kind は %s のいずれか（%r）" % (" / ".join(sorted(tool_kinds)), t.get("kind")))
+        if t.get("kind") == "gl_calc" and not (L.records_config() or {}).get("gl"):
+            err("copy.json tools: gl_calc には sport.json の records.gl（IPF GL の係数）が必要です")
+        if t.get("kind") == "checklist" and not t.get("items"):
+            err("copy.json tools: checklist には items が必要です")
+        if t.get("kind") == "venue_compare" and not any(v.get("facility") for v in data.get("venues", [])):
+            err("copy.json tools: venue_compare には venues[].facility のある施設が必要です")
+        if t.get("kind") == "team_calendar" and not data.get("teams"):
+            err("copy.json tools: team_calendar にはチームのデータが必要です")
+    if any("tools" in c.get(m, []) for m in ("nav", "tabbar")) and not c.get("tools"):
+        err("copy.json: メニューに tools がありますが tools（ツールの一覧）がありません")
+    if any("records" in c.get(m, []) for m in ("nav", "tabbar")) and not L.records_config():
+        err("copy.json: メニューに records がありますが sport.json に records がありません")
+    rec = L.records_config()
+    if rec:
+        for x in rec.get("official", []):
+            if not str(x.get("url", "")).startswith("https://"):
+                err("sport.json records.official: リンクは https だけにしてください")
     rules = L.ROOT / "rules.html"
     if any("rules" in c.get(m, []) for m in ("nav", "tabbar")) and not rules.exists():
         err("copy.json: メニューに rules がありますが rules.html（ルール解説）がありません")

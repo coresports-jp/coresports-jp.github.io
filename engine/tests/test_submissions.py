@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 FIX = Path(__file__).resolve().parent / "fixtures" / "form_responses.csv"
 SPORT = REPO / "sports" / "lacrosse"
-PRIVATE = ["@example.com", "広報担当", "主催者（テスト）", "非公開のメモ", "保留のテスト", "OB（テスト）"]
+PRIVATE = ["@example.com", "広報担当", "主催者（テスト）", "非公開のメモ", "保留のテスト", "OB（テスト）", "代表（テスト）"]
 failures = []
 
 
@@ -24,8 +24,8 @@ def check(cond, msg):
         failures.append(msg)
 
 
-def run(args, **kw):
-    env = dict(os.environ, CORESPORTS_SPORT_DIR=str(SPORT))
+def run(args, sport=None, **kw):
+    env = dict(os.environ, CORESPORTS_SPORT_DIR=str(sport or SPORT))
     return subprocess.run([sys.executable] + args, env=env, capture_output=True, text=True, **kw)
 
 
@@ -90,6 +90,45 @@ def main():
         run([str(REPO / "engine/sitegen.py"), "--out", str(dist), "--submissions", str(out), "--today", "2026-12-03"])
         check(not (dist / "community/s20261201-120000").exists(), "非公開にした投稿のページは作られない")
         check("テスト：はじめての観戦" not in all_text(dist), "非公開にした投稿はどのページにも出ない")
+
+        # パワーリフティング：自己ベスト（自己申告の記録）と記録のページ
+        pl = REPO / "sports" / "powerlifting"
+        out2, dist2 = tmp / "pl.json", tmp / "pl-dist"
+        r = run([str(REPO / "engine/scripts/import_submissions.py"), "--csv", str(csv_path), "--out", str(out2)], sport=pl)
+        d2 = out2.read_text(encoding="utf-8") if out2.exists() else ""
+        check("テストリフター" in d2 and "テストベンチ" in d2, "自己ベストを取り込む（ひとことは任意）")
+        check("テスト重すぎ" not in d2 and "weight_kg" in r.stdout, "600kg を超える自己ベストは取り込まない")
+        for x in PRIVATE:
+            check(x not in d2, "自己ベストの submissions.json に非公開の情報（%s）が入らない" % x)
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist2), "--submissions", str(out2), "--today", "2026-12-03"], sport=pl)
+        check(b.returncode == 0, "自己ベストを含めて生成できる " + b.stderr[-300:])
+        recp = (dist2 / "records/index.html").read_text(encoding="utf-8")
+        check("テストリフター" in recp and "自己申告の記録" in recp and "公式の記録ではありません" in recp, "記録のページに自己ベストが「自己申告の記録」として出る")
+        check(">69.425<" in recp, "トータルに GL（参考）が付く（IPF の式で 69.425）")
+        check('content="noindex"' not in recp, "自己ベストがあれば記録のページを検索エンジンに登録する")
+        check((dist2 / "tools/gl/index.html").exists(), "GL ポイントの計算のページができる")
+        for x in PRIVATE:
+            check(x not in all_text(dist2), "生成したページに非公開の情報（%s）が出ない（パワーリフティング）" % x)
+
+        # パデル：メンバー・練習会の募集（掲載期限）と施設体験レポート
+        pd = REPO / "sports" / "padel"
+        out3, dist3 = tmp / "pd.json", tmp / "pd-dist"
+        r = run([str(REPO / "engine/scripts/import_submissions.py"), "--csv", str(csv_path), "--out", str(out3)], sport=pd)
+        d3 = out3.read_text(encoding="utf-8") if out3.exists() else ""
+        check("テスト：練習会の参加者募集" in d3 and "テスト：施設で体験してみた" in d3, "募集と施設体験レポートを取り込む")
+        check("テスト：期限が長すぎる募集" not in d3, "掲載期限が半年を超える募集は取り込まない")
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist3), "--submissions", str(out3), "--today", "2026-12-03"], sport=pd)
+        check(b.returncode == 0, "募集を含めて生成できる " + b.stderr[-300:])
+        rec = (dist3 / "recruit/index.html").read_text(encoding="utf-8") if (dist3 / "recruit/index.html").exists() else ""
+        check("テスト：練習会の参加者募集" in rec and "施設提供" in rec, "募集のページに掲載期限内の募集が「施設提供」で出る")
+        check("テスト：期限切れの募集" not in all_text(dist3), "掲載期限を過ぎた募集はどのページにも出ない")
+        ven = (dist3 / "venues/padel-plus-niseko/index.html").read_text(encoding="utf-8")
+        check("テスト：練習会の参加者募集" in ven and "テスト：施設で体験してみた" in ven, "施設のページに募集と施設体験レポートが出る")
+        check("メンバー募集</a>" in (dist3 / "index.html").read_text(encoding="utf-8"), "募集があるとメニューに「メンバー募集」が出る")
+        for x in PRIVATE:
+            check(x not in all_text(dist3), "生成したページに非公開の情報（%s）が出ない（パデル）" % x)
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist3), "--submissions", str(out3), "--today", "2027-04-01"], sport=pd)
+        check(not (dist3 / "recruit/index.html").exists(), "すべての募集の掲載期限が過ぎたら募集のページを作らない")
 
         # リポジトリの中の CSV は読まない
         r = run([str(REPO / "engine/scripts/import_submissions.py"), "--csv", str(FIX), "--out", str(out), "--dry-run"])

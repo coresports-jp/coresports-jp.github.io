@@ -9,5 +9,87 @@
     "男子",
     "女子"
   ],
-  "standings_columns": []
+  "standings_columns": [],
+  "records": {
+    "_comment": "自己ベスト（読者の自己申告）と記録のページ（/records/）、IPF GL ポイントの計算（/tools/gl/）。係数は IPF の公式文書（IPF GL Coefficients 2020）の Table 1 のとおり。改定されたら gl と gl_source を更新する",
+    "lifts": [
+      "スクワット",
+      "ベンチプレス",
+      "デッドリフト",
+      "トータル"
+    ],
+    "official": [
+      {
+        "label": "JPA 大会記録（日本記録・ランキング）",
+        "url": "https://www.jpa-powerlifting.or.jp/record.php"
+      }
+    ],
+    "official_checked_at": "2026-12-02",
+    "gl_source": {
+      "label": "IPF GL Formula（IPF 公式）",
+      "url": "https://www.powerlifting.sport/rules/codes/info/ipf-formula",
+      "doc_label": "IPF GL Coefficients（2020年5月）",
+      "doc_url": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf",
+      "period": "2020年5月1日〜2023年12月31日",
+      "checked_at": "2026-12-02"
+    },
+    "gl": {
+      "男子": {
+        "フルギア": {
+          "トータル": [
+            1236.25115,
+            1449.21864,
+            0.01644
+          ],
+          "ベンチプレス": [
+            381.22073,
+            733.79378,
+            0.02398
+          ]
+        },
+        "ノーギア": {
+          "トータル": [
+            1199.72839,
+            1025.18162,
+            0.00921
+          ],
+          "ベンチプレス": [
+            320.98041,
+            281.40258,
+            0.01008
+          ]
+        }
+      },
+      "女子": {
+        "フルギア": {
+          "トータル": [
+            758.63878,
+            949.31382,
+            0.02435
+          ],
+          "ベンチプレス": [
+            221.82209,
+            357.00377,
+            0.02937
+          ]
+        },
+        "ノーギア": {
+          "トータル": [
+            610.32796,
+            1045.59282,
+            0.03048
+          ],
+          "ベンチプレス": [
+            142.40398,
+            442.52671,
+            0.04724
+          ]
+        }
+      }
+    },
+    "gl_min_bodyweight": {
+      "男子": 40,
+      "女子": 35
+    }
+  }
 }
