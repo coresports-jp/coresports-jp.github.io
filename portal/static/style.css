@@ -184,3 +184,10 @@ footer p{max-width:640px;margin:0 0 8px}
 .ad-item img{max-width:100%;height:auto}
 .ad-item img[width="1"]{position:absolute;width:1px;height:1px;opacity:0}
 .ad-kind{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+
+/* トップ：ファーストビューのすぐ下の2カラム（今週末の大会と広告） */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
+.split-main{min-width:0}
+.ad-side{padding:0;position:sticky;top:90px}
+.ad-side .ad-box{max-width:none;margin:0}
+@media (max-width:980px){.split{grid-template-columns:1fr;gap:24px}.ad-side{position:static}.ad-side .ad-box{max-width:360px;margin:0 auto}}

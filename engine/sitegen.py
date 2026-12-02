@@ -914,11 +914,15 @@ def bracket(label):
 
 # ---------- ページ ----------
 
+TICKER_MAX = 12        # 帯に流す開催予定の大会の数（多いと帯が長くなるので、近いものから）
+TICKER_SPEED = 80      # 帯が流れる速さ（1秒あたりのピクセルの目安）。長さから流れる時間を決め、件数が多くても速さを一定にする
+
+
 def ticker_items(ctx):
     """横に流れる帯：開催予定の大会と最新の結果。"""
     items = []
-    for ev in ctx["events"]:
-        if L.event_when(ev, ctx["today"]) != "finished" and ev["status"] == "scheduled":
+    upcoming = [ev for ev in ctx["events"] if L.event_when(ev, ctx["today"]) != "finished" and ev["status"] == "scheduled"]
+    for ev in upcoming[:TICKER_MAX]:
             d = L.parse_date(ev["date"])
             items.append('<a href="{{root}}events/%s/"><b>%d.%02d</b> %s ・ %s</a>' % (
                 ev["id"], d.month, d.day, e(event_title(ev, ctx["series"])), e(ev["region"])))
@@ -934,10 +938,12 @@ def ticker(ctx):
     if not items:
         return ""
     row = '<span class="tk-dot" aria-hidden="true"></span>'.join(items)
-    return """<div class="ticker" role="region" aria-label="開催予定と最新の結果">
+    chars = len(re.sub(r"<[^>]+>", "", row))
+    dur = max(30, round((chars * 15 + len(items) * 52) / TICKER_SPEED))   # 1文字およそ15px、項目の間およそ52px
+    return """<div class="ticker" role="region" aria-label="開催予定と最新の結果" style="--tk-dur:DURs">
   <button type="button" class="tk-toggle" aria-pressed="false" data-ticker-toggle><span class="visually-hidden">帯の動きを</span>停止</button>
   <div class="tk-track"><div class="tk-row">%s<span class="tk-dot" aria-hidden="true"></span></div><div class="tk-row" aria-hidden="true">%s<span class="tk-dot"></span></div></div>
-</div>""" % (row, row.replace('<a href', '<a tabindex="-1" href'))
+</div>""".replace("DURs", "%ds" % dur) % (row, row.replace('<a href', '<a tabindex="-1" href'))
 
 
 def next_card(ctx):
@@ -1135,7 +1141,11 @@ def build_index(ctx):
     for k in order:
         if k not in HOME_SECTIONS:
             raise SystemExit("copy.json home_sections の %s は未対応です（%s）" % (k, " / ".join(HOME_SECTIONS)))
-    sections = "\n".join(x for x in (HOME_SECTIONS[k](ctx) for k in order) if x)
+    parts = [x for x in (HOME_SECTIONS[k](ctx) for k in order) if x]
+    side = ad_slot("home-side", ctx)
+    if parts and side:   # ファーストビューのすぐ下は2カラム：左に最初のセクション、右に広告（狭い画面では下）
+        parts[0] = '<div class="wrap home-split"><div class="hs-main">%s</div><aside class="hs-side">%s</aside></div>' % (parts[0], side)
+    sections = "\n".join(parts)
     lead = ctx["articles"][0] if ctx["articles"] else None
     lead_mini = ('<a class="mini-card" href="{{root}}notes/%s/">%s<span><small>%s</small>%s</span></a>' % (
         lead["slug"], cover(lead, "mini-cover"), e(type_of(lead)["label"]), e(lead["title"]))) if lead else ""
