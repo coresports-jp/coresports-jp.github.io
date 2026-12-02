@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for a racket sports magazine. Deep navy blue and near-black color palette with a single warm coral-orange accent. Soft film grain, shallow depth of field, cinematic side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no team names, no brand marks, no jersey numbers. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Not a real stadium, not a real venue, not a real team",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "Low angle view across an outdoor hard-court pickleball court at dusk, a solid flat paddle without strings resting on the court surface near the low net in the foreground, a perforated plastic pickleball ball with round holes beside it, crisp white lines of the non-volley zone, floodlights glowing in the distance"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of a dark blue acrylic hard court surface with one crisp white line, absolutely no people, no equipment, no objects, very dark navy, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "View from behind the baseline of an indoor gymnasium pickleball court, blurred distant players as silhouettes only playing doubles near the net, soft afternoon light through high windows"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Rows of empty pickleball courts with low nets before a tournament, morning light, long shadows, anticipation, navy-toned"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "After the match: two solid pickleball paddles and a perforated plastic ball resting on a court bench, night, single floodlight"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Macro detail of a perforated plastic pickleball ball with round holes resting on the face of a solid paddle, coral rim light, dark background"
+    }
+  },
+  "article_alt": "ピックルボールのコートのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "Pickleball paddles and a perforated ball on a court bench after a match, floodlights, empty court",
+    "preview": "Rows of empty pickleball courts with low nets before a tournament, anticipation",
+    "standings": "Rows of pickleball courts seen from above in late afternoon light, long shadows",
+    "memo": "View from behind the baseline of a pickleball court, blurred distant figures",
+    "feature": "Detail of pickleball equipment, solid paddle and perforated ball, dramatic light"
+  }
+}

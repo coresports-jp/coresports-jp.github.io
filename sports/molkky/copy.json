@@ -1,0 +1,123 @@
+{
+  "title_strip": [],
+  "round_label": "形式",
+  "venue_illust": "",
+  "wordmark_size": "clamp(40px,12.5vw,185px)",
+  "hero_coord": "SCORE EXACTLY FIFTY",
+  "nav_cta": "大会を探す",
+  "title_with_round": false,
+  "hero_html": "<h1>木の棒を投げて、<br>ぴったり50点へ。</h1>\n        <p class=\"intro\">木の棒（モルック）を投げて、数字の書かれたピン（スキットル）を倒し、ちょうど50点をめざすモルック。体験会・練習会や各地の大会、日本モルック協会の公式大会の日程を、協会の大会情報・体験会情報からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/?cat=体験会・練習会\">体験会を探す</a><a class=\"secondary\" href=\"{{root}}calendar/\">大会を探す</a></div>",
+  "statement_html": "投げるのは、下からひと振り。<span>はじめての一投は、体験会から。</span>",
+  "home_guide_heading_html": "はじめてのモルック<span>探す・申し込む・投げる</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "大会を探す",
+      "種類と開催地で絞り込み",
+      "calendar/"
+    ],
+    [
+      "guide-check.svg",
+      "申し込む",
+      "チームの人数と締切を確認",
+      "guide/#step-2"
+    ],
+    [
+      "guide-throw.svg",
+      "投げてみる",
+      "ルールの基本",
+      "guide/#step-3"
+    ],
+    [
+      "guide-score.svg",
+      "当日の準備",
+      "持ち物とマナー",
+      "guide/#step-4"
+    ]
+  ],
+  "calendar_lead": "日本モルック協会の「大会情報」「体験会情報」に載っている大会・体験会・練習会のうち、会場に集まって参加できるものを、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "チームの人数・参加資格・参加費・申込の締切は大会ごとに違います。申し込む前に、各大会ページの公式案内で最新の情報を確認してください。<a href=\"https://molkky.jp/tournament/\" rel=\"noopener\" target=\"_blank\">日本モルック協会 大会情報</a>・<a href=\"https://molkky.jp/trial/\" rel=\"noopener\" target=\"_blank\">体験会情報</a>",
+  "calendar_description": "モルックの体験会・練習会、各地の大会、日本モルック協会の公式大会の日程、開催地、公式案内。",
+  "venues_title": "開催地",
+  "venue_word": "開催地",
+  "venues_lead": "掲載している大会・体験会の開催地です。名称は、主催者が日本モルック協会のページで発表しているものです。集合時間・交通・駐車場は会ごとに違うので、各大会の公式案内で確認してください。",
+  "venues_description": "モルックの大会・体験会の開催地の一覧（都道府県・開催される大会）。",
+  "venue_description": "%s（%s）で開かれるモルックの大会・体験会。",
+  "venue_no_events": "この開催地で開かれる大会・体験会は、いま掲載していません。",
+  "notes_description": "モルックの大会と体験会のまとめ。",
+  "guide_title": "はじめてのモルック",
+  "guide_description": "モルックの大会・体験会の探し方、申し込み方、ルールの基本、当日の持ち物を紹介します。",
+  "results_links_note": "チーム・選手の結果は公式発表でご確認ください。",
+  "nav": [
+    "calendar",
+    "notes",
+    "venues",
+    "tools",
+    "guide",
+    "rules"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "notes",
+    "venues",
+    "guide"
+  ],
+  "nav_labels": {
+    "calendar": "大会・体験会",
+    "venues": "開催地"
+  },
+  "tab_labels": {
+    "calendar": "大会",
+    "guide": "ガイド",
+    "venues": "開催地"
+  },
+  "site_purpose": "モルックの大会・体験会に参加する人",
+  "notes_lead": "大会・体験会のまとめ。どの記事も、{{site_title}} が公式発表から確認した大会データ（日程・開催地・主催）をもとに書いています。",
+  "event_venue_label": "開催地",
+  "event_region_label": "都道府県",
+  "event_title_suffix": "",
+  "event_entry": "チームの人数・参加費・締切・集合時間は、公式案内で確認してください。",
+  "event_official_button": "公式案内",
+  "event_fine": "日程・開催地・主催は、日本モルック協会のページで確認できた内容だけを掲載しています。最新情報は公式案内と主催者の発表を確認してください。",
+  "event_description_tail": "日程、開催地、公式案内。",
+  "list_venue_word": "開催地",
+  "home_sections": [
+    "beginner",
+    "upcoming",
+    "stories",
+    "community",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_beginner_categories": [
+    "体験会・練習会"
+  ],
+  "home_beginner_heading_html": "まずは体験会から<span>体験会・練習会</span>",
+  "home_beginner_link": "体験会を探す",
+  "home_upcoming_heading_html": "大会カレンダー<span>日本時間で自動更新</span>",
+  "home_upcoming_link": "すべての大会",
+  "portal_pitch": "体験会・練習会、各地の大会、公式大会の日程と、はじめての参加ガイド。",
+  "portal_theme": "みんなで投げて、ぴったり50点",
+  "join_heading": "大会・体験会・地域クラブの情報を掲載しませんか",
+  "join_text": "体験会・練習会の案内や、地域のクラブ・チームの紹介など、主催者・クラブからの情報をお待ちしています。",
+  "tools": [
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "title": "大会・体験会の持ち物チェックリスト",
+      "lead": "大会や体験会に出かける前に、持ち物と確認しておくことをチェックできます。",
+      "items": [
+        "開催日・集合時間・会場（大会ページの「公式案内」で最新情報を確認）",
+        "チームの人数（大会ごとに決まっている）と、申込・支払いの締切",
+        "動きやすい服装と歩きやすい靴（室内の会場なら室内履き）",
+        "飲み物と、屋外なら帽子や防寒具・雨具",
+        "道具の貸し出しがあるか（自分のセットを持ち寄る大会もあるので、公式案内で確認）",
+        "雨天時の中止の連絡方法（主催者のSNSなど）"
+      ]
+    }
+  ]
+}

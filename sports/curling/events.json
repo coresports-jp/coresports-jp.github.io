@@ -1,0 +1,614 @@
+{
+  "schema_version": 2,
+  "series": {
+    "jscc24": {
+      "name": "第24回日本シニアカーリング選手権大会",
+      "official_name": "第24回日本シニアカーリング選手権大会",
+      "category": "日本選手権",
+      "official_url": "https://jscc2026.wixsite.com/website"
+    },
+    "jicc17": {
+      "name": "第17回全日本大学対抗カーリング選手権大会",
+      "official_name": "第17回全日本大学対抗カーリング選手権大会",
+      "category": "全国大会",
+      "official_url": "https://sites.google.com/view/jicc2026"
+    },
+    "jecc8": {
+      "name": "第8回全日本小学生カーリング選手権大会",
+      "official_name": "第8回全日本小学生カーリング選手権大会",
+      "category": "全国大会",
+      "official_url": "https://www.curling.or.jp/schedule"
+    },
+    "jhcc22": {
+      "name": "第22回全国高等学校カーリング選手権大会",
+      "official_name": "第22回全国高等学校カーリング選手権大会",
+      "category": "全国大会",
+      "official_url": "https://www.curling.or.jp/schedule"
+    },
+    "jcc2027": {
+      "name": "日本カーリング選手権大会 横浜2027",
+      "official_name": "日本カーリング選手権大会 横浜2027（第44回日本カーリング選手権大会）",
+      "category": "日本選手権",
+      "official_url": "https://japan-curling.yokohama/"
+    },
+    "jmdcc20": {
+      "name": "第20回日本ミックスダブルスカーリング選手権大会",
+      "official_name": "第20回日本ミックスダブルスカーリング選手権大会",
+      "category": "日本選手権",
+      "official_url": "https://www.curling.or.jp/competitions/jmdcc"
+    },
+    "jjcc35": {
+      "name": "第35回日本ジュニアカーリング選手権大会",
+      "official_name": "第35回日本ジュニアカーリング選手権大会",
+      "category": "日本選手権",
+      "official_url": "https://www.curling.or.jp/competitions/jjcc"
+    },
+    "jwcc23": {
+      "name": "第23回日本車いすカーリング選手権大会",
+      "official_name": "第23回日本車いすカーリング選手権大会",
+      "category": "日本選手権",
+      "official_url": "https://www.curling.or.jp/schedule"
+    }
+  },
+  "venues": [
+    {
+      "id": "advics-tokoro-curling-hall",
+      "name": "アドヴィックス常呂カーリングホール",
+      "region": "北海道",
+      "area": "北海道北見市",
+      "url": "https://www.city.kitami.lg.jp/administration/education/detail.php?content=3600",
+      "facility": {
+        "setting": "屋内",
+        "sources": [
+          {
+            "label": "北見市「アドヴィックス常呂カーリングホール」",
+            "url": "https://www.city.kitami.lg.jp/administration/education/detail.php?content=3600"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "dogin-curling-stadium",
+      "name": "どうぎんカーリングスタジアム",
+      "region": "北海道",
+      "area": "北海道札幌市",
+      "url": "https://www.sapporo-sport.jp/curling/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://yoyaku.harp.lg.jp/011002",
+        "sources": [
+          {
+            "label": "どうぎんカーリングスタジアム 指導員付きカーリング体験",
+            "url": "https://www.sapporo-sport.jp/curling/taiken/"
+          },
+          {
+            "label": "どうぎんカーリングスタジアム 利用案内",
+            "url": "https://www.sapporo-sport.jp/curling/userguide/"
+          },
+          {
+            "label": "どうぎんカーリングスタジアム 教室",
+            "url": "https://www.sapporo-sport.jp/curling/school_info/?no=1464"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "argo-kitami-curling-hall",
+      "name": "アルゴグラフィックス北見カーリングホール",
+      "region": "北海道",
+      "area": "北海道北見市",
+      "url": "https://www.kitami-curlinghall.info/",
+      "facility": {
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://yoyacool.e-harp.jp/kitami",
+        "sources": [
+          {
+            "label": "北見カーリングホール 講師付き体験",
+            "url": "https://www.kitami-curlinghall.info/taiken/"
+          },
+          {
+            "label": "北見カーリングホール ご利用案内",
+            "url": "https://www.kitami-curlinghall.info/use/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "wakkanai-midori-sports-park",
+      "name": "稚内市みどりスポーツパーク",
+      "region": "北海道",
+      "area": "北海道稚内市",
+      "url": "https://wmsp.info/",
+      "facility": {
+        "setting": "屋内",
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://wmsp.info/reserve-2",
+        "sources": [
+          {
+            "label": "稚内市みどりスポーツパーク 公式",
+            "url": "https://wmsp.info/"
+          },
+          {
+            "label": "稚内市みどりスポーツパーク カーリング体験の案内",
+            "url": "https://wmsp.info/archives/4501"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "moseushi-curling-hall",
+      "name": "妹背牛町カーリングホール",
+      "region": "北海道",
+      "area": "北海道雨竜郡妹背牛町",
+      "url": "https://www.town.moseushi.hokkaido.jp/kankou/sightseeing/curling.html",
+      "facility": {
+        "setting": "屋内",
+        "rental": true,
+        "sources": [
+          {
+            "label": "妹背牛町「カーリングホール」",
+            "url": "https://www.town.moseushi.hokkaido.jp/kankou/sightseeing/curling.html"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "sunpillar-park-curling",
+      "name": "北海道立サンピラーパーク カーリング場",
+      "region": "北海道",
+      "area": "北海道名寄市",
+      "url": "https://www.nayoro.co.jp/sunpillarpark/curling/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "sources": [
+          {
+            "label": "サンピラーパーク カーリング場",
+            "url": "https://www.nayoro.co.jp/sunpillarpark/curling/"
+          },
+          {
+            "label": "サンピラーパーク 初心者カーリング体験教室",
+            "url": "https://www.nayoro.co.jp/sunpillarpark/curling/taiken.html"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "sorachigawa-sports-links",
+      "name": "空知川スポーツリンクスカーリング場",
+      "region": "北海道",
+      "area": "北海道空知郡南富良野町",
+      "url": "https://donkoro.com/management-facility/sorachigawa/",
+      "facility": {
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://www.asoview.com/channel/activities/ja/donkoro/offices/3719/courses/17817/calendars",
+        "sources": [
+          {
+            "label": "どんころ野外学校 空知川スポーツリンクス",
+            "url": "https://donkoro.com/management-facility/sorachigawa/"
+          },
+          {
+            "label": "どんころ野外学校 カーリング体験",
+            "url": "https://donkoro.com/winter-season/curling/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "ikeda-curling",
+      "name": "池田町カーリング場",
+      "region": "北海道",
+      "area": "北海道中川郡池田町",
+      "url": "https://www.town.hokkaido-ikeda.lg.jp/machi/shisetsu/sports-shisetsu/2960.html"
+    },
+    {
+      "id": "okaden-arena",
+      "name": "オカでんアリーナ（青森市スポーツ会館）",
+      "region": "青森",
+      "area": "青森県青森市",
+      "url": "https://sports-aomori.jp/hall/",
+      "facility": {
+        "lessons": true,
+        "sources": [
+          {
+            "label": "オカでんアリーナ 公式",
+            "url": "https://sports-aomori.jp/hall/"
+          },
+          {
+            "label": "オカでんアリーナ 少年少女カーリング教室",
+            "url": "https://sports-aomori.jp/hall/%e5%b0%91%e5%b9%b4%e5%b0%91%e5%a5%b3%e3%82%ab%e3%83%bc%e3%83%aa%e3%83%b3%e3%82%b0%e6%95%99%e5%ae%a4-%e5%8f%82%e5%8a%a0%e8%80%85%e5%8b%9f%e9%9b%86/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "morioka-ice-rink",
+      "name": "盛岡市アイスリンク",
+      "region": "岩手",
+      "area": "岩手県盛岡市",
+      "url": "https://morioka-sport.or.jp/facility/icerink",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "sources": [
+          {
+            "label": "盛岡市アイスリンク 施設案内",
+            "url": "https://morioka-sport.or.jp/facility/icerink"
+          },
+          {
+            "label": "盛岡市アイスリンク 初心者カーリング教室",
+            "url": "https://morioka-sport.or.jp/sports_class/%e4%bb%a4%e5%92%8c8%e5%b9%b4%e5%ba%a6%e3%80%80%e5%88%9d%e5%bf%83%e8%80%85%e3%82%ab%e3%83%bc%e3%83%aa%e3%83%b3%e3%82%b0%e6%95%99%e5%ae%a4/"
+          },
+          {
+            "label": "盛岡市アイスリンク 休日カーリング体験教室",
+            "url": "https://morioka-sport.or.jp/sports_class/%e4%bc%91%e6%97%a5%e3%82%ab%e3%83%bc%e3%83%aa%e3%83%b3%e3%82%b0%e4%bd%93%e9%a8%93%e6%95%99%e5%ae%a4/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "tatsumi-ice-arena",
+      "name": "田中貴金属アイスアリーナ（東京辰巳アイスアリーナ）",
+      "region": "東京",
+      "area": "東京都江東区",
+      "url": "https://ia-tatsumi.tokyo/",
+      "facility": {
+        "lessons": true,
+        "rental": true,
+        "booking_url": "https://yoyaku-tatsumi-ice-arena.openreaf02.jp/",
+        "sources": [
+          {
+            "label": "東京辰巳アイスアリーナ 公式（貸切の案内）",
+            "url": "https://ia-tatsumi.tokyo/"
+          },
+          {
+            "label": "東京辰巳アイスアリーナ カーリングスクールのお知らせ",
+            "url": "https://ia-tatsumi.tokyo/news/%f0%9f%a5%8c%e9%83%bd%e5%86%85%e6%9c%80%e5%a4%a7%e7%b4%9a%e3%81%ae%e3%80%8c%e3%82%ab%e3%83%bc%e3%83%aa%e3%83%b3%e3%82%b0%e3%82%b9%e3%82%af%e3%83%bc%e3%83%ab%e3%80%8d%e9%96%8b%e8%ac%9b%ef%bc%81/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "yokohama-bank-ice-arena",
+      "name": "横浜銀行アイスアリーナ",
+      "region": "神奈川",
+      "area": "神奈川県横浜市",
+      "url": "https://yokohama-icearena.jp/"
+    },
+    {
+      "id": "yokohama-buntai",
+      "name": "横浜BUNTAI",
+      "region": "神奈川",
+      "area": "神奈川県横浜市",
+      "url": "https://yokohama-buntai.jp/"
+    },
+    {
+      "id": "karuizawa-ice-park",
+      "name": "軽井沢アイスパーク",
+      "region": "長野",
+      "area": "長野県北佐久郡軽井沢町",
+      "url": "https://kazakoshi-park.jp/ice-park/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://coubic.com/karuizawaicepark/services",
+        "sources": [
+          {
+            "label": "軽井沢風越公園 アイスパーク",
+            "url": "https://kazakoshi-park.jp/ice-park/"
+          },
+          {
+            "label": "軽井沢風越公園 個人向けカーリング体験",
+            "url": "https://www.kazakoshi-park.jp/event-lesson/%e5%80%8b%e4%ba%ba%e5%90%91%e3%81%91%e3%82%ab%e3%83%bc%e3%83%aa%e3%83%b3%e3%82%b0%e4%bd%93%e9%a8%93-3/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "curlplex-fuji",
+      "name": "Curlplex Fuji",
+      "region": "山梨",
+      "area": "山梨県南都留郡山中湖村",
+      "url": "https://scctokyo.jp/",
+      "facility": {
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://scctokyo.jp/wordpress/contact/",
+        "sources": [
+          {
+            "label": "Curlplex Fuji カーリング体験",
+            "url": "https://scctokyo.jp/wordpress/taiken/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    }
+  ],
+  "teams": [],
+  "leagues": [],
+  "events": [
+    {
+      "id": "jscc24",
+      "series": "jscc24",
+      "category": "日本選手権",
+      "round": "シニア",
+      "region": "青森",
+      "venue_id": "okaden-arena",
+      "date": "2026-11-26",
+      "date_end": "2026-11-29",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会特設サイト",
+          "url": "https://jscc2026.wixsite.com/website"
+        },
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        },
+        {
+          "label": "日本カーリング協会 お知らせ（特設サイトの公開）",
+          "url": "https://www.curling.or.jp/news/content/855"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "シニア世代の日本一を決める大会。男子・女子の予選のあと、最終日に準決勝・決勝を行う。特設サイトで全シートのライブ配信が案内されている。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ],
+      "results_links": [
+        {
+          "label": "大会結果（大会特設サイト）",
+          "url": "https://jscc2026.wixsite.com/website/blank-1"
+        }
+      ]
+    },
+    {
+      "id": "jicc17",
+      "series": "jicc17",
+      "category": "全国大会",
+      "round": "大学",
+      "region": "北海道",
+      "venue_id": "advics-tokoro-curling-hall",
+      "date": "2026-12-03",
+      "date_end": "2026-12-06",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        },
+        {
+          "label": "大会特設サイト",
+          "url": "https://sites.google.com/view/jicc2026"
+        },
+        {
+          "label": "日本カーリング協会 お知らせ（特設サイトの公開）",
+          "url": "https://www.curling.or.jp/news/content/856"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "大学のチームが日本一を争う大会。会場は北見市常呂町のカーリング専用ホール。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ],
+      "results_links": [
+        {
+          "label": "大会結果（大会特設サイト）",
+          "url": "https://sites.google.com/view/jicc2026/%E5%A4%A7%E4%BC%9A%E7%B5%90%E6%9E%9C"
+        }
+      ],
+      "review_notes": "特設サイトの日程は画像のみ。日程・会場は日本カーリング協会のシーズンスケジュール（2026年10月時点）による。"
+    },
+    {
+      "id": "jecc8",
+      "series": "jecc8",
+      "category": "全国大会",
+      "round": "小学生",
+      "region": "神奈川",
+      "venue_id": "yokohama-bank-ice-arena",
+      "date": "2026-12-19",
+      "date_end": "2026-12-20",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "小学生のチームによる全国大会。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ]
+    },
+    {
+      "id": "jhcc22",
+      "series": "jhcc22",
+      "category": "全国大会",
+      "round": "高校",
+      "region": "青森",
+      "venue_id": "okaden-arena",
+      "date": "2027-01-21",
+      "date_end": "2027-01-24",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "高校生のチームによる全国大会。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ]
+    },
+    {
+      "id": "jcc2027",
+      "series": "jcc2027",
+      "category": "日本選手権",
+      "round": "男子・女子",
+      "region": "神奈川",
+      "venue_id": "yokohama-buntai",
+      "date": "2027-01-31",
+      "date_end": "2027-02-07",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会特設サイト 日程",
+          "url": "https://japan-curling.yokohama/schedule/"
+        },
+        {
+          "label": "大会特設サイト チケット",
+          "url": "https://japan-curling.yokohama/tickets/"
+        },
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        },
+        {
+          "label": "日本カーリング協会 競技形式（2026年6月以降）",
+          "url": "https://www.curling.or.jp/committee/competition/competition-format/jcc/2026"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "男子・女子の日本一を決める、国内最高峰の大会。グループごとの総当たり（1次・2次リーグ）のあと、プレーオフで優勝を決める。観戦は全席指定で、小学生以上はチケットが必要。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ],
+      "tickets": {
+        "url": "https://japan-curling.yokohama/tickets/",
+        "note": "全席指定。小学生以上はチケットが必要（購入方法は大会特設サイトで確認）"
+      },
+      "streaming": [
+        {
+          "label": "日本カーリング協会 YouTube（大会特設サイトから案内）",
+          "url": "https://www.youtube.com/@CurlingJapan/streams"
+        }
+      ],
+      "review_notes": "競技形式のページ（2026年6月以降）は出場10チームと記載。男女別のチーム数の明記はないため、サイトには数を書いていない。"
+    },
+    {
+      "id": "jmdcc20",
+      "series": "jmdcc20",
+      "category": "日本選手権",
+      "round": "ミックスダブルス",
+      "region": "長野",
+      "venue_id": "karuizawa-ice-park",
+      "date": "2027-02-22",
+      "date_end": "2027-02-28",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        },
+        {
+          "label": "日本カーリング協会 日本ミックスダブルスカーリング選手権",
+          "url": "https://www.curling.or.jp/competitions/jmdcc"
+        },
+        {
+          "label": "日本カーリング協会 お知らせ（競技形式の変更）",
+          "url": "https://www.curling.or.jp/news/content/850"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "男女1人ずつのペアで戦うミックスダブルスの日本一を決める大会。2026-27シーズンから競技形式が変わると発表されている。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ]
+    },
+    {
+      "id": "jjcc35",
+      "series": "jjcc35",
+      "category": "日本選手権",
+      "round": "ジュニア",
+      "region": "北海道",
+      "venue_id": "wakkanai-midori-sports-park",
+      "date": "2027-03-16",
+      "date_end": "2027-03-21",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        },
+        {
+          "label": "日本カーリング協会 日本ジュニアカーリング選手権",
+          "url": "https://www.curling.or.jp/competitions/jjcc"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "ジュニア世代の日本一を決める大会。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ]
+    },
+    {
+      "id": "jwcc23",
+      "series": "jwcc23",
+      "category": "日本選手権",
+      "round": "車いす",
+      "region": "北海道",
+      "venue_id": "argo-kitami-curling-hall",
+      "date": "2027-05-21",
+      "date_end": "2027-05-23",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本カーリング協会 シーズンスケジュール",
+          "url": "https://www.curling.or.jp/schedule"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "車いすカーリングの日本一を決める大会。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        }
+      ]
+    }
+  ]
+}

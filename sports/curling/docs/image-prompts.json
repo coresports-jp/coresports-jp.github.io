@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for a winter sports magazine. Deep navy and icy blue color palette with a single warm red accent. Soft film grain, shallow depth of field, cool cinematic light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no team names, no brand marks, no flags, no sponsor boards. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Not a real arena, not a real team",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "Low angle view along a pebbled curling sheet in an indoor curling hall, a granite curling stone with a red handle gliding toward the blue and red concentric rings of the house in the distance, soft overhead lights reflecting on the ice"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of pebbled curling ice with one faint straight line, absolutely no people, no stones, no objects, very dark navy blue tint, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Spectator's view from behind glass of an indoor curling hall, blurred distant players as silhouettes only sweeping the ice, soft cool light"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Empty curling sheets before a championship, rows of granite stones lined up neatly at the end of the ice, freshly pebbled ice, anticipation, blue-toned"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "After the game: several curling stones resting inside the house rings, a curling broom lying on the ice nearby, quiet hall, single warm light"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Macro detail of a gloved hand gripping the handle of a granite curling stone on the ice, frost texture, dramatic side light, dark background"
+    }
+  },
+  "article_alt": "カーリングのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "Curling stones resting in the house rings after a game, quiet indoor hall",
+    "preview": "Empty curling sheets with stones lined up before a championship",
+    "standings": "Rows of curling sheets seen from above in an indoor hall, cool light",
+    "memo": "Spectator view of a curling hall through glass, blurred distant figures",
+    "feature": "Detail of curling equipment, granite stone and broom, dramatic light"
+  }
+}

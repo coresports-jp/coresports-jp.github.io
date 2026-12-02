@@ -1,0 +1,834 @@
+{
+  "schema_version": 2,
+  "series": {
+    "pj-numazu-open-2026": {
+      "name": "PJ沼津オープン2026",
+      "official_name": "PJ沼津オープン2026",
+      "category": "オープン",
+      "official_url": "https://japanpickleball.org/tournaments/pj-numazu-open-2026/"
+    },
+    "ppa-asia-125-tokyo-2026": {
+      "name": "PPA Asia 125 PJ東京チャレンジャー2026",
+      "official_name": "PPA Asia 125 Infomart PJ Tokyo Challenger 2026",
+      "category": "国際大会",
+      "official_url": "https://japanpickleball.org/tournaments/ppa-asia-125_pj-tokyo-challenger-2026/"
+    },
+    "pj-championships-2026": {
+      "name": "第3回 PJピックルボールチャンピオンシップス2026",
+      "official_name": "ZIPAIR & KENEDIX present 第3回 PJピックルボールチャンピオンシップス2026 in Japan",
+      "category": "選手権",
+      "official_url": "https://japanpickleball.org/tournaments/ch2026/"
+    },
+    "pj-top-tour-t9-miyazaki": {
+      "name": "PJ TOP TOUR T9 宮崎 THE FINALS",
+      "official_name": "PJ TOP TOUR T9_MIYAZAKI THE FINALS",
+      "category": "PJ TOP TOUR",
+      "official_url": "https://japanpickleball.org/tournaments/t9-miyazaki/"
+    },
+    "nankai-osaka-open-2027": {
+      "name": "NANKAI OSAKA OPEN 2027",
+      "official_name": "NANKAI OSAKA OPEN 2027",
+      "category": "オープン",
+      "official_url": "https://japanpickleball.org/tournaments/nankai-esaka-open-2027/"
+    },
+    "kumamoto-open-2027": {
+      "name": "KUMAMOTO OPEN 2027",
+      "official_name": "全農エネルギー KUMAMOTO OPEN 2027",
+      "category": "オープン",
+      "official_url": "https://japanpickleball.org/tournaments/kumamoto-open-2027/"
+    },
+    "pj-niigata-open-2027": {
+      "name": "PJ NIIGATA OPEN 2027",
+      "official_name": "PJ NIIGATA OPEN 2027",
+      "category": "オープン",
+      "official_url": "https://japanpickleball.org/tournaments/niigata-open-2027/"
+    },
+    "pj-trial-events": {
+      "name": "ピックルボール体験会",
+      "official_name": "ピックルボール日本連盟 体験会（加盟団体・パートナー団体の開催）",
+      "category": "体験会",
+      "official_url": "https://japanpickleball.org/official/trial-events/"
+    }
+  },
+  "venues": [
+    {
+      "id": "kyoto-pickleball-training-center",
+      "name": "京都ピックルボール トレーニングセンター",
+      "region": "京都",
+      "area": "京都府京都市伏見区",
+      "url": "https://sungreen.kyoto/pickleball/",
+      "facility": {
+        "booking_url": "https://sungreen.hacomono.jp/reserve/schedule/1/18",
+        "sources": [
+          {
+            "label": "京都ピックルボールトレーニングセンター（公式サイト）",
+            "url": "https://sungreen.kyoto/pickleball/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "well-pickle-club",
+      "name": "Wellピックルボールクラブ",
+      "region": "東京",
+      "area": "東京都葛飾区",
+      "url": "https://pickleclub.well-k.jp/",
+      "facility": {
+        "lessons": true,
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://pickleclub.well-k.jp/reservation/",
+        "sources": [
+          {
+            "label": "WELL PICKLE CLUB（公式サイト）",
+            "url": "https://pickleclub.well-k.jp/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "rusutsu-resort",
+      "name": "ルスツリゾート",
+      "region": "北海道",
+      "area": "北海道虻田郡留寿都村",
+      "url": "https://rusutsu.com/summer-activities/pickleball/",
+      "facility": {
+        "rental": true,
+        "sources": [
+          {
+            "label": "ルスツリゾート ピックルボール（公式サイト）",
+            "url": "https://rusutsu.com/summer-activities/pickleball/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "tokyo-tower-pickleball",
+      "name": "東京タワー ベストアメニティ ピックルボールコート",
+      "region": "東京",
+      "area": "東京都港区",
+      "url": "https://tokyotower-pickleball.jp/",
+      "facility": {
+        "rental": true,
+        "booking_url": "https://reserva.be/tokyotowerpickleball",
+        "sources": [
+          {
+            "label": "東京タワー ピックルボール（公式サイト）",
+            "url": "https://tokyotower-pickleball.jp/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "the-pickle-bang-theory",
+      "name": "THE PICKLE BANG THEORY",
+      "region": "千葉",
+      "area": "千葉県市川市",
+      "url": "https://www.thepicklebang.com/",
+      "facility": {
+        "setting": "屋内",
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://www.thepicklebang.com/reserve?tab=pickleball",
+        "sources": [
+          {
+            "label": "THE PICKLE BANG THEORY（公式サイト）",
+            "url": "https://www.thepicklebang.com/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "tokyu-resort-town-hamanako",
+      "name": "東急リゾートタウン浜名湖",
+      "region": "静岡",
+      "area": "静岡県浜松市浜名区",
+      "url": "https://www.tokyu-hamanako-sports.com/pickleball",
+      "facility": {
+        "setting": "屋外",
+        "rental": true,
+        "booking_url": "https://www.asoview.com/channel/activities/ja/tokyu-hamanako-sports/offices/4197/courses",
+        "sources": [
+          {
+            "label": "東急リゾートタウン浜名湖 ピックルボール（公式サイト）",
+            "url": "https://www.tokyu-hamanako-sports.com/pickleball"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "nanko-chuo-tennis",
+      "name": "南港中央庭球場",
+      "region": "大阪",
+      "area": "大阪府大阪市住之江区",
+      "url": "https://www.nanko-btb.jp/tennis/pickleball/",
+      "facility": {
+        "trial": true,
+        "rental": true,
+        "booking_url": "https://www.nanko-btb.jp/tennis/pickleball/guide/",
+        "sources": [
+          {
+            "label": "南港中央庭球場 ピックルボールコート（公式サイト）",
+            "url": "https://www.nanko-btb.jp/tennis/pickleball/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "numazu-koryo-arena",
+      "name": "香陵アリーナ（沼津市総合体育館）",
+      "region": "静岡",
+      "area": "静岡県沼津市"
+    },
+    {
+      "id": "ariake-tennis-forest",
+      "name": "有明テニスの森",
+      "region": "東京",
+      "area": "東京都江東区",
+      "url": "https://www.tptc.co.jp/park/02_03"
+    },
+    {
+      "id": "seagaia-tennis-club",
+      "name": "シーガイアテニスクラブ",
+      "region": "宮崎",
+      "area": "宮崎県宮崎市",
+      "url": "https://seagaia.co.jp/activity/tennis/",
+      "facility": {
+        "booking_url": "https://www.tablecheck.com/ja/seagaia-tennis/reserve/message",
+        "sources": [
+          {
+            "label": "シーガイア テニスクラブ（公式サイト）",
+            "url": "https://seagaia.co.jp/activity/tennis/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "esaka-tennis-center",
+      "name": "江坂テニスセンター",
+      "region": "大阪",
+      "area": "大阪府吹田市",
+      "url": "https://tennis.amenity-esaka.com/",
+      "facility": {
+        "trial": true,
+        "booking_url": "https://tennis.amenity-esaka.com/school/trial/form",
+        "sources": [
+          {
+            "label": "江坂テニスセンター ピックルボール体験レッスン（公式サイト）",
+            "url": "https://tennis.amenity-esaka.com/school/trial/pickleball"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "kumamoto-pref-gym",
+      "name": "熊本県立総合体育館",
+      "region": "熊本",
+      "area": "熊本県熊本市",
+      "url": "https://www.kspa.or.jp/sougou_taiku/"
+    },
+    {
+      "id": "tsubame-city-gym",
+      "name": "燕市民体育館",
+      "region": "新潟",
+      "area": "新潟県燕市"
+    },
+    {
+      "id": "maebashi-pickleball-center",
+      "name": "前橋ピックルボールセンター",
+      "region": "群馬",
+      "area": "群馬県高崎市",
+      "url": "https://pickleballcenter-maebashi.com/",
+      "facility": {
+        "trial": true,
+        "booking_url": "https://airrsv.net/Maebashi-PickleballCenter/calendar",
+        "sources": [
+          {
+            "label": "前橋ピックルボールセンター（公式サイト）",
+            "url": "https://pickleballcenter-maebashi.com/"
+          }
+        ],
+        "checked_at": "2026-12-03"
+      }
+    },
+    {
+      "id": "nirasaki-arena",
+      "name": "韮崎アリーナ",
+      "region": "山梨",
+      "area": "山梨県韮崎市"
+    },
+    {
+      "id": "isesaki-kasuri-no-sato",
+      "name": "伊勢崎絣の郷",
+      "region": "群馬",
+      "area": "群馬県伊勢崎市"
+    },
+    {
+      "id": "fujikawa-gym",
+      "name": "富士川体育館",
+      "region": "静岡",
+      "area": "静岡県富士市"
+    },
+    {
+      "id": "fuji-gym",
+      "name": "富士体育館",
+      "region": "静岡",
+      "area": "静岡県富士市"
+    },
+    {
+      "id": "omihachiman-shimin-arena",
+      "name": "市民アリーナ（近江八幡市）",
+      "region": "滋賀",
+      "area": "滋賀県近江八幡市"
+    },
+    {
+      "id": "sun-village-omihachiman",
+      "name": "サン・ビレッジ近江八幡",
+      "region": "滋賀",
+      "area": "滋賀県近江八幡市"
+    },
+    {
+      "id": "mihara-gym-sakai",
+      "name": "市立美原体育館",
+      "region": "大阪",
+      "area": "大阪府堺市"
+    },
+    {
+      "id": "miyaki-kitashigeyasu-gym",
+      "name": "みやき町北茂安体育館",
+      "region": "佐賀",
+      "area": "佐賀県三養基郡みやき町"
+    }
+  ],
+  "teams": [],
+  "leagues": [],
+  "events": [
+    {
+      "id": "pj-numazu-open-2026",
+      "series": "pj-numazu-open-2026",
+      "category": "オープン",
+      "round": "シングルス・ダブルス・ミックスダブルス",
+      "region": "静岡",
+      "venue_id": "numazu-koryo-arena",
+      "date": "2026-12-05",
+      "date_end": "2026-12-06",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/tournaments/pj-numazu-open-2026/"
+        },
+        {
+          "label": "大会の申込ページ（ピックルボール日本連盟）",
+          "url": "https://unified.japanpickleball.org/numazu2026/"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "ピックルボール日本連盟（PJ）が主催するオープン大会。男女シングルス・男女ダブルス・ミックスダブルスを、年齢別（19+・35+・50+）と DUPR 3.5 以下のクラスで行う。エントリーの受付は終了している。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        }
+      ],
+      "review_notes": "観戦の可否・入場料は公式ページで確認できず。種目・クラスは申込ページによる。"
+    },
+    {
+      "id": "trial-nirasaki-20261205",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "山梨",
+      "venue_id": "nirasaki-arena",
+      "date": "2026-12-05",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-nirasaki3"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催は韮崎北杜甲斐ピックルボールクラブ。ラケットスポーツの経験がない人も歓迎の体験会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-isesaki-20261206",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "群馬",
+      "venue_id": "isesaki-kasuri-no-sato",
+      "date": "2026-12-06",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-isesaki"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はピックルボール群馬RPS。未経験の人・ビギナー向けの体験会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-omihachiman-20261206",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "滋賀",
+      "venue_id": "omihachiman-shimin-arena",
+      "date": "2026-12-06",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-shiga2"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はSKYピックルボールサークル。未経験の人・ビギナー向けに、ルールとマナーを基本から教える体験会。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "pj-championships-2026",
+      "series": "pj-championships-2026",
+      "category": "選手権",
+      "round": "スキル別・シニア・ジュニア（ダブルス・ミックスダブルス）",
+      "region": "東京",
+      "venue_id": "ariake-tennis-forest",
+      "date": "2026-12-07",
+      "date_end": "2026-12-11",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/tournaments/ch2026/"
+        },
+        {
+          "label": "大会概要（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/news/ch2026/"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "PJ が主催する国内最大級の大会。インドアとアウトドアのハードコート60面を使い、レベル別・年齢別（シニア・18歳以下など）のダブルスとミックスダブルスを5日間かけて行う。期間中の前半には PPA Asia 125 のプロの試合もある。エントリーの受付は終了している。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        }
+      ],
+      "review_notes": "観戦案内はプロの試合（PPA Asia 125）の分だけ確認。アマチュアの部の観戦は未確認。"
+    },
+    {
+      "id": "ppa-asia-125-tokyo-2026",
+      "series": "ppa-asia-125-tokyo-2026",
+      "category": "国際大会",
+      "round": "プロ（シングルス・ダブルス・ミックスダブルス）",
+      "region": "東京",
+      "venue_id": "ariake-tennis-forest",
+      "date": "2026-12-07",
+      "date_end": "2026-12-09",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/tournaments/ppa-asia-125_pj-tokyo-challenger-2026/"
+        },
+        {
+          "label": "観戦案内（ピックルボール日本連盟 ニュース）",
+          "url": "https://japanpickleball.org/news/ppa-asia-125/"
+        },
+        {
+          "label": "PJピックルボールチャンピオンシップス2026 大会概要",
+          "url": "https://japanpickleball.org/news/ch2026/"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "PPA Asia のプロ大会。PJピックルボールチャンピオンシップスと同じ期間・会場で、プロのシングルス・ミックスダブルス・ダブルスを行う。観戦案内によると、12月8日・9日の観戦は入場無料で、観戦席は有明コロシアム。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        }
+      ],
+      "review_notes": "プロの種目の日程はチャンピオンシップスの大会概要（7日 男女シングルス、8日 ミックスダブルス、9日 男女ダブルス）による。観戦の時刻は暫定のため載せない。配信は未確認。"
+    },
+    {
+      "id": "trial-isesaki-20261213",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "群馬",
+      "venue_id": "isesaki-kasuri-no-sato",
+      "date": "2026-12-13",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-isesaki2"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はピックルボール群馬RPS。未経験の人・ビギナー向けの体験会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-fuji-20261218",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "静岡",
+      "venue_id": "fujikawa-gym",
+      "date": "2026-12-18",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-fujiyama-1218"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はFUJIYAMA PICKLES。未経験の人・ビギナー向けの体験会と練習会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-isesaki-20261220",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "群馬",
+      "venue_id": "isesaki-kasuri-no-sato",
+      "date": "2026-12-20",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-isesaki3"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はピックルボール群馬RPS。未経験の人・ビギナー向けの体験会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-fuji-20261221",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "静岡",
+      "venue_id": "fuji-gym",
+      "date": "2026-12-21",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-fujiyama-1221"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はFUJIYAMA PICKLES。未経験の人・ビギナー向けの体験会と練習会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "pj-top-tour-t9-miyazaki",
+      "series": "pj-top-tour-t9-miyazaki",
+      "category": "PJ TOP TOUR",
+      "round": "シングルス・ダブルス・ミックスダブルス",
+      "region": "宮崎",
+      "venue_id": "seagaia-tennis-club",
+      "date": "2027-01-09",
+      "date_end": "2027-01-11",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/tournaments/t9-miyazaki/"
+        },
+        {
+          "label": "大会の申込ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/t9-miyazaki/"
+        },
+        {
+          "label": "カテゴリー名称変更のお知らせ",
+          "url": "https://japanpickleball.org/news/detail8440/"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "PJ のツアー「PJ TOP TOUR」の最終戦。1日目にシングルス、2日目に男女ダブルス、3日目にミックスダブルスを行う。プロ、オープン、年齢別（35+・50+）と DUPR 3.5 以下のカテゴリーがある。エントリーは12月26日まで（先着順）。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        }
+      ],
+      "review_notes": "11月30日にカテゴリー名を変更（19+ DUPR 3.5以下 → 全年齢 DUPR 3.5以下）。観戦の案内は未確認。"
+    },
+    {
+      "id": "trial-maebashi-center-20270109",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "群馬",
+      "venue_id": "maebashi-pickleball-center",
+      "date": "2027-01-09",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-maebashi1"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催は前橋ピックルボールセンター。ピックルボール専用の施設で、1日に複数の時間帯に分けて開かれる体験会。申込は施設の予約ページから。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-fuji-20270113",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "静岡",
+      "venue_id": "fuji-gym",
+      "date": "2027-01-13",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-fujiyama-0113"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はFUJIYAMA PICKLES。未経験の人・ビギナー向けの体験会と練習会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-omihachiman-20270117",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "滋賀",
+      "venue_id": "sun-village-omihachiman",
+      "date": "2027-01-17",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-shiga3"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催はSKYピックルボールサークル。未経験の人・ビギナー向けに、ルールとマナーを基本から教える体験会。申込はサン・ビレッジ近江八幡へ電話で。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-sakai-20270117",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "大阪",
+      "venue_id": "mihara-gym-sakai",
+      "date": "2027-01-17",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-sakai"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催は森ピックルの会。未経験の人・ビギナー向けに、ルールとマナーを基本から教える体験会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "nankai-osaka-open-2027",
+      "series": "nankai-osaka-open-2027",
+      "category": "オープン",
+      "round": "シングルス・ダブルス・ミックスダブルス",
+      "region": "大阪",
+      "venue_id": "esaka-tennis-center",
+      "date": "2027-01-21",
+      "date_end": "2027-01-24",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/tournaments/nankai-esaka-open-2027/"
+        },
+        {
+          "label": "大会の申込ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/nankai-esaka-open-2027/"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "PJ 主催のオープン大会。江坂テニスセンター新館のインドアのハードコートで、シングルス・ダブルス・ミックスダブルスを年齢別（19+・35+・50+・60+）と DUPR 3.5 未満のクラスで行う。エントリーは2027年1月8日まで（先着順）。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        }
+      ],
+      "review_notes": "出場には PJ の会員登録と DUPR のアカウントが必要（申込ページ）。観戦の案内は未確認。"
+    },
+    {
+      "id": "kumamoto-open-2027",
+      "series": "kumamoto-open-2027",
+      "category": "オープン",
+      "round": "種目は大会要項で発表",
+      "region": "熊本",
+      "venue_id": "kumamoto-pref-gym",
+      "date": "2027-02-26",
+      "date_end": "2027-02-28",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/tournaments/kumamoto-open-2027/"
+        },
+        {
+          "label": "開催案内（ピックルボール日本連盟 ニュース）",
+          "url": "https://japanpickleball.org/news/detail-kumamoto-open-2027/"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "PJ 主催のオープン大会。熊本県立総合体育館で3日間の開催が予定されている。種目・エントリーの期間は、公式の大会ページで発表される。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        }
+      ],
+      "review_notes": "2026-12-03 時点で大会ページは「開催予定」。種目・申込期間は未発表。"
+    },
+    {
+      "id": "trial-miyaki-20270307",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "佐賀",
+      "venue_id": "miyaki-kitashigeyasu-gym",
+      "date": "2027-03-07",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-saga"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "主催は佐賀ピックルボールクラブ。未経験の人・ビギナー向けに、基礎知識と基礎練習を行うみやき町民向けの体験会。参加費は無料。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "pj-niigata-open-2027",
+      "series": "pj-niigata-open-2027",
+      "category": "オープン",
+      "round": "種目は大会要項で発表",
+      "region": "新潟",
+      "venue_id": "tsubame-city-gym",
+      "date": "2027-03-19",
+      "date_end": "2027-03-21",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会ページ（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/tournaments/niigata-open-2027/"
+        },
+        {
+          "label": "開催案内（ピックルボール日本連盟 ニュース）",
+          "url": "https://japanpickleball.org/news/detail-niigata-open-2027/"
+        }
+      ],
+      "checked_at": "2026-12-03",
+      "summary": "PJ 主催のオープン大会。新潟県燕市の燕市民体育館で3日間の開催が予定されている。種目・エントリーの期間は、公式の大会ページで発表される。",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        }
+      ],
+      "review_notes": "2026-12-03 時点で大会ページは「開催予定」。種目・申込期間は未発表。燕市民体育館の公式サイトは確認できず、リンクなし。"
+    }
+  ]
+}

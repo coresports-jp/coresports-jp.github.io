@@ -1,0 +1,24 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "モルック",
+  "sport_en": "MOLKKY",
+  "title": "CoreSports モルック",
+  "tagline": "大会・体験会に出てみるためのガイド",
+  "description": "モルックの体験会・練習会、各地の大会、日本モルック協会の公式大会の日程と、参加の始め方をまとめた独立系のガイド。",
+  "base_url": "https://coresports.jp/molkky/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本モルック協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "G-DG9RMLRJLG",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [
+    "ga4",
+    "a8"
+  ],
+  "image_credit": "AI生成イメージ"
+}

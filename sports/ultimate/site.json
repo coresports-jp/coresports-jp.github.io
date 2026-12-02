@@ -1,0 +1,24 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "アルティメット",
+  "sport_en": "ULTIMATE",
+  "title": "CoreSports アルティメット",
+  "tagline": "観る・やってみるためのガイド",
+  "description": "フライングディスクのチームスポーツ、アルティメットの全日本選手権・大学選手権などの日程と会場、結果の公式ページ、はじめての観戦とプレーのガイドをまとめた独立系メディア。",
+  "base_url": "https://coresports.jp/ultimate/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本フライングディスク協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "G-DG9RMLRJLG",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [
+    "ga4",
+    "a8"
+  ],
+  "image_credit": "AI生成イメージ"
+}

@@ -1,0 +1,678 @@
+{
+ "schema_version": 2,
+ "series": {
+  "ajuc2026": {
+   "name": "第51回全日本アルティメット選手権大会",
+   "official_name": "文部科学大臣杯第51回全日本アルティメット選手権大会",
+   "category": "全日本",
+   "period": "2026-05-09〜2026-11-03",
+   "official_url": "https://www.jfda.or.jp/2026/03/20/2026alljapan-ultimate-main/"
+  },
+  "ajuuc2026": {
+   "name": "第37回全日本大学アルティメット選手権大会",
+   "official_name": "第37回全日本大学アルティメット選手権大会",
+   "category": "大学",
+   "period": "2026-08-29〜2026-11-01",
+   "official_url": "https://www.jfda.or.jp/2026/06/25/2026alljapan-university-ultimate-main/"
+  },
+  "ajxuc2026": {
+   "name": "第14回全日本ミックスアルティメット選手権大会",
+   "official_name": "第14回全日本ミックスアルティメット選手権大会",
+   "category": "ミックス",
+   "official_url": "https://www.jfda.or.jp/2026/10/05/2026alljapan-mixed-ultimate-main/"
+  },
+  "ajuxuc2026": {
+   "name": "第7回全日本大学ミックスアルティメット選手権大会",
+   "official_name": "第7回全日本大学ミックスアルティメット選手権大会",
+   "category": "ミックス",
+   "official_url": "https://www.jfda.or.jp/alljapan-university-mixed-ultimate/"
+  },
+  "aju21uc2026": {
+   "name": "第9回全日本U21アルティメット選手権大会",
+   "official_name": "第9回全日本U21アルティメット選手権大会",
+   "category": "年代別",
+   "period": "2026-10-10〜2027-03-21",
+   "official_url": "https://www.jfda.or.jp/2026/08/20/2026alljapan-u21-ultimate-main/"
+  },
+  "aju18uc2026": {
+   "name": "第1回全日本U18アルティメット選手権大会",
+   "official_name": "第1回全日本U18アルティメット選手権大会",
+   "category": "年代別",
+   "official_url": "https://www.jfda.or.jp/2026/06/30/2026alljapan-u18-ultimate-main/"
+  },
+  "jyuc2026": {
+   "name": "第13回全国ユースアルティメット選手権大会",
+   "official_name": "第13回全国ユースアルティメット選手権大会",
+   "category": "年代別",
+   "period": "2026-07-04〜2027-03-28",
+   "official_url": "https://www.jfda.or.jp/2026/05/09/2026japan-youth-ultimate-main/"
+  },
+  "ajmuc2026": {
+   "name": "第14回全日本マスターズアルティメット選手権大会",
+   "official_name": "第14回全日本マスターズアルティメット選手権大会",
+   "category": "年代別",
+   "official_url": "https://www.jfda.or.jp/2026/06/29/2026alljapan-masters-ultimate-main/"
+  },
+  "u23-2026": {
+   "name": "2026U23アルティメット地区選抜対抗戦",
+   "official_name": "2026U23アルティメット地区選抜対抗戦",
+   "category": "年代別",
+   "official_url": "https://www.jfda.or.jp/2026/11/09/2026u23ultimate-regionalselected-main/"
+  },
+  "ajbuc2026": {
+   "name": "第11回全日本ビーチアルティメット選手権大会",
+   "official_name": "第11回全日本ビーチアルティメット選手権大会",
+   "category": "ビーチ",
+   "official_url": "https://www.jfda.or.jp/2026/04/14/2026alljapan-beach-ultimate-main/"
+  }
+ },
+ "venues": [
+  {
+   "id": "komazawa-ballgame2",
+   "name": "駒沢オリンピック公園 第二球技場",
+   "area": "東京都世田谷区",
+   "region": "東京",
+   "url": "https://www.tef.or.jp/kopgp/ballgame2/"
+  },
+  {
+   "id": "kamisu-yatabe",
+   "name": "矢田部サッカー場",
+   "area": "茨城県神栖市",
+   "region": "茨城",
+   "url": "https://www.sopia.or.jp/yatabe/access.html"
+  },
+  {
+   "id": "tsumagoi-sainosato",
+   "name": "つま恋リゾート彩の郷",
+   "area": "静岡県掛川市",
+   "region": "静岡",
+   "url": "https://hmihotelgroup.com/sainosato/access/"
+  },
+  {
+   "id": "j-village",
+   "name": "J-VILLAGE",
+   "area": "福島県楢葉町",
+   "region": "福島",
+   "url": "https://j-village.jp/access/"
+  },
+  {
+   "id": "yamashiro-park",
+   "name": "山城総合運動公園",
+   "area": "京都府宇治市",
+   "region": "京都",
+   "url": "https://www.kyoto-park.jp/access/"
+  },
+  {
+   "id": "sd-field-fussa",
+   "name": "S&Dフィールド福生",
+   "area": "東京都福生市",
+   "region": "東京",
+   "url": "https://www.city.fussa.tokyo.jp/map/sports/1001679.html"
+  },
+  {
+   "id": "shirarahama",
+   "name": "白良浜",
+   "area": "和歌山県白浜町",
+   "region": "和歌山",
+   "url": "https://www.nankishirahama.jp/spot/527/"
+  },
+  {
+   "id": "kanazawa-seibu-ryokuchi",
+   "name": "西部緑地公園",
+   "area": "石川県金沢市",
+   "region": "石川",
+   "url": "https://www.pref.ishikawa.lg.jp/kouen/map/park/seibu/index.html"
+  }
+ ],
+ "teams": [],
+ "leagues": [],
+ "events": [
+  {
+   "id": "jyuc2026-a",
+   "series": "jyuc2026",
+   "category": "年代別",
+   "round": "A日程（中高生ウィメン・高校生オープン）",
+   "region": "東京",
+   "venue_id": "sd-field-fussa",
+   "date": "2026-07-04",
+   "date_end": "2026-07-05",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/07/2026JYUC_PB_A-Finalstandings_Matchresults_20260727.pdf"
+    }
+   ],
+   "summary": "小学生から高校生までが出場する全国大会のA日程。初日に中高生ウィメン部門、2日目に高校生オープン部門を行いました。",
+   "sources": [
+    {
+     "label": "全国ユース 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/05/09/2026japan-youth-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ajbuc2026",
+   "series": "ajbuc2026",
+   "category": "ビーチ",
+   "round": "ミックス部門",
+   "region": "和歌山",
+   "venue_id": "shirarahama",
+   "date": "2026-06-13",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/06/2026AJBUC_Matchresults_20260616.pdf"
+    }
+   ],
+   "summary": "砂浜で行うビーチアルティメットの全国大会。この年はミックス部門だけが成立し、オープン部門とウィメン部門は部門不成立となりました。",
+   "sources": [
+    {
+     "label": "全日本ビーチ 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/04/14/2026alljapan-beach-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ],
+   "review_notes": "年間スケジュールでは6/13-14の2日間。大会特設ページで、6/14のオープン・ウィメン部門は部門不成立と発表されたため、ミックス部門の6/13だけを掲載。"
+  },
+  {
+   "id": "aju18uc2026",
+   "series": "aju18uc2026",
+   "category": "年代別",
+   "round": "オープン部門",
+   "region": "茨城",
+   "venue_id": "kamisu-yatabe",
+   "date": "2026-09-12",
+   "date_end": "2026-09-13",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/09/2026AJU18UC_FinalStandingsMatchResults_20260913.pdf"
+    }
+   ],
+   "summary": "2026年度に新設されたU18世代の全国大会。オープン部門を行い、ウィメン部門は部門不成立となりました。",
+   "sources": [
+    {
+     "label": "全日本U18 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/06/30/2026alljapan-u18-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ajmuc2026",
+   "series": "ajmuc2026",
+   "category": "年代別",
+   "round": "マスターオープン部門",
+   "region": "京都",
+   "venue_id": "yamashiro-park",
+   "date": "2026-09-19",
+   "date_end": "2026-09-20",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/09/2026AJMUC_Finalstandings_Matchresults_20260920.pdf"
+    }
+   ],
+   "summary": "年齢の高い選手によるマスター部門の全国大会。マスターオープン部門を行い、マスターウィメン部門とグランドマスターオープン部門は部門不成立となりました。",
+   "sources": [
+    {
+     "label": "全日本マスターズ 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/06/29/2026alljapan-masters-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ajuc2026-nationals-women",
+   "series": "ajuc2026",
+   "category": "全日本",
+   "round": "本戦（ウィメン部門）",
+   "region": "茨城",
+   "venue_id": "kamisu-yatabe",
+   "date": "2026-10-10",
+   "date_end": "2026-10-11",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/10/2026AJUC_Nationals_FinalStandingMatchResult_20261020.pdf"
+    }
+   ],
+   "streaming": [
+    {
+     "label": "ウィメン部門 1日目（YouTube）",
+     "url": "https://www.youtube.com/live/qCN-oLWEKwI"
+    },
+    {
+     "label": "ウィメン部門 2日目（YouTube）",
+     "url": "https://www.youtube.com/live/jYIA0Kft3gw"
+    }
+   ],
+   "summary": "大学・クラブの区別なく日本一を争う全日本選手権の本戦（ウィメン部門）。地区予選・選抜予選・敗者復活戦を勝ち上がったチームが出場し、上位チームが決勝戦へ進みます。",
+   "sources": [
+    {
+     "label": "全日本アルティメット 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/03/20/2026alljapan-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ajuc2026-nationals-open",
+   "series": "ajuc2026",
+   "category": "全日本",
+   "round": "本戦（オープン部門）",
+   "region": "静岡",
+   "venue_id": "tsumagoi-sainosato",
+   "date": "2026-10-17",
+   "date_end": "2026-10-18",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/10/2026AJUC_Nationals_FinalStandingMatchResult_20261020.pdf"
+    }
+   ],
+   "streaming": [
+    {
+     "label": "オープン部門 1日目（YouTube）",
+     "url": "https://www.youtube.com/live/Vq_Y8T4sUjw"
+    },
+    {
+     "label": "オープン部門 2日目（YouTube）",
+     "url": "https://www.youtube.com/live/kv8GV-Bkeew"
+    }
+   ],
+   "summary": "大学・クラブの区別なく日本一を争う全日本選手権の本戦（オープン部門）。上位チームが決勝戦へ進みます。",
+   "sources": [
+    {
+     "label": "全日本アルティメット 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/03/20/2026alljapan-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ajuuc2026-nationals-women",
+   "series": "ajuuc2026",
+   "category": "大学",
+   "round": "本戦・決勝戦（ウィメン部門）",
+   "region": "茨城",
+   "venue_id": "kamisu-yatabe",
+   "date": "2026-10-24",
+   "date_end": "2026-10-25",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/11/2026AJUUC_Nationals_FinalStandingsMatchResults_20261106.pdf"
+    }
+   ],
+   "streaming": [
+    {
+     "label": "ウィメン部門 1日目（YouTube）",
+     "url": "https://www.youtube.com/watch?v=duGFCJjL-z4"
+    },
+    {
+     "label": "ウィメン部門 2日目（YouTube）",
+     "url": "https://www.youtube.com/watch?v=lzPmuDBM1zA"
+    }
+   ],
+   "summary": "各地区の予選を勝ち上がった大学チームが日本一を争う、全日本大学選手権の本戦・決勝戦（ウィメン部門）。",
+   "sources": [
+    {
+     "label": "全日本大学 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/06/25/2026alljapan-university-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ],
+   "venue_detail": "矢田部サッカー場・周辺の民間グラウンド"
+  },
+  {
+   "id": "ajuuc2026-nationals-open",
+   "series": "ajuuc2026",
+   "category": "大学",
+   "round": "本戦・決勝戦（オープン部門）",
+   "region": "福島",
+   "venue_id": "j-village",
+   "date": "2026-10-31",
+   "date_end": "2026-11-01",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/11/2026AJUUC_Nationals_FinalStandingsMatchResults_20261106.pdf"
+    }
+   ],
+   "streaming": [
+    {
+     "label": "オープン部門 1日目（YouTube）",
+     "url": "https://www.youtube.com/watch?v=L4x5x3p6s0k"
+    },
+    {
+     "label": "オープン部門 2日目（YouTube）",
+     "url": "https://www.youtube.com/watch?v=q7rbqHTnocc"
+    }
+   ],
+   "summary": "各地区の予選を勝ち上がった大学チームが日本一を争う、全日本大学選手権の本戦・決勝戦（オープン部門）。",
+   "sources": [
+    {
+     "label": "全日本大学 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/06/25/2026alljapan-university-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ajuc2026-final",
+   "series": "ajuc2026",
+   "category": "全日本",
+   "round": "決勝戦",
+   "region": "東京",
+   "venue_id": "komazawa-ballgame2",
+   "date": "2026-11-03",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/11/2ec179c2f825628cefcf2bd4ccbb0453.pdf"
+    }
+   ],
+   "streaming": [
+    {
+     "label": "決勝戦（YouTube）",
+     "url": "https://www.youtube.com/watch?v=gBpCCuN457g"
+    }
+   ],
+   "summary": "全日本選手権の決勝戦。ウィメン部門とオープン部門の決勝を同じ日に行いました。",
+   "sources": [
+    {
+     "label": "全日本アルティメット 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/03/20/2026alljapan-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ],
+   "venue_note": "大会特設ページのタイムスケジュールで「観戦無料」と案内されていました。",
+   "games": [
+    {
+     "division": "ウィメン",
+     "start": "11:00",
+     "matchup": "TOKYO MAVERICKS vs SWAMPYBARG"
+    },
+    {
+     "division": "オープン",
+     "start": "15:30",
+     "matchup": "NomadicTribe vs 文化シヤッターバズバレッツ"
+    }
+   ]
+  },
+  {
+   "id": "u23-2026",
+   "series": "u23-2026",
+   "category": "年代別",
+   "round": "地区選抜対抗戦",
+   "region": "石川",
+   "venue_id": "kanazawa-seibu-ryokuchi",
+   "date": "2026-11-14",
+   "date_end": "2026-11-15",
+   "status": "scheduled",
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/11/2026U23Selected_FinalStandingsMatchResults_20261115.pdf"
+    }
+   ],
+   "streaming": [
+    {
+     "label": "1日目（YouTube）",
+     "url": "https://www.youtube.com/live/8tDNx6aNsS8"
+    },
+    {
+     "label": "2日目（YouTube）",
+     "url": "https://www.youtube.com/live/o-KnYgQFnG8"
+    }
+   ],
+   "summary": "全国5地区の選抜チームが、オープン・ウィメン・ミックスの3部門で対戦するU23世代の対抗戦。",
+   "sources": [
+    {
+     "label": "U23地区選抜対抗戦 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/11/09/2026u23ultimate-regionalselected-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ajxuc2026",
+   "series": "ajxuc2026",
+   "category": "ミックス",
+   "round": "Class1・Class2",
+   "region": "静岡",
+   "venue_id": "tsumagoi-sainosato",
+   "date": "2026-12-05",
+   "date_end": "2026-12-06",
+   "status": "scheduled",
+   "streaming": [
+    {
+     "label": "1日目（YouTube）",
+     "url": "https://www.youtube.com/watch?v=xptOAz10P24"
+    },
+    {
+     "label": "2日目（YouTube）",
+     "url": "https://www.youtube.com/watch?v=AH9sO3wjM5I"
+    }
+   ],
+   "summary": "男女混成のミックス部門で日本一を決める全国大会。1部にあたるClass1と2部のClass2を、同じ日程・同じ会場で行います。",
+   "sources": [
+    {
+     "label": "全日本ミックス 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/10/05/2026alljapan-mixed-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  },
+  {
+   "id": "aju21uc2026-nationals",
+   "series": "aju21uc2026",
+   "category": "年代別",
+   "round": "本戦・決勝戦",
+   "region": "静岡",
+   "venue_id": "tsumagoi-sainosato",
+   "date": "2027-03-20",
+   "date_end": "2027-03-21",
+   "status": "scheduled",
+   "summary": "U21世代の日本一を決める全国大会の本戦・決勝戦。2026年10〜11月の各地区予選を勝ち上がったチームが出場します。",
+   "sources": [
+    {
+     "label": "全日本U21 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/08/20/2026alljapan-u21-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ],
+   "review_notes": "本戦・決勝戦の日程・会場は年間スケジュールで確認（大会特設ページには地区予選のみ掲載、2026-12-03時点）。"
+  },
+  {
+   "id": "ajuxuc2026",
+   "series": "ajuxuc2026",
+   "category": "ミックス",
+   "round": "ミックス部門",
+   "region": "静岡",
+   "venue_id": "tsumagoi-sainosato",
+   "date": "2027-03-20",
+   "date_end": "2027-03-21",
+   "status": "scheduled",
+   "summary": "大学チームによる男女混成のミックス部門の全国大会。",
+   "sources": [
+    {
+     "label": "全日本大学ミックス 大会共通ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/alljapan-university-mixed-ultimate/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ],
+   "review_notes": "2026-12-03時点で第7回の大会特設ページは未公開。日程・会場は年間スケジュールで確認。前回（第6回、2026年3月）は部門不成立で開催されなかったため、エントリーの状況に注意。"
+  },
+  {
+   "id": "jyuc2026-b",
+   "series": "jyuc2026",
+   "category": "年代別",
+   "round": "B日程（小学生・中学生オープン）",
+   "region": "東京",
+   "venue_id": "sd-field-fussa",
+   "date": "2027-03-27",
+   "date_end": "2027-03-28",
+   "status": "scheduled",
+   "summary": "全国ユース選手権のB日程。初日に小学生の低学年・高学年オープン部門、2日目に中学生オープン部門を行います。",
+   "sources": [
+    {
+     "label": "全国ユース 大会特設ページ（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/2026/05/09/2026japan-youth-ultimate-main/"
+    },
+    {
+     "label": "年間スケジュール（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/schedule/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    }
+   ]
+  }
+ ]
+}

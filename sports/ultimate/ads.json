@@ -1,0 +1,72 @@
+{
+  "_comment": "広告・アフィリエイト枠。items が空の枠は公開ページに出さない（python3 build.py --ads-preview で枠の位置を確認できる）。リンクには自動で rel=\"sponsored noopener\" と「広告」表示が付く。html を使う場合は <script> と on〜 属性は不可（検証でエラー）。 各 item に kind（affiliate / ad）を必ず入れる。（kind は記録用。画面には枠の「広告」と「提供：広告主」を表示する）",
+  "slots": {
+    "home-mid": {
+      "size": "banner",
+      "note": "トップ：中段",
+      "items": []
+    },
+    "home-side": {
+      "size": "rect",
+      "note": "トップ：ファーストビューのすぐ下、最初のセクションの右（狭い画面では下）",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"スーパースポーツゼビオ（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435095&wid=001&eno=01&mid=s00000020001001124000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" alt=\"\">"
+        }
+      ]
+    },
+    "calendar-bottom": {
+      "size": "banner",
+      "note": "大会日程：一覧の下",
+      "items": []
+    },
+    "event-detail": {
+      "size": "rect",
+      "note": "大会ページ：詳細の下（観戦グッズ・宿泊など）",
+      "items": []
+    },
+    "article-side": {
+      "size": "rect",
+      "note": "記事：右の列（スマートフォンでは本文の下）",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"スーパースポーツゼビオ（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435095&wid=001&eno=01&mid=s00000020001001124000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" alt=\"\">"
+        }
+      ]
+    },
+    "team-bottom": {
+      "size": "banner",
+      "note": "（チームページはこの競技にはない）",
+      "items": []
+    },
+    "venue-bottom": {
+      "size": "rect",
+      "note": "会場ページ：大会一覧の下",
+      "items": []
+    },
+    "guide-gear": {
+      "size": "text",
+      "note": "ガイド：チェックリストの下（用品のテキスト広告）",
+      "lead": "アルティメットを始めるときのウェアやシューズを探すなら",
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "スーパースポーツゼビオ",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+5YJRM\" rel=\"nofollow sponsored noopener\" target=\"_blank\">【公式】スポーツ用品総合通販ならスーパースポーツゼビオ</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+5YJRM\" alt=\"\">"
+        }
+      ]
+    }
+  },
+  "_item_example": {
+    "kind": "affiliate（成果報酬型）/ ad（純広告）",
+    "title": "（商品名・サービス名）",
+    "text": "（1文の説明）",
+    "url": "https://（アフィリエイトリンク）",
+    "image": "static/ads/（画像ファイル名）",
+    "advertiser": "（広告主名）"
+  }
+}

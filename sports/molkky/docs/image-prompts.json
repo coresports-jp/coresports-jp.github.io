@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial outdoor sports photography for a magazine about the Finnish throwing game molkky. Natural light wood tones, fresh grass green and near-black palette with a single warm orange accent. Soft film grain, shallow depth of field, gentle late-afternoon side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no logos, no brand marks. Molkky skittles normally have numbers carved on their slanted tops: any numbers must be completely illegible, out of focus, facing away from the camera, or not visible at all. No readable numbers anywhere. No recognizable faces: people only as hands, feet, silhouettes, or heavily blurred distant figures. Not a real place",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "A wooden throwing pin in mid-air flying toward a tight cluster of twelve light wooden skittles with slanted tops standing on short grass in a park, low camera angle near the ground, skittles slightly out of focus with their tops facing away, warm evening light"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Pure background texture only: flat overhead top-down close view of uniformly mown dark green lawn grass filling the entire frame edge to edge. Empty: absolutely no wooden pins, no skittles, no sticks, no objects, no people, no shadows of objects. Very dark green, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Close-up of a hand holding a plain cylindrical wooden throwing pin, ready for an underhand throw, blurred park lawn in the background, soft light"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Twelve light wooden skittles with slanted tops standing in a neat tight cluster on an empty sandy court at dawn, seen from behind so their tops face away, dew and long soft shadows, calm anticipation"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Wooden skittles lying scattered on the grass after a throw, a plain wooden throwing pin resting among them, shallow depth of field so every skittle top is blurred, late afternoon light"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Wide view of a sunny park lawn with several small groups playing a wooden skittle throwing game in the distance, figures heavily blurred and small, wooden skittles barely visible, relaxed friendly atmosphere"
+    }
+  },
+  "article_alt": "モルックのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "Wooden skittles scattered on grass after a game, a wooden throwing pin resting nearby, evening light",
+    "preview": "Wooden skittles standing in a tight cluster on an empty lawn before a tournament, anticipation",
+    "standings": "Rows of small lawn courts marked with string in a park seen from above, long shadows",
+    "memo": "Blurred distant figures playing a throwing game on a park lawn, viewed from the sideline",
+    "feature": "Detail of a wooden throwing pin and skittles with blurred tops, dramatic light"
+  }
+}

@@ -1,0 +1,760 @@
+{
+ "schema_version": 2,
+ "series": {
+  "japan13-maizuru": {
+   "name": "第13回モルック日本大会 in 京都舞鶴",
+   "official_name": "第13回モルック日本大会 in 京都舞鶴",
+   "category": "公式・国際大会",
+   "official_url": "https://molkky.jp/tournament/32999/"
+  },
+  "asia3-imabari": {
+   "name": "第3回モルックアジア大会 in 愛媛今治",
+   "official_name": "第3回モルックアジア大会 in 愛媛今治 The 3rd Mölkky Asia Tournament in Imabari ,Ehime",
+   "category": "公式・国際大会",
+   "official_url": "https://molkky.jp/tournament/33057/"
+  },
+  "japan-open5-munakata": {
+   "name": "第5回モルックジャパンオープン in 福岡宗像",
+   "official_name": "第5回モルックジャパンオープン in福岡宗像",
+   "category": "公式・国際大会",
+   "official_url": "https://molkky.jp/tournament/34130/"
+  },
+  "kimimol-cup4": {
+   "name": "第4回きみモルCUP",
+   "official_name": "第4回きみモルCUP",
+   "category": "公認大会",
+   "official_url": "https://molkky.jp/tournament/30617/"
+  },
+  "seishin-taikai8": {
+   "name": "第8回 西神中央モルック大会",
+   "official_name": "第8回 西神中央モルック大会",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34503/"
+  },
+  "seishin-kids9": {
+   "name": "第9回 西神中央モルック キッズ大会",
+   "official_name": "第9回 西神中央モルック キッズ大会",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34513/"
+  },
+  "seishin-senior10": {
+   "name": "第10回 西神中央モルック シニア大会",
+   "official_name": "第10回 西神中央モルック シニア大会",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34575/"
+  },
+  "snow-niigata": {
+   "name": "スノーモルック 新潟オープン",
+   "official_name": "スノーモルック 新潟オープン",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34712/"
+  },
+  "fukushima-hamadori-2027": {
+   "name": "モルック福島 浜通りオープン in Jヴィレッジ2027",
+   "official_name": "モルック福島 浜通りオープンin Jヴィレッジ2027",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34812/"
+  },
+  "seishin-taiken": {
+   "name": "西神中央駅前モルック体験会",
+   "official_name": "西神中央駅前モルック体験会",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/34656/"
+  },
+  "shiroi-renshu": {
+   "name": "しろいモルッククラブ 練習会",
+   "official_name": "終わりゆく紅葉と2026年を味わいながら、モルックしませんか",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/34810/"
+  },
+  "nishitokyo-koyo": {
+   "name": "「紅葉を楽しむ会」モルック体験会",
+   "official_name": "東京都西東京市 「紅葉を楽しむ会」 モルック体験会",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/34584/"
+  },
+  "mufgpark-taiken": {
+   "name": "MUFG PARK モルックで遊ぶ日＆体験会",
+   "official_name": "MUFG PARK（東京都西東京市）モルックで遊ぶ日＆体験会",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/33562/"
+  },
+  "nishitokyo-kiratto": {
+   "name": "西東京市 モルックで遊ぶ日＆体験会（室内）",
+   "official_name": "西東京市 モルックで遊ぶ日＆体験会（室内）",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/34582/"
+  },
+  "toma-taiken": {
+   "name": "TOMAモックル体験会",
+   "official_name": "ＴＯＭＡモックル体験会のお知らせ",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/33506/"
+  },
+  "kamakura-renshu": {
+   "name": "鎌倉モルックの会 体験会＆練習会",
+   "official_name": "鎌倉モルックの会 体験会＆練習会",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/34674/"
+  },
+  "takamatsu-tsukiichi": {
+   "name": "月いちモルック（高松）",
+   "official_name": "月いちモルック 12月19日開催",
+   "category": "体験会・練習会",
+   "official_url": "https://molkky.jp/trial/16271/"
+  }
+ },
+ "venues": [
+  {
+   "id": "seishin-plenty",
+   "name": "西神中央プレンティ広場",
+   "region": "兵庫",
+   "area": "兵庫県神戸市西区"
+  },
+  {
+   "id": "uchiminowa-park",
+   "name": "内みのわ運動公園",
+   "region": "千葉",
+   "area": "千葉県君津市"
+  },
+  {
+   "id": "imabari-sports-park",
+   "name": "今治市営スポーツパーク",
+   "region": "愛媛",
+   "area": "愛媛県今治市"
+  },
+  {
+   "id": "nagaoka",
+   "name": "長岡市（会場は調整中）",
+   "region": "新潟",
+   "area": "新潟県長岡市"
+  },
+  {
+   "id": "j-village",
+   "name": "Jヴィレッジ",
+   "region": "福島",
+   "area": "福島県双葉郡楢葉町"
+  },
+  {
+   "id": "munakata-fureai",
+   "name": "ふれあいの森総合公園",
+   "region": "福岡",
+   "area": "福岡県宗像市"
+  },
+  {
+   "id": "higashi-maizuru",
+   "name": "東舞鶴公園陸上競技場",
+   "region": "京都",
+   "area": "京都府舞鶴市"
+  },
+  {
+   "id": "nanatsugi-daiichi-park",
+   "name": "七次第一公園",
+   "region": "千葉",
+   "area": "千葉県"
+  },
+  {
+   "id": "shimohoya-ryokuchi",
+   "name": "下保谷四丁目特別緑地保全地区",
+   "region": "東京",
+   "area": "東京都西東京市"
+  },
+  {
+   "id": "mufg-park",
+   "name": "MUFG PARK",
+   "region": "東京",
+   "area": "東京都西東京市"
+  },
+  {
+   "id": "kiratto",
+   "name": "きらっと",
+   "region": "東京",
+   "area": "東京都西東京市"
+  },
+  {
+   "id": "tomakomai-nozomi",
+   "name": "苫小牧のぞみコミュニティーセンター",
+   "region": "北海道",
+   "area": "北海道苫小牧市"
+  },
+  {
+   "id": "kamakura-kaihin-park",
+   "name": "鎌倉海浜公園 由比ガ浜地区",
+   "region": "神奈川",
+   "area": "神奈川県鎌倉市"
+  },
+  {
+   "id": "takamatsu-kokubunji-bg",
+   "name": "高松市国分寺B&G海洋センター",
+   "region": "香川",
+   "area": "香川県高松市"
+  }
+ ],
+ "teams": [],
+ "leagues": [],
+ "events": [
+  {
+   "id": "japan13-maizuru",
+   "series": "japan13-maizuru",
+   "category": "公式・国際大会",
+   "round": "チーム戦",
+   "region": "京都",
+   "venue_id": "higashi-maizuru",
+   "date": "2026-10-31",
+   "date_end": "2026-11-01",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/32999/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "日本モルック協会の公式大会（主催は日本モルック協会大会係）。エントリーは締め切られ、大会は終了。結果は協会の報告で確認できる。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "results_links": [
+    {
+     "label": "大会結果のご報告（日本モルック協会）",
+     "url": "https://molkky.jp/info-jma/34781/"
+    }
+   ]
+  },
+  {
+   "id": "seishin-taiken-1203",
+   "series": "seishin-taiken",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2026-12-03",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34656/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はカレッジ・ネクスト モルック部。参加無料の体験会で、当日の申込もできる。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "seishin-taikai8",
+   "series": "seishin-taikai8",
+   "category": "一般大会",
+   "round": "チーム戦",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2026-12-05",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34503/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はカレッジ・ネクスト モルック部。一般向けの大会で、申込は先着順。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "1チームの人数が大会ページ内で「2〜4名」と「3〜4名」の2通り書かれている。round は「チーム戦」のみにした。"
+  },
+  {
+   "id": "shiroi-renshu-1205",
+   "series": "shiroi-renshu",
+   "category": "体験会・練習会",
+   "round": "練習会",
+   "region": "千葉",
+   "venue_id": "nanatsugi-daiichi-park",
+   "date": "2026-12-05",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34810/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はしろいモルッククラブ。初心者・経験者ともに歓迎と案内されている練習会。参加無料。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true,
+   "review_notes": "開催地は「七次第一公園」と最寄り駅だけが書かれている。市区町村は書かれていないので所在地は都道府県までにした。"
+  },
+  {
+   "id": "kimimol-cup4",
+   "series": "kimimol-cup4",
+   "category": "公認大会",
+   "round": "チーム戦（2〜4名）",
+   "region": "千葉",
+   "venue_id": "uchiminowa-park",
+   "date": "2026-12-06",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/30617/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は君津モルック。日本モルック協会の大会情報で「公認」と表示されている大会。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "nishitokyo-koyo-1206",
+   "series": "nishitokyo-koyo",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "東京",
+   "venue_id": "shimohoya-ryokuchi",
+   "date": "2026-12-06",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34584/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "西東京モルックくらぶが地域の催しの中で開く体験会。初めての人も歓迎と案内されている。参加無料・事前申込不要。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "mufgpark-taiken-1212",
+   "series": "mufgpark-taiken",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "東京",
+   "venue_id": "mufg-park",
+   "date": "2026-12-12",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/33562/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "MUFG PARK のモルックスペースで開かれる体験会（運営協力は西東京モルックくらぶ）。初めての人も歓迎と案内されている。事前予約制で、当日参加もできる。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "nishitokyo-kiratto-1214",
+   "series": "nishitokyo-kiratto",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "東京",
+   "venue_id": "kiratto",
+   "date": "2026-12-14",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34582/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は西東京モルックくらぶ。室内で開く活動日で、誰でも参加でき、初めての人にはルールの説明があると案内されている。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "toma-taiken-1216",
+   "series": "toma-taiken",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "北海道",
+   "venue_id": "tomakomai-nozomi",
+   "date": "2026-12-16",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/33506/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はTOMAモックル。室内で開く体験会で、直接会場に来て参加できる。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "seishin-taiken-1217",
+   "series": "seishin-taiken",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2026-12-17",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34657/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はカレッジ・ネクスト モルック部。参加無料の体験会で、当日の申込もできる。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "kamakura-renshu-1219",
+   "series": "kamakura-renshu",
+   "category": "体験会・練習会",
+   "round": "体験会・練習会",
+   "region": "神奈川",
+   "venue_id": "kamakura-kaihin-park",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34674/"
+    },
+    {
+     "label": "体験会情報の一覧（日本モルック協会）",
+     "url": "https://molkky.jp/trial/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は鎌倉モルックの会。体験会と練習会を兼ねた会で、人数がそろえば会の中で小さな大会も行われる。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "個別ページに日付の記載がないため、日付は協会の体験会情報の一覧で確認した。"
+  },
+  {
+   "id": "seishin-kids9",
+   "series": "seishin-kids9",
+   "category": "一般大会",
+   "round": "キッズ（チーム戦）",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34513/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はカレッジ・ネクスト モルック部。全員が中学生以下のチームで出る、子ども向けの大会。申込は先着順。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "takamatsu-tsukiichi-1219",
+   "series": "takamatsu-tsukiichi",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "香川",
+   "venue_id": "takamatsu-kokubunji-bg",
+   "date": "2026-12-19",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/16271/"
+    },
+    {
+     "label": "体験会情報の一覧（日本モルック協会）",
+     "url": "https://molkky.jp/trial/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は泉鋼業㈱モルック部。毎月1回開かれている会で、SNSかメールで連絡して参加する。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "kamakura-renshu-1220",
+   "series": "kamakura-renshu",
+   "category": "体験会・練習会",
+   "round": "体験会・練習会",
+   "region": "神奈川",
+   "venue_id": "kamakura-kaihin-park",
+   "date": "2026-12-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34676/"
+    },
+    {
+     "label": "体験会情報の一覧（日本モルック協会）",
+     "url": "https://molkky.jp/trial/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は鎌倉モルックの会。体験会と練習会を兼ねた会で、人数がそろえば会の中で小さな大会も行われる。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "個別ページに日付の記載がないため、日付は協会の体験会情報の一覧で確認した。"
+  },
+  {
+   "id": "asia3-imabari",
+   "series": "asia3-imabari",
+   "category": "公式・国際大会",
+   "round": "チーム戦（3〜5名）",
+   "region": "愛媛",
+   "venue_id": "imabari-sports-park",
+   "date": "2027-01-16",
+   "date_end": "2027-01-17",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/33057/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は国際モルック連盟、主管は日本モルック協会。国際枠・日本枠（JMA選手登録が必要）・オープン枠（抽選）がある。前日にはアジアネーションズカップも予定されている。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "オープン枠の最終抽選エントリーは2026-12-01〜12-10（大会ページの記載）。締切後に申込状況を確認する。"
+  },
+  {
+   "id": "nishitokyo-kiratto-2701a",
+   "series": "nishitokyo-kiratto",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "東京",
+   "venue_id": "kiratto",
+   "date": "2027-01-18",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34721/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は西東京モルックくらぶ。室内で開く活動日で、誰でも参加でき、初めての人にはルールの説明があると案内されている。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "seishin-senior10",
+   "series": "seishin-senior10",
+   "category": "一般大会",
+   "round": "シニア（ダブルス）",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2027-01-21",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34575/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はカレッジ・ネクスト モルック部。全員が60歳以上のチームで出る、シニア向けのダブルスの大会。申込は先着順。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "snow-niigata-vol1",
+   "series": "snow-niigata",
+   "category": "一般大会",
+   "round": "チーム戦（2〜4名）",
+   "region": "新潟",
+   "venue_id": "nagaoka",
+   "date": "2027-01-24",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34712/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は新潟モルッククラブ。1月と2月の2回開かれる大会の1回目（vol.1）。申込は先着順。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "会場は「新潟県長岡市（会場調整中）」と発表されている。会場名が発表されたら venues を更新する。"
+  },
+  {
+   "id": "nishitokyo-kiratto-2701b",
+   "series": "nishitokyo-kiratto",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "東京",
+   "venue_id": "kiratto",
+   "date": "2027-01-25",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34725/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は西東京モルックくらぶ。室内で開く活動日で、誰でも参加でき、初めての人にはルールの説明があると案内されている。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "fukushima-hamadori-2027",
+   "series": "fukushima-hamadori-2027",
+   "category": "一般大会",
+   "round": "チーム戦（2〜4名）",
+   "region": "福島",
+   "venue_id": "j-village",
+   "date": "2027-02-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34812/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催はふくしまモルッククラブ。会場は全天候型練習場。申込は12月6日から。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "snow-niigata-vol2",
+   "series": "snow-niigata",
+   "category": "一般大会",
+   "round": "チーム戦（2〜4名）",
+   "region": "新潟",
+   "venue_id": "nagaoka",
+   "date": "2027-02-21",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34712/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "主催は新潟モルッククラブ。1月と2月の2回開かれる大会の2回目（vol.2）。申込は先着順。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "会場は「新潟県長岡市（会場調整中）」と発表されている。会場名が発表されたら venues を更新する。"
+  },
+  {
+   "id": "japan-open5-munakata",
+   "series": "japan-open5-munakata",
+   "category": "公式・国際大会",
+   "round": "チーム戦（3〜5名）",
+   "region": "福岡",
+   "venue_id": "munakata-fureai",
+   "date": "2027-03-06",
+   "date_end": "2027-03-07",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34130/"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "summary": "日本モルック協会が主催する公式大会。一般エントリーは抽選で、キャンセル枠の追加エントリー（抽選）が12月に予定されている。",
+   "history": [
+    {
+     "date": "2026-12-03",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "review_notes": "大会ページの英語の住所が日本語の住所と異なる。開催地の名称（ふれあいの森総合公園）だけを掲載。追加エントリーは2026-12-01〜12-13。"
+  }
+ ]
+}
