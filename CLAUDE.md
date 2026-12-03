@@ -13,11 +13,12 @@
 | `engine/` | 競技サイトの共通エンジン：`sitegen.py`（生成）、`corelib.py`（データ・記事の読み込み）、`templates/`、`static/`（CSS・JS）、`scripts/`（validate・factsheet・diff_events・fetch_sources・gen_images・make_visuals・import_submissions・roundup・make_og）、`tests/`（投稿のテスト） |
 | `sports/<slug>/` | 競技ごとのデータ・記事・画像・設定・手順書。`<slug>` が公開URLのパスになる。ルールは各フォルダの `CLAUDE.md` |
 | `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーの確認 |
+| `scripts/add_sport.sh`・`scripts/write_beginner_articles.sh` | 競技の追加（`docs/routines/add-sport.md`）・初心者向けの記事4本（`docs/routines/beginner-articles.md`）を Claude Code で実行。下書きPRまで。Claude Code の中では `/add-sport`・`/beginner-articles`（`.claude/skills/`） |
 | `scripts/run_official_check.sh` | 競技を指定して公式情報チェック（`sports/<slug>/routines/official-check.md`）を Claude Code で実行。下書きPRまで |
 | `docs/submissions.md` | 情報掲載・投稿の受付（Google フォーム）から公開・非公開化までの手順 |
 | `dist/` | 生成物（git 管理外） |
 
-競技: `lacrosse`（CoreSports ラクロス）、`powerlifting`（CoreSports パワーリフティング）、`padel`（CoreSports パデル）、`orienteering`（CoreSports オリエンテーリング）。
+競技: `lacrosse`（CoreSports ラクロス）、`powerlifting`（CoreSports パワーリフティング）、`padel`（CoreSports パデル）、`orienteering`（CoreSports オリエンテーリング）、`pickleball`（CoreSports ピックルボール）、`molkky`（CoreSports モルック）、`ultimate`（CoreSports アルティメット）、`curling`（CoreSports カーリング）。
 
 ## よく使うコマンド
 
@@ -39,7 +40,7 @@ python3 sport.py lacrosse factsheet --suggest
 - ブランド・ドメイン：ブランドは CoreSports、競技サイト名は「CoreSports ○○」（各競技の `site.json` の `title`）。URL は `coresports.jp/<slug>/`。
 - 共通ページ（`portal/`）が運営者情報・各ポリシー・お問い合わせを持ち、競技サイトのフッターは `site.json` の `org_url` からリンクする。
 - 計測タグ（GA4・Google 広告・Meta ピクセル）は各 `site.json` の `tracking`（入口は `portal/site.json`、競技は `sports/<slug>/site.json`。全部に同じ ID を入れる）。プライバシーポリシーの外部送信の表に記載してから `tracking_disclosed` に追加しないとビルドが止まる。GA4 はプライバシーポリシーに記載済み（2026-12-01 改定）。測定ID（G-…）を入れ、`tracking_disclosed` に `ga4` を足せば有効になる。GA4 側では Google シグナルと広告のパーソナライズをオフにする（ポリシーにそう書いている）。サイト内の操作（select_sport・filter_events・click_official_link・add_to_calendar・share_content・click_submit_content・click_related_content）は `data-track` 属性と `site.js`・`portal.js` の `track()` で送る。個人情報は送らない。Google 広告・Meta ピクセルは未導入。
-- アフィリエイト（ASP）の広告は各競技の `ads.json` に入れる（A8.net は登録済み。提携した広告主のコードだけ）。ASP の広告コードはページを開いただけで ASP に計測の通信が起きるので、プライバシーポリシーの外部送信の表に記載して公開してから、その競技の `site.json` の `tracking_disclosed` に ASP のキー（`a8`・`moshimo`・`valuecommerce` など、`engine/sitegen.py` の `ASP_HOSTS`）を足す。記載がないとビルドが止まる。A8.net のコードのリンクは `rel="nofollow"` なので `rel="nofollow sponsored"` に直して入れる（検証で sponsored が必須）。記事本文にはアフィリエイトリンクを置かない（検証でエラー）。バナーは `article-side`（記事の右の列。スマートフォンでは本文の下）、テキスト広告はガイドの `{{ad:guide-gear}}`（`size: "text"` の枠。チェックリストの下）に置く。各競技のトップは `home-side`（ファーストビューのすぐ下の最初のセクションの右。2カラム）。入口（トップ・全競技の記事一覧）の広告は `portal/ads.json`（トップの今週末の横は `home-top`、ほかはページ内の `{{ad:枠名}}`。ASP のキーは `portal/site.json` の `tracking_disclosed`）。広告が出るページには、本文の先頭に「PR」の表示が自動で付く。いまの掲載：入口・ラクロス・パデルはスーパースポーツゼビオ、パワーリフティングは GORILLA SQUAD と Naturecan、オリエンテーリングは BROOKS とエルブレス。
+- アフィリエイト（ASP）の広告は各競技の `ads.json` に入れる（A8.net は登録済み。提携した広告主のコードだけ）。ASP の広告コードはページを開いただけで ASP に計測の通信が起きるので、プライバシーポリシーの外部送信の表に記載して公開してから、その競技の `site.json` の `tracking_disclosed` に ASP のキー（`a8`・`moshimo`・`valuecommerce` など、`engine/sitegen.py` の `ASP_HOSTS`）を足す。記載がないとビルドが止まる。A8.net のコードのリンクは `rel="nofollow"` なので `rel="nofollow sponsored"` に直して入れる（検証で sponsored が必須）。記事本文にはアフィリエイトリンクを置かない（検証でエラー）。バナーは `article-side`（記事の右の列。スマートフォンでは本文の下）、テキスト広告はガイドの `{{ad:guide-gear}}`（`size: "text"` の枠。チェックリストの下）に置く。各競技のトップは `home-side`（ファーストビューのすぐ下の最初のセクションの右。2カラム）。入口（トップ・全競技の記事一覧）の広告は `portal/ads.json`（トップの今週末の横は `home-top`、ほかはページ内の `{{ad:枠名}}`。ASP のキーは `portal/site.json` の `tracking_disclosed`）。広告が出るページには、本文の先頭に「PR」の表示が自動で付く。いまの掲載：入口・ラクロス・パデルはスーパースポーツゼビオ、パワーリフティングは GORILLA SQUAD と Naturecan、オリエンテーリングは BROOKS とエルブレス、ピックルボール・モルック・アルティメット・カーリングはスーパースポーツゼビオ。
 - お問い合わせは Google フォームへのリンク（埋め込まない。ページを開いただけで外部送信が起きないように）。法人のフォームへ移行予定。
 - 情報掲載・読者の投稿（チーム紹介・施設紹介・大会・イベント掲載・観戦・参加レポート・応援メッセージ）は、Google フォーム（`portal/site.json` の `submit_form_url`。当面は代表者の個人アカウント、のちに法人のアカウントへ移す）で受け付け、スプレッドシートで審査し、承認したものだけを `python3 sport.py <slug> import_submissions --csv …` で `sports/<slug>/submissions.json`（公開する項目だけ）に取り込んで PR で公開する。手順とフォームの項目は `docs/submissions.md`。メールアドレス・投稿者と団体の関係はリポジトリに入れない（検証で止まる）。出どころのラベル（チーム提供・施設提供・主催者提供・読者の投稿）を表示する。
 - AI生成画像には、画像の上に表記を重ねず、フッターの脚注（`engine/templates/base.html`・`portal/layout.html`）で「画像生成AIで作ったイメージ」と説明する（各競技の `site.json` の `image_credit` は残す）。OGP 画像の中にも入れない。写真の提供元などの表記（記事の前付け `image_credit` が AI 以外）だけは画像に重ねる。
@@ -54,6 +55,8 @@ python3 sport.py lacrosse factsheet --suggest
 - 秘密情報（Gemini の API キーなど）は `~/.config/niche-sports/.env`。リポジトリに入れない。リポジトリは公開設定なので、社内の検討メモもここに置かない（Google ドライブ `マイドライブ/新規事業/ニッチスポーツメディア/`）。
 
 ## 競技を追加するとき
+
+手順は `docs/routines/add-sport.md`（`./scripts/add_sport.sh <slug> <競技名>` か Claude Code の `/add-sport`）。公式情報の調査・サイトの作成・入口への組み込み・初心者向けの記事4本の下書き・下書きPRまでを自動で行う。作るファイルは次のとおり。
 
 `sports/<slug>/` に次を置く。
 

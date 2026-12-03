@@ -103,7 +103,6 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
         "root": root,
         "content": brandify(content, site).replace("{{root}}", root),
         "page_kind": kind,
-        "build_date": ctx["today"].isoformat(),
         "canonical": canonical,
         "og_type": og_type,
     }

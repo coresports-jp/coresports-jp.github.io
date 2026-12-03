@@ -1,0 +1,102 @@
+{
+  "title_strip": [],
+  "round_label": "ラウンド・部門",
+  "venue_illust": "",
+  "hero_coord": "SPIRIT OF THE GAME",
+  "nav_cta": "大会を探す",
+  "title_with_round": true,
+  "hero_html": "<h1>ディスクをつないで、<br>エンドゾーンへ。</h1>\n        <p class=\"intro\">7人ずつの2チームがディスクをパスでつなぎ、相手のエンドゾーンでキャッチすれば1点。審判を置かず、選手どうしで判定するセルフジャッジのチームスポーツです。全日本選手権・大学選手権などの日程と会場を、日本フライングディスク協会の公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/\">大会を探す</a><a class=\"secondary\" href=\"{{root}}guide/\">はじめてのアルティメット</a></div>",
+  "statement_html": "審判のいないフィールドで、<span>フェアプレーも競い合う。</span>",
+  "home_guide_heading_html": "はじめてのアルティメット<span>観る・やってみる</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "大会を探す",
+      "区分と開催地で絞り込み",
+      "calendar/"
+    ],
+    [
+      "guide-watch.svg",
+      "観てみる",
+      "会場とライブ配信",
+      "guide/#step-1"
+    ],
+    [
+      "guide-throw.svg",
+      "やってみる",
+      "チーム・体験の探し方",
+      "guide/#step-2"
+    ],
+    [
+      "guide-spirit.svg",
+      "ルールの基本",
+      "セルフジャッジとSOTG",
+      "guide/#step-3"
+    ]
+  ],
+  "calendar_lead": "日本フライングディスク協会が主催するアルティメットの全国大会を、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "掲載しているのは、協会の年間スケジュールと大会特設ページで確認できた大会です。地区予選と地域の大会は、情報源を確認でき次第追加します。出かける前に、各大会ページの公式案内で最新の情報を確認してください。<a href=\"https://www.jfda.or.jp/schedule/\" rel=\"noopener\" target=\"_blank\">日本フライングディスク協会 年間スケジュール</a>",
+  "calendar_description": "アルティメットの全日本選手権・全日本大学選手権・ミックス・U21・ユースなど全国大会の日程、会場、ライブ配信の公式案内。",
+  "venues_lead": "掲載している大会の会場です。所在地と、協会の大会ページから案内されている会場のページをまとめています。観戦できる場所や交通は、各大会の要項・最終案内で確認してください。",
+  "venues_description": "アルティメットの全国大会の会場の一覧（所在地・開催される大会）。",
+  "venue_description": "%s（%s）で開かれるアルティメットの大会。",
+  "venue_no_events": "この会場で開かれる大会は、いま掲載していません。",
+  "notes_description": "アルティメットの大会のまとめ。",
+  "guide_title": "はじめてのアルティメット",
+  "guide_description": "アルティメットの大会の観方、ライブ配信、チームや体験会の探し方、セルフジャッジとスピリット・オブ・ザ・ゲームを含むルールの基本を紹介します。",
+  "results_links_note": "試合結果と最終順位は、日本フライングディスク協会の発表（PDF）でご確認ください。",
+  "nav": [
+    "calendar",
+    "venues",
+    "tools",
+    "guide",
+    "rules"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "venues",
+    "guide",
+    "rules"
+  ],
+  "nav_labels": {
+    "calendar": "大会日程"
+  },
+  "tab_labels": {
+    "calendar": "大会",
+    "guide": "ガイド"
+  },
+  "site_purpose": "アルティメットを観る人・やってみたい人",
+  "home_sections": [
+    "upcoming",
+    "stories",
+    "community",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_upcoming_heading_html": "大会カレンダー<span>日本時間で自動更新</span>",
+  "home_upcoming_link": "すべての大会",
+  "portal_pitch": "全日本選手権・大学選手権・ミックスなど全国大会の日程と配信、はじめての観戦とプレーのガイド。",
+  "portal_theme": "セルフジャッジのチームスポーツ",
+  "join_heading": "チーム・体験会・大会の情報を掲載しませんか",
+  "join_text": "メンバー募集や体験会・練習会の案内、地域の大会など、チームや主催者からの情報をお待ちしています。編集部が公式の情報と照らして確認したうえで掲載します。",
+  "tools": [
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "title": "体験会・練習の持ち物チェックリスト",
+      "lead": "体験会や練習会にはじめて参加する前に、持ち物と確認しておくことをチェックできます。",
+      "items": [
+        "日時と集合場所（主催のチーム・団体の案内で最新情報を確認）",
+        "動きやすい服装と、着替え・タオル",
+        "芝や土のグラウンドで走れるシューズ（スパイクが必要かどうかは主催者に確認）",
+        "飲み物と、日差しや寒さへの備え（帽子・上着など）",
+        "ディスクを持っているか（貸し出しがあるかどうかは主催者に確認）",
+        "スポーツ保険・参加費の有無（主催者の案内を確認）"
+      ]
+    }
+  ]
+}

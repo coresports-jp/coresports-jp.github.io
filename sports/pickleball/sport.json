@@ -1,0 +1,17 @@
+{
+  "sport": "ピックルボール",
+  "categories": [
+    "体験会",
+    "オープン",
+    "PJ TOP TOUR",
+    "選手権",
+    "国際大会"
+  ],
+  "team_kinds": [],
+  "divisions": [
+    "男子",
+    "女子",
+    "混合"
+  ],
+  "standings_columns": []
+}

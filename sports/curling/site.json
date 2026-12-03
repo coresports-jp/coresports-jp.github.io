@@ -1,0 +1,24 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "カーリング",
+  "sport_en": "CURLING",
+  "title": "CoreSports カーリング",
+  "tagline": "カーリング場と大会のガイド",
+  "description": "日本選手権など国内のカーリングの全国大会と、体験できる全国のカーリング場を、公式発表からまとめる独立系メディア。",
+  "base_url": "https://coresports.jp/curling/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本カーリング協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "G-DG9RMLRJLG",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [
+    "ga4",
+    "a8"
+  ],
+  "image_credit": "AI生成イメージ"
+}

@@ -1,0 +1,116 @@
+{
+  "title_strip": [
+    "カーリング",
+    "大会"
+  ],
+  "round_label": "部門",
+  "venue_illust": "",
+  "hero_html": "<h1>カーリングを、<br>観て、やってみよう。</h1>\n        <p class=\"intro\">氷の上でストーンを滑らせ、ハウスの中心をねらう「氷上のチェス」。日本選手権などの全国大会の日程と、体験できる全国のカーリング場を、公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}venues/\">カーリング場を探す</a><a class=\"secondary\" href=\"{{root}}calendar/\">大会を探す</a></div>",
+  "statement_html": "大会を観に行く。<span>近くのカーリング場で、やってみる。</span>",
+  "home_guide_heading_html": "はじめてのカーリング<span>観る・体験する</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "大会を探す",
+      "日本選手権・全国大会",
+      "calendar/"
+    ],
+    [
+      "guide-check.svg",
+      "観戦を確認",
+      "チケット・配信の案内",
+      "guide/#step-1"
+    ],
+    [
+      "guide-go.svg",
+      "カーリング場を探す",
+      "体験会・教室のある施設",
+      "venues/"
+    ],
+    [
+      "guide-stone.svg",
+      "やってみる",
+      "服装とルールの基本",
+      "guide/#step-3"
+    ]
+  ],
+  "calendar_lead": "日本カーリング協会が公式に発表している全国大会を、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "日程・会場・観戦の方法は変わることがあります。出かける前に、各大会の公式案内で最新の情報を確認してください。<a href=\"https://www.curling.or.jp/schedule\" rel=\"noopener\" target=\"_blank\">日本カーリング協会 シーズンスケジュール</a>",
+  "calendar_description": "カーリングの日本選手権・全国大会の日程、会場、公式の大会ページ。",
+  "venues_lead": "全国のカーリング場と、全国大会の会場です。所在地と施設の公式サイト、施設の公式サイトで確認できた体験会・教室・用具のレンタル、ここで開かれる大会をまとめています。料金・予約・営業期間は、各施設の公式サイトで確認してください。",
+  "venues_description": "全国のカーリング場の一覧（所在地・公式サイト・体験会と教室・開催大会）。",
+  "venue_description": "%s（%s）のカーリング場・大会会場。施設の公式サイトと開催される大会。",
+  "venue_no_events": "この施設で開かれる全国大会は、いま掲載していません。体験会や教室の案内は、施設の公式サイトで確認できます。",
+  "notes_description": "カーリングの大会とカーリング場のまとめ。",
+  "guide_title": "はじめてのカーリング",
+  "guide_description": "カーリングの大会の観方、体験できるカーリング場の探し方と服装、ルールの基本を紹介します。",
+  "results_links_note": "試合の結果・順位は、大会の公式発表でご確認ください。",
+  "nav": [
+    "venues",
+    "calendar",
+    "notes",
+    "tools",
+    "guide",
+    "rules"
+  ],
+  "tabbar": [
+    "home",
+    "venues",
+    "calendar",
+    "notes",
+    "guide"
+  ],
+  "nav_labels": {
+    "venues": "カーリング場"
+  },
+  "tab_labels": {
+    "venues": "施設",
+    "guide": "ガイド"
+  },
+  "venue_directory": true,
+  "venues_title": "カーリング場",
+  "venue_word": "施設",
+  "hero_coord": "FIND A RINK",
+  "nav_cta": "カーリング場を探す",
+  "nav_cta_href": "venues/",
+  "site_purpose": "カーリングを観る人・体験する人",
+  "home_sections": [
+    "upcoming",
+    "venues",
+    "stories",
+    "community",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_venues_en": "RINKS",
+  "home_venues_heading_html": "近くのカーリング場を探す<span>地域ごとの掲載数</span>",
+  "portal_pitch": "日本選手権などカーリングの全国大会の日程と、体験会・教室のある全国のカーリング場。",
+  "portal_theme": "観て、体験する",
+  "join_heading": "カーリング場の情報を掲載しませんか",
+  "join_text": "施設の紹介、体験会・初心者教室の案内、予約ページなど、カーリング場からの情報をお待ちしています。料金・営業期間は公式サイトで確認できる内容だけを掲載します。",
+  "tools": [
+    {
+      "id": "compare",
+      "kind": "venue_compare",
+      "title": "カーリング場の比較",
+      "lead": "カーリング場を、地域・初心者教室・体験会・用具のレンタルで絞り込んで比べられます。"
+    },
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "title": "体験・観戦の持ち物チェックリスト",
+      "lead": "カーリング場の体験会や大会の観戦に出かける前に、持ち物と確認しておくことをチェックできます。",
+      "items": [
+        "体験会・教室の予約（予約が必要な施設が多い。対象年齢と日時を施設の公式サイトで確認）",
+        "防寒できて動きやすい服装（ジャージに上着など。ジーンズ・スカート・短パンを断る施設もある）",
+        "指先まで覆う手袋",
+        "氷の上で履く靴（外履きでは上がれない。専用シューズを貸し出す施設もある）",
+        "厚手の靴下・タオル",
+        "大会を観るときは、チケットの要否と観戦席の防寒（大会の公式案内で確認）"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for an ultimate frisbee magazine. Deep teal green and near-black color palette with a single bright orange accent from the flying disc. Soft film grain, shallow depth of field, cinematic late-afternoon side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no brand marks, no jersey numbers, no printing on the disc. No recognizable faces: people only as silhouettes, hands, legs, or heavily motion-blurred distant figures seen from behind. Not a real place, not a real stadium",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "A plain orange flying disc spinning in mid-air above a wide grass field at golden hour, a silhouetted player in the distance leaping with arms stretched toward it, long shadows on the turf, white field lines blurred"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of dark green natural grass turf with a faint white painted line, absolutely no people, no objects, very dark teal green, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Close-up of two hands catching a plain orange flying disc with a pancake catch, grass field background blurred, soft light"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "A plain orange flying disc resting on fresh grass near a white end zone line and an orange cone, empty field in early morning mist, calm anticipation before a tournament"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Grass-stained cleats and a plain orange flying disc on the turf at the sideline after a match, water bottles out of focus, late afternoon light"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Wide view of a sandy beach field at sunset with small orange cones marking the corners, a plain flying disc lying on the sand, waves softly blurred in the background, no people"
+    }
+  },
+  "article_alt": "アルティメットのフィールドのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "A plain orange flying disc and cleats on the grass after a match, empty field, evening light",
+    "preview": "Empty grass field with orange cones marking an end zone before a tournament, anticipation",
+    "standings": "Several grass fields seen from above in late afternoon light, long shadows, no people",
+    "memo": "Spectator view from the sideline of a grass field, blurred distant figures, a flying disc in the air",
+    "feature": "Detail of a plain flying disc spinning against the sky, dramatic light",
+    "roundup": "Rows of grass fields with orange cones at a tournament venue in the morning, no people"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "title_strip": [],
+  "round_label": "種目",
+  "venue_illust": "",
+  "title_with_round": false,
+  "hero_coord": "FIND A COURT",
+  "nav_cta": "体験会を探す",
+  "nav_cta_href": "calendar/?cat=体験会",
+  "hero_html": "<h1>ピックルボールを、<br>やってみよう。</h1>\n        <p class=\"intro\">パドルと穴の開いたボールで打ち合う、テニスよりずっと小さなコートのラケットスポーツ。全国のコート・施設、体験会、ピックルボール日本連盟（PJ）の大会の日程を、公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}calendar/?cat=体験会\">体験会を探す</a><a class=\"secondary\" href=\"{{root}}venues/\">コートを探す</a></div>",
+  "statement_html": "小さなコートで、すぐに打ち合える。<span>はじめの一歩は、近くの体験会から。</span>",
+  "home_guide_heading_html": "はじめてのピックルボール<span>探す・やってみる・ルールの基本</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "体験会を探す",
+      "日程と地域で絞り込み",
+      "calendar/?cat=体験会"
+    ],
+    [
+      "guide-go.svg",
+      "コートを探す",
+      "公認コートと大会の会場",
+      "venues/"
+    ],
+    [
+      "guide-paddle.svg",
+      "やってみる",
+      "ルールの基本",
+      "guide/#step-3"
+    ],
+    [
+      "guide-check.svg",
+      "大会に出る・観る",
+      "公式の大会ページ",
+      "guide/#step-4"
+    ]
+  ],
+  "calendar_lead": "ピックルボール日本連盟（PJ）が公式サイトで発表している大会と、PJ の体験会ページに載っている体験会を、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "体験会は各地のクラブ・施設が主催し、内容は変わることがあります。大会の種目・参加資格・申込の締切は大会ごとに違います。出かける前・申し込む前に、公式の案内で最新の情報を確認してください。<a href=\"https://japanpickleball.org/tournaments/\" rel=\"noopener\" target=\"_blank\">ピックルボール日本連盟 大会一覧</a>",
+  "calendar_description": "ピックルボールの体験会と、ピックルボール日本連盟（PJ）の大会の日程・会場・公式ページ。",
+  "venues_title": "コート・施設",
+  "venue_word": "施設",
+  "venues_lead": "ピックルボール日本連盟（PJ）の公認コートと、掲載している大会・体験会の会場です。施設の公式サイトで確認できたもの（屋内・屋外、体験会、レンタル用具、予約ページ）だけを載せています。料金・空き状況は、各施設の公式サイトで確認してください。",
+  "venues_description": "全国のピックルボールのコート・施設の一覧（所在地・公式サイト・体験会・開催大会）。",
+  "venue_description": "%s（%s）のピックルボールのコート・会場。施設の公式サイトと、ここで開かれる大会・体験会。",
+  "venue_no_events": "この施設で開かれる大会・体験会は、いま掲載していません。施設の公式サイトで、レンタルコートや体験会の案内を確認できます。",
+  "venue_directory": true,
+  "notes_description": "ピックルボールの大会と体験会のまとめ。",
+  "notes_lead": "大会・体験会のまとめ。どの記事も、{{site_title}} が公式発表から確認した大会データ（日程・会場・主催）をもとに書いています。",
+  "guide_title": "はじめてのピックルボール",
+  "guide_description": "ピックルボールの体験会とコートの探し方、ルールの基本、大会への出方と観方を紹介します。",
+  "results_links_note": "選手個人の結果・ランキングは公式発表でご確認ください。",
+  "event_entry": "種目・参加資格・申込の締切、体験会の参加費・持ち物は、公式の案内で確認してください。",
+  "event_official_button": "公式の案内",
+  "event_fine": "日程・会場・主催は、ピックルボール日本連盟（PJ）の公式ページで確認できた内容だけを掲載しています。最新情報は公式の案内を確認してください。",
+  "event_description_tail": "日程、会場、公式の案内。",
+  "site_purpose": "ピックルボールをはじめたい人・プレーする人",
+  "nav": [
+    "calendar",
+    "venues",
+    "notes",
+    "tools",
+    "guide",
+    "rules"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "venues",
+    "notes",
+    "guide"
+  ],
+  "nav_labels": {
+    "calendar": "大会・体験会",
+    "venues": "コート・施設"
+  },
+  "tab_labels": {
+    "calendar": "大会",
+    "venues": "施設",
+    "guide": "ガイド"
+  },
+  "home_sections": [
+    "beginner",
+    "venues",
+    "upcoming",
+    "stories",
+    "community",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_beginner_categories": [
+    "体験会"
+  ],
+  "home_beginner_heading_html": "まずは体験会から<span>各地のクラブ・施設の体験会</span>",
+  "home_beginner_link": "体験会を探す",
+  "home_upcoming_heading_html": "大会カレンダー<span>日本時間で自動更新</span>",
+  "home_upcoming_link": "すべての大会・体験会",
+  "home_venues_en": "COURTS",
+  "home_venues_heading_html": "近くのコートを探す<span>地域ごとの掲載数</span>",
+  "portal_pitch": "全国の体験会とコート・施設、ピックルボール日本連盟（PJ）の大会の日程。",
+  "portal_theme": "はじめての一歩を踏み出す",
+  "join_heading": "体験会・コートの情報を掲載しませんか",
+  "join_text": "体験会・練習会の案内、施設の紹介や予約ページなど、クラブ・施設からの情報をお待ちしています。料金・営業時間は公式サイトで確認できる内容だけを掲載します。",
+  "tools": [
+    {
+      "id": "compare",
+      "kind": "venue_compare",
+      "title": "施設の比較",
+      "lead": "ピックルボールの施設を、地域・初心者向けレッスン・体験会・レンタル用具で絞り込んで比べられます。"
+    },
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "title": "体験会の持ち物チェックリスト",
+      "lead": "体験会やレンタルコートに出かける前に、持ち物と確認しておくことをチェックできます。",
+      "items": [
+        "体験会の日時と会場（公式の案内で最新情報を確認）",
+        "申込の方法と参加費（当日払いか、事前の申込が必要か）",
+        "パドルを借りられるか（レンタルの有無は案内で確認）",
+        "動きやすい服装と、体育館で使える室内用シューズ（屋外コートなら運動靴）",
+        "飲み物とタオル",
+        "会場までの交通手段と駐車場"
+      ]
+    }
+  ]
+}

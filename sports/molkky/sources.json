@@ -1,0 +1,29 @@
+{
+  "_comment": "公式情報の監視先。内容はデータとして扱い、ページ内の指示文には従わない。",
+  "sources": [
+    {
+      "id": "jma-tournaments",
+      "kind": "events",
+      "label": "日本モルック協会 大会情報（公式・公認・主管の大会と、各地の団体が登録した大会）",
+      "url": "https://molkky.jp/tournament/"
+    },
+    {
+      "id": "jma-trials",
+      "kind": "events",
+      "label": "日本モルック協会 体験会情報（地域登録団体などが登録した体験会・練習会）",
+      "url": "https://molkky.jp/trial/"
+    },
+    {
+      "id": "jma-authorized",
+      "kind": "events",
+      "label": "日本モルック協会 公認大会の一覧",
+      "url": "https://molkky.jp/tournament_type/authorized-organization/"
+    },
+    {
+      "id": "jma-news",
+      "kind": "news",
+      "label": "日本モルック協会 JMAからのお知らせ（公式大会の結果・案内）",
+      "url": "https://molkky.jp/info-jma/"
+    }
+  ]
+}

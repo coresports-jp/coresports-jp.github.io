@@ -33,6 +33,26 @@
       "name": "オリエンテーリング",
       "path": "orienteering/",
       "status": "公開中"
+    },
+    {
+      "name": "ピックルボール",
+      "path": "pickleball/",
+      "status": "公開中"
+    },
+    {
+      "name": "モルック",
+      "path": "molkky/",
+      "status": "公開中"
+    },
+    {
+      "name": "アルティメット",
+      "path": "ultimate/",
+      "status": "公開中"
+    },
+    {
+      "name": "カーリング",
+      "path": "curling/",
+      "status": "公開中"
     }
   ],
   "tracking": {
