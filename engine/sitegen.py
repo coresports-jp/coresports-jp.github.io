@@ -14,6 +14,7 @@
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -27,6 +28,11 @@ DIST = L.REPO / "dist" / L.SPORT_SLUG
 TEMPLATE = (ENGINE / "templates" / "base.html").read_text(encoding="utf-8")
 
 e = html.escape
+
+
+def ue(text):
+    """読者の投稿の文字列。HTML に加えて {{…}}（ページの差し込み）も無効にする。"""
+    return html.escape(text).replace("{", "&#123;").replace("}", "&#125;")
 
 
 def asset_version():
@@ -637,6 +643,59 @@ def cheer_section(msgs, ctx, target):
   <a class="btn" href="{{org_url}}submit/#cheer" data-track="click_submit_content">応援メッセージを送る</a></div>
   <p class="fine">応援メッセージは読者の投稿で、{{site_title}} 編集部の見解ではありません。選手個人の名前や、誹謗中傷にあたる内容は掲載しません。</p>
 </section>""" % (provider_chip("reader"), lst, e(target), L.CHEER_MAX)
+
+
+COMMENT_FORM_KEYS = ("article", "body", "name", "consent")
+FORM_ACTION_RE = re.compile(r"^https://docs\.google\.com/forms/d/e/[A-Za-z0-9_-]+/formResponse$")
+
+
+def comment_form_config():
+    """記事へのコメントの送信先（portal/site.json の comment_form。専用の Google フォーム）。未設定なら None。"""
+    p = Path(os.environ.get("CORESPORTS_PORTAL_SITE") or L.REPO / "portal" / "site.json")   # テストでは差し替える
+    cf = (L.load_json(p).get("comment_form") or {}) if p.exists() else {}
+    if not cf.get("action"):
+        return None
+    ent = cf.get("entries") or {}
+    if not FORM_ACTION_RE.match(cf["action"]) or any(not re.fullmatch(r"entry\.\d+", ent.get(k, "")) for k in COMMENT_FORM_KEYS) or not cf.get("consent_value"):
+        raise SystemExit("portal/site.json の comment_form は action（https://docs.google.com/forms/d/e/…/formResponse）・"
+                         "entries（%s がそれぞれ entry.数字）・consent_value（同意の選択肢の文言）が必要です。"
+                         "python3 scripts/comment_form_entries.py <フォームのURL> で調べられます" % "・".join(COMMENT_FORM_KEYS))
+    return cf
+
+
+def comment_section(ctx, a):
+    """記事へのコメント（読者の投稿 type: comment）。承認したものだけを表示する。送信は専用の Google フォームへ（送信ボタンを押したときだけ）。"""
+    cf = ctx.get("comment_form")
+    msgs = subs_of(ctx, "comment", related_article_slug=a["slug"])
+    if a.get("status") != "published" or not (cf or msgs):
+        return ""
+    items = "".join('<li class="comment"><p>%s</p><small>%s ・ <time datetime="%s">%s</time></small></li>' % (
+        ue(m["body"]), ue(m.get("author_display_name") or L.COMMENT_ANON), m["published_at"], e(L.fmt_date(m["published_at"]))) for m in reversed(msgs))
+    lst = ('<ol class="comment-list">%s</ol>' % items) if items else ""
+    form = ""
+    if cf:
+        form = """<form class="comment-form" data-comment-form data-action="%s" data-entries="%s" data-consent="%s" data-article-url="%s" novalidate>
+    <label class="visually-hidden" for="cf-body">コメント</label>
+    <textarea id="cf-body" name="body" maxlength="%d" rows="4" required placeholder="コメントを入力する（%d字まで）"></textarea>
+    <p class="cf-note">※<a href="{{org_url}}submit/#rules">投稿のガイドライン</a>をお読みのうえ、誹謗中傷や名誉毀損、他の人に不快感を与える投稿をしないようご注意ください。個人の連絡先は書かないでください。</p>
+    <label class="cf-consent"><input type="checkbox" name="consent" required> <span><a href="{{org_url}}privacy/">プライバシーポリシー</a>に同意し、編集部の確認後に掲載されることを了承します</span></label>
+    <div class="cf-row">
+      <span class="cf-count" aria-live="polite"><span data-cf-count>0</span> / %d</span>
+      <label class="visually-hidden" for="cf-name">表示名（任意）</label>
+      <input id="cf-name" name="name" maxlength="30" autocomplete="nickname" placeholder="表示名（任意）">
+      <div class="cf-hp" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn">コメントを送る</button>
+    </div>
+    <p class="cf-status" role="status" aria-live="polite" data-cf-status></p>
+  </form>""" % (e(cf["action"]), e(json.dumps({k: cf["entries"][k] for k in COMMENT_FORM_KEYS})), e(cf["consent_value"]),
+               e(abs_url(ctx, "notes/%s/" % a["slug"])), L.COMMENT_MAX, L.COMMENT_MAX, L.COMMENT_MAX)
+    return """<section class="related comments" id="comments">
+  <h2>この記事へのコメント %s</h2>
+  %s
+  %s
+  <p class="fine">コメントは読者の投稿で、{{site_title}} 編集部の見解ではありません。編集部が内容を確認してから掲載するため、すぐには表示されません。%s掲載後の削除のご依頼は<a href="{{org_url}}contact/">お問い合わせフォーム</a>から。</p>
+</section>""" % (provider_chip("reader"), lst, form,
+                 "送信ボタンを押すと、入力した内容が Google フォーム（Google LLC）に送られます。" if cf else "")
 
 
 def build_community(ctx):
@@ -1765,6 +1824,7 @@ def build_notes(ctx):
     <div class="actions"><button type="button" class="btn btn-ghost" data-share>共有</button></div>
     <section class="related"><h2>この記事のデータ</h2><ul class="plain">%s</ul>
     <p class="fine">記事内の日程・会場・時刻・チケット・配信・スコア・順位は大会データ（各大会ページ・順位表）から表示しています。</p></section>
+    %s
   </div>
 </article>
 <aside class="article-side" aria-label="広告と関連する記事">
@@ -1772,7 +1832,7 @@ def build_notes(ctx):
   %s
 </aside>
 </div>""" % (e(t["label"]), draft, e(t["label"]), ai_badge(a), e(a["title"]), a["date"], e(L.fmt_date(a["date"])), e(author),
-                 cover(a, "article-cover"), e(a.get("summary", "")), body, disclosure, evlist, ad_slot("article-side", ctx), rel_html)
+                 cover(a, "article-cover"), e(a.get("summary", "")), body, disclosure, evlist, comment_section(ctx, a), ad_slot("article-side", ctx), rel_html)
         art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"],
                   "image": [abs_url(ctx, cover_image(a))],
                   "author": {"@type": "Organization", "name": "%s 編集部" % ctx["site"]["title"]},
@@ -2085,7 +2145,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
            "teams": data.get("teams", []), "teams_by_id": {t["id"]: t for t in data.get("teams", [])},
            "leagues": data.get("leagues", []), "leagues_by_id": {g["id"]: g for g in data.get("leagues", [])},
            "ads": L.load_json(ROOT / "ads.json"), "ads_preview": ads_preview,
-           "copy": L.load_json(ROOT / "copy.json"), "submissions": subs,
+           "copy": L.load_json(ROOT / "copy.json"), "submissions": subs, "comment_form": comment_form_config(),
            "today": today or L.today_jst(), "pages": []}
     if DIST.exists():
         shutil.rmtree(DIST)

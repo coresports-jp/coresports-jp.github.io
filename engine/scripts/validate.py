@@ -537,7 +537,7 @@ def validate_copy(path, data):
             err("rules.html: リンクは https だけにしてください")
 
 
-def validate_submissions(path, data, events_by_id):
+def validate_submissions(path, data, events_by_id, articles=None):
     """submissions.json（承認済みの提供情報・読者の投稿）。公開しない項目・個人情報・参照先を確かめる。"""
     if not path.exists():
         return
@@ -555,7 +555,8 @@ def validate_submissions(path, data, events_by_id):
         if sid in events_by_id:
             err("submissions.json: submission_id %s が大会IDと重なっています" % sid)
         for x in L.check_submission(s, events=set(events_by_id), teams={t["id"] for t in data.get("teams", [])},
-                                    venues={v["id"] for v in data.get("venues", [])}, categories=L.CATEGORIES):
+                                    venues={v["id"] for v in data.get("venues", [])}, categories=L.CATEGORIES,
+                                    articles=None if articles is None else {a["slug"] for a in articles if a.get("status") == "published"}):
             err("submissions.json " + x)
 
 
@@ -583,7 +584,7 @@ def main(argv=None):
     validate_articles(articles, by_id, data)
     validate_ads(L.ROOT / "ads.json")
     validate_copy(L.ROOT / "copy.json", data)
-    validate_submissions(Path(args.submissions), data, by_id)
+    validate_submissions(Path(args.submissions), data, by_id, articles)
     if not args.data_only:
         validate_dist(Path(args.dist))
     for w in warnings:

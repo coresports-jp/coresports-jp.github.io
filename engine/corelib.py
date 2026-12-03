@@ -247,6 +247,7 @@ SUBMISSION_TYPES = {
     "cheer": {"label": "応援メッセージ", "provider": "reader", "needs": []},   # チームか大会あて（related_team_id か related_event_id）。題名なし
     "personal_best": {"label": "自己ベスト報告", "provider": "self", "needs": []},   # 自己申告の記録。sport.json に records がある競技だけ。題名なし
     "recruit": {"label": "メンバー・練習会募集", "provider": "organizer", "needs": []},   # 掲載期限（fields.expires）を過ぎたら表示しない
+    "comment": {"label": "記事へのコメント", "provider": "reader", "needs": ["related_article_slug"]},   # 記事あて。題名なし・表示名は任意
 }
 REPORT_KINDS = ("観戦", "参加", "施設体験")
 PB_EQUIPMENT = ("ノーギア", "フルギア")
@@ -255,9 +256,11 @@ PB_SETTINGS = ("大会", "練習")
 RECRUIT_KINDS = ("メンバー募集", "練習会の参加者募集")
 RECRUIT_MAX_DAYS = 183   # 募集の掲載期限は掲載日から半年まで
 CHEER_MAX = 200   # 応援メッセージの本文の上限（文字）
+COMMENT_MAX = 500   # 記事へのコメントの本文の上限（文字）
+COMMENT_ANON = "読者"   # 表示名のないコメントの表示
 PROVIDER_LABELS = {"official": "公式情報ベース", "team": "チーム提供", "venue": "施設提供", "organizer": "主催者提供", "reader": "読者の投稿", "self": "自己申告の記録"}
 SUBMISSION_PUBLIC_KEYS = {"submission_id", "type", "title", "body", "author_display_name", "related_event_id", "related_team_id",
-                          "related_venue_id", "source_url", "permission_confirmed", "moderation_status", "submitted_at", "reviewed_at",
+                          "related_venue_id", "related_article_slug", "source_url", "permission_confirmed", "moderation_status", "submitted_at", "reviewed_at",
                           "published_at", "updated_at", "fields"}
 SUBMISSION_FIELDS = {   # 種類ごとの追加項目（fields）。値はすべて公開される
     "team_profile": {"base_area", "activities", "website", "sns", "recruiting", "recruiting_url"},
@@ -268,6 +271,7 @@ SUBMISSION_FIELDS = {   # 種類ごとの追加項目（fields）。値はすべ
     "cheer": set(),
     "personal_best": {"lift", "weight_kg", "equipment", "sex", "weight_class", "bodyweight_kg", "achieved_on", "setting"},
     "recruit": {"kind", "organizer", "region", "area", "schedule", "target", "fee", "beginner_ok", "contact_url", "expires"},
+    "comment": set(),
 }
 
 
@@ -319,7 +323,7 @@ def personal_info_in(text):
     return None
 
 
-def check_submission(s, events=None, teams=None, venues=None, categories=None):
+def check_submission(s, events=None, teams=None, venues=None, categories=None, articles=None):
     """投稿1件の検証。エラーの文字列のリスト。"""
     errs = []
     sid = s.get("submission_id", "?")
@@ -333,7 +337,7 @@ def check_submission(s, events=None, teams=None, venues=None, categories=None):
         errs.append("%s: type は %s のいずれか" % (sid, " / ".join(SUBMISSION_TYPES)))
         return errs
     for k in ("title", "body", "reviewed_at", "published_at", "submitted_at"):
-        if k == "title" and t in ("cheer", "personal_best"):
+        if k == "title" and t in ("cheer", "personal_best", "comment"):
             continue
         if k == "body" and t == "personal_best":   # 自己ベストのひとことは任意
             continue
@@ -346,6 +350,15 @@ def check_submission(s, events=None, teams=None, venues=None, categories=None):
             errs.append("%s: 応援メッセージには related_team_id か related_event_id（あて先のチームか大会）が必要です" % sid)
         if len(s.get("body") or "") > CHEER_MAX:
             errs.append("%s: 応援メッセージの本文は %d 文字まで" % (sid, CHEER_MAX))
+    if t == "comment":
+        if len(s.get("body") or "") > COMMENT_MAX:
+            errs.append("%s: コメントの本文は %d 文字まで" % (sid, COMMENT_MAX))
+        if s.get("title"):
+            errs.append("%s: コメントに題名（title）は付けません" % sid)
+    elif s.get("related_article_slug"):
+        errs.append("%s: related_article_slug はコメント（type: comment）だけに使います" % sid)
+    if articles is not None and s.get("related_article_slug") and s["related_article_slug"] not in articles:
+        errs.append("%s: related_article_slug %s が公開中の記事にありません" % (sid, s["related_article_slug"]))
     if s.get("permission_confirmed") is not True:
         errs.append("%s: 掲載の許諾（permission_confirmed: true）がありません" % sid)
     if s.get("moderation_status") not in ("published",):

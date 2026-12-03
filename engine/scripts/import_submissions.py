@@ -8,6 +8,7 @@
 - 取り込むのは「競技」がこの競技で、「審査」が「承認」の行だけ。「非公開」「却下」の行が submissions.json にあれば削除する。
 - メールアドレス・投稿者と団体との関係・審査メモは取り込まない（公開する項目だけを書き出す）。
 - 列の名前は docs/submissions.md の表のとおり。取り込んだあとは build・validate をして、PR で公開する。
+- 記事へのコメント（専用のフォーム。列「記事のURL」「コメント」）も同じコマンドで取り込める。競技と記事は「記事のURL」から決める。
 """
 import argparse
 import csv
@@ -38,10 +39,12 @@ FIELD_COLUMNS = {
                       "達成日": "achieved_on", "大会か練習か": "setting"},
     "recruit": {"募集の種類": "kind", "団体名": "organizer", "活動地域（都道府県）": "region", "活動地域（市区町村）": "area", "活動日時": "schedule",
                 "募集の対象者": "target", "費用": "fee", "初心者の参加（募集）": "beginner_ok", "募集の案内ページのURL": "contact_url", "掲載期限": "expires"},
+    "comment": {},
 }
 # 本文の列。フォームで種類ごとに文字数の上限を変えるため、応援メッセージ・自己ベストは専用の質問でもよい（どちらか空でないほうを使う）
-BODY_COLUMNS = {"cheer": ["応援メッセージ（200文字以内）", "本文"], "personal_best": ["ひとこと（200文字以内）", "本文"]}
+BODY_COLUMNS = {"cheer": ["応援メッセージ（200文字以内）", "本文"], "personal_best": ["ひとこと（200文字以内）", "本文"], "comment": ["コメント"]}
 SHORT_TYPES = ("cheer", "personal_best")   # 題名なし・本文は200字まで
+ARTICLE_URL_RE = re.compile(r"^https://[^/]+/([a-z][a-z0-9-]*)/notes/([a-z0-9][a-z0-9-]*)/?(?:[?#].*)?$")
 PRIVATE_COLUMNS = {"メールアドレス", "投稿者と団体との関係", "審査メモ"}   # 読み込まない
 LIMITS = {"title": 80, "body": 3000, "author_display_name": 30}
 YES = {"できる", "はい", "あり", "募集中", "true", "TRUE"}
@@ -89,8 +92,19 @@ def to_bool(value):
     return None
 
 
+def is_comment_row(row):
+    """記事へのコメントのフォームの行（「投稿の種類」の列がなく「コメント」の列がある）。"""
+    return "コメント" in row and not clean(row.get("投稿の種類"))
+
+
+def comment_target(row):
+    """「記事のURL」から（競技のslug, 記事のslug）。読めなければ (None, None)。"""
+    m = ARTICLE_URL_RE.match(clean(row.get("記事のURL")))
+    return (m.group(1), m.group(2)) if m else (None, None)
+
+
 def row_to_submission(row, existing):
-    t = TYPE_BY_LABEL.get(clean(row.get("投稿の種類")))
+    t = "comment" if is_comment_row(row) else TYPE_BY_LABEL.get(clean(row.get("投稿の種類")))
     if not t:
         raise ValueError("投稿の種類が不明です: %r" % row.get("投稿の種類"))
     ts = parse_ts(row["タイムスタンプ"])
@@ -98,8 +112,10 @@ def row_to_submission(row, existing):
     reviewed = norm_date(row.get("確認日")) or L.today_jst().isoformat()
     old = existing.get(sid, {})
     s = {"submission_id": sid, "type": t,
-         "title": "" if t in SHORT_TYPES else clean(row.get("タイトル"), LIMITS["title"]),
-         "body": clean(next((row[c] for c in BODY_COLUMNS.get(t, ["本文"]) if clean(row.get(c))), ""), L.CHEER_MAX if t in SHORT_TYPES else LIMITS["body"]),
+         "title": "" if t in SHORT_TYPES + ("comment",) else clean(row.get("タイトル"), LIMITS["title"]),
+         "body": clean(next((row[c] for c in BODY_COLUMNS.get(t, ["本文"]) if clean(row.get(c))), ""),
+                       L.CHEER_MAX if t in SHORT_TYPES else L.COMMENT_MAX if t == "comment" else LIMITS["body"]),
+         "related_article_slug": comment_target(row)[1] if t == "comment" else "",
          "author_display_name": clean(row.get("表示名"), LIMITS["author_display_name"]),
          "related_event_id": clean(row.get("大会ID")), "related_team_id": clean(row.get("チームID")), "related_venue_id": clean(row.get("施設ID")),
          "source_url": clean(row.get("確認したURL")),
@@ -147,10 +163,19 @@ def main(argv=None):
     current = L.load_json(out)["submissions"] if out.exists() else []
     existing = {s["submission_id"]: s for s in current}
     added, updated, removed, errors = [], [], [], []
+    published = {a["slug"] for a in L.load_articles() if a.get("status") == "published"}
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
         for i, row in enumerate(csv.DictReader(f), start=2):
             row = {k.strip(): v for k, v in row.items() if k and k.strip() not in PRIVATE_COLUMNS}
-            if clean(row.get("競技")) != site["sport_name"]:
+            if is_comment_row(row):
+                sport, _ = comment_target(row)
+                if sport is None:
+                    if clean(row.get("審査")) == "承認":   # 未審査・却下の行の不正なURLは報告しない
+                        errors.append("%d行目: 記事のURLを読めません（https://coresports.jp/<競技>/notes/<記事>/ の形）: %r" % (i, row.get("記事のURL")))
+                    continue
+                if sport != L.SPORT_SLUG:
+                    continue
+            elif clean(row.get("競技")) != site["sport_name"]:
                 continue
             status = clean(row.get("審査"))
             try:
@@ -172,7 +197,7 @@ def main(argv=None):
                 errors.append("%d行目（%s）: %s" % (i, sid, ex))
                 continue
             errs = L.check_submission(s, events={e["id"] for e in data["events"]}, teams={t["id"] for t in data.get("teams", [])},
-                                      venues={v["id"] for v in data.get("venues", [])}, categories=L.CATEGORIES)
+                                      venues={v["id"] for v in data.get("venues", [])}, categories=L.CATEGORIES, articles=published)
             if errs:
                 errors += ["%d行目: %s" % (i, x) for x in errs]
                 continue
