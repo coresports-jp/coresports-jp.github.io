@@ -2,7 +2,7 @@
 title: モルックの大会の種類 公式・公認・各地の大会の違いと、大会ページの読み方
 slug: beginner-tournament-types
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: kimimol-cup4, seishin-kids9, seishin-senior10, fukushima-hamadori-2027, asia3-imabari, japan-open5-munakata

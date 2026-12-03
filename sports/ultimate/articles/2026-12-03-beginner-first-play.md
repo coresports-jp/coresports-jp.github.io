@@ -2,7 +2,7 @@
 title: はじめてアルティメットをやってみるまで チーム探しから公式戦への登録まで
 slug: beginner-first-play
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: jyuc2026-b, aju21uc2026-nationals

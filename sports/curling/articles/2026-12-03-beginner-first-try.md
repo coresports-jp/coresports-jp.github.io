@@ -2,7 +2,7 @@
 title: はじめてカーリングを体験するまで：カーリング場の探し方・予約・服装と当日の流れ
 slug: beginner-first-try
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: jmdcc20, jjcc35

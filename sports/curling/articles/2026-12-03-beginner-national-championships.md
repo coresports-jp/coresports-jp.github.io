@@ -2,7 +2,7 @@
 title: カーリングの全国大会のしくみ：日本選手権の出場枠と予選リーグ・プレーオフ
 slug: beginner-national-championships
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: jcc2027, jmdcc20, jjcc35, jscc24, jicc17, jhcc22, jecc8, jwcc23

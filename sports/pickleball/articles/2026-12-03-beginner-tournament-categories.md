@@ -2,7 +2,7 @@
 title: ピックルボールの大会のしくみ：会員登録、DUPR、年齢・レベル別のカテゴリーの選び方
 slug: beginner-tournament-categories
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: pj-top-tour-t9-miyazaki, nankai-osaka-open-2027, kumamoto-open-2027, pj-niigata-open-2027

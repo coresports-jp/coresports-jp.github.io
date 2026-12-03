@@ -2,7 +2,7 @@
 title: アルティメットの大会を観に行くには 会場での観戦とライブ配信・速報の確かめ方
 slug: beginner-watching
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: ajxuc2026, ajuc2026-final, aju21uc2026-nationals

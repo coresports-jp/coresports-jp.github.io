@@ -2,7 +2,7 @@
 title: モルックを続けるには 地域のクラブ・定期の練習会と、自分たちで遊ぶ場所の選び方
 slug: beginner-keep-playing
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: shiroi-renshu-1205, takamatsu-tsukiichi-1219, kamakura-renshu-1220, nishitokyo-kiratto-2701a

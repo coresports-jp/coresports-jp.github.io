@@ -2,7 +2,7 @@
 title: はじめてピックルボールをプレーするまで：体験会の探し方から当日まで
 slug: beginner-first-play
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: trial-nirasaki-20261205, trial-isesaki-20261213, trial-fuji-20261218, trial-sakai-20270117

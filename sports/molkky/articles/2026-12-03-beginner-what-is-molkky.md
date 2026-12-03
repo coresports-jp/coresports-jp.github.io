@@ -2,7 +2,7 @@
 title: モルックとは？ 木の棒でピンを倒し「ちょうど50点」をめざすルールの基本
 slug: beginner-what-is-molkky
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: nishitokyo-koyo-1206, mufgpark-taiken-1212, nishitokyo-kiratto-1214

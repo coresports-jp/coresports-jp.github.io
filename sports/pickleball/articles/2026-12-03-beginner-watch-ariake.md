@@ -2,7 +2,7 @@
 title: ピックルボールを観に行く前に：有明の PPA Asia 125 と PJチャンピオンシップスの観戦ガイド
 slug: beginner-watch-ariake
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: ppa-asia-125-tokyo-2026, pj-championships-2026

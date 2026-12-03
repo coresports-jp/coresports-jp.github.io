@@ -2,7 +2,7 @@
 title: ピックルボールとは？ テニス・バドミントンとの違いと、ラリーが続くしくみ
 slug: beginner-what-is-pickleball
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: trial-isesaki-20261206, pj-championships-2026

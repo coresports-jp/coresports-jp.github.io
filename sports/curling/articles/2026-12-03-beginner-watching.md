@@ -2,7 +2,7 @@
 title: カーリングの大会を観に行くには：チケット・ライブ配信と、試合を楽しむコツ
 slug: beginner-watching
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: jcc2027, jscc24, jhcc22, jecc8

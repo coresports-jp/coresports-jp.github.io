@@ -2,7 +2,7 @@
 title: アルティメットとは？ 走れないパスと、審判のいない試合の基本
 slug: beginner-what-is-ultimate
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: ajxuc2026, aju21uc2026-nationals

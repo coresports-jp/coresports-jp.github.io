@@ -2,7 +2,7 @@
 title: カーリングとは？ ストーン・シート・得点の数え方と4人の役割
 slug: beginner-what-is-curling
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: jcc2027, jmdcc20, jwcc23

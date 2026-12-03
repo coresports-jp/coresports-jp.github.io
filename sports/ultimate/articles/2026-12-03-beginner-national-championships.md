@@ -2,7 +2,7 @@
 title: アルティメットの全国大会のしくみ 全日本・大学・ミックス・年代別の違い
 slug: beginner-national-championships
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: ajuc2026-final, ajxuc2026, aju21uc2026-nationals, ajuxuc2026, jyuc2026-b

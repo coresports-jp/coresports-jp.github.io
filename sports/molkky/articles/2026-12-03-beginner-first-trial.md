@@ -2,7 +2,7 @@
 title: はじめてモルックを投げるまで 体験会の探し方と、申し込みから当日まで
 slug: beginner-first-trial
 date: 2026-12-03
-status: draft
+status: published
 type: feature
 author: editorial
 events: nishitokyo-koyo-1206, seishin-taiken-1217, toma-taiken-1216, kamakura-renshu-1219
