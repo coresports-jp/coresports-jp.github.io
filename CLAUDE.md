@@ -13,6 +13,7 @@
 | `engine/` | 競技サイトの共通エンジン：`sitegen.py`（生成）、`corelib.py`（データ・記事の読み込み）、`templates/`、`static/`（CSS・JS）、`scripts/`（validate・factsheet・diff_events・fetch_sources・gen_images・make_visuals・import_submissions・roundup・make_og）、`tests/`（投稿のテスト） |
 | `sports/<slug>/` | 競技ごとのデータ・記事・画像・設定・手順書。`<slug>` が公開URLのパスになる。ルールは各フォルダの `CLAUDE.md` |
 | `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーの確認 |
+| `scripts/add_sport.sh`・`scripts/write_beginner_articles.sh` | 競技の追加（`docs/routines/add-sport.md`）・初心者向けの記事4本（`docs/routines/beginner-articles.md`）を Claude Code で実行。下書きPRまで。Claude Code の中では `/add-sport`・`/beginner-articles`（`.claude/skills/`） |
 | `scripts/run_official_check.sh` | 競技を指定して公式情報チェック（`sports/<slug>/routines/official-check.md`）を Claude Code で実行。下書きPRまで |
 | `docs/submissions.md` | 情報掲載・投稿の受付（Google フォーム）から公開・非公開化までの手順 |
 | `dist/` | 生成物（git 管理外） |
@@ -54,6 +55,8 @@ python3 sport.py lacrosse factsheet --suggest
 - 秘密情報（Gemini の API キーなど）は `~/.config/niche-sports/.env`。リポジトリに入れない。リポジトリは公開設定なので、社内の検討メモもここに置かない（Google ドライブ `マイドライブ/新規事業/ニッチスポーツメディア/`）。
 
 ## 競技を追加するとき
+
+手順は `docs/routines/add-sport.md`（`./scripts/add_sport.sh <slug> <競技名>` か Claude Code の `/add-sport`）。公式情報の調査・サイトの作成・入口への組み込み・初心者向けの記事4本の下書き・下書きPRまでを自動で行う。作るファイルは次のとおり。
 
 `sports/<slug>/` に次を置く。
 
