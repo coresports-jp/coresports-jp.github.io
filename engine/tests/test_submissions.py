@@ -4,6 +4,7 @@
   python3 engine/tests/test_submissions.py
 """
 import csv
+import json
 import os
 import shutil
 import subprocess
@@ -24,8 +25,8 @@ def check(cond, msg):
         failures.append(msg)
 
 
-def run(args, sport=None, **kw):
-    env = dict(os.environ, CORESPORTS_SPORT_DIR=str(sport or SPORT))
+def run(args, sport=None, env_extra=None, **kw):
+    env = dict(os.environ, CORESPORTS_SPORT_DIR=str(sport or SPORT), **(env_extra or {}))
     return subprocess.run([sys.executable] + args, env=env, capture_output=True, text=True, **kw)
 
 
@@ -129,6 +130,46 @@ def main():
             check(x not in all_text(dist3), "生成したページに非公開の情報（%s）が出ない（パデル）" % x)
         b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist3), "--submissions", str(out3), "--today", "2027-04-01"], sport=pd)
         check(not (dist3 / "recruit/index.html").exists(), "すべての募集の掲載期限が過ぎたら募集のページを作らない")
+
+        # 記事へのコメント（専用のフォーム。競技と記事は「記事のURL」から）
+        ccsv, out4, dist4, psite = tmp / "comments.csv", tmp / "pd-comments.json", tmp / "pd-comments-dist", tmp / "portal-site.json"
+        shutil.copy(FIX.parent / "comment_responses.csv", ccsv)
+        r = run([str(REPO / "engine/scripts/import_submissions.py"), "--csv", str(ccsv), "--out", str(out4)], sport=pd)
+        d4 = out4.read_text(encoding="utf-8") if out4.exists() else ""
+        check("テスト：わかりやすい記事でした。" in d4 and "beginner-what-is-padel" in d4, "承認したコメントを記事あてに取り込む")
+        check("テスト：保留のコメント" not in d4, "審査が空のコメントは取り込まない")
+        check("テスト：ラクロスのコメント" not in d4, "ほかの競技の記事へのコメントは取り込まない")
+        check("テスト：ない記事へのコメント" not in d4 and "no-such-article" in r.stdout, "公開中の記事にないコメントは取り込まずにエラー")
+        check("test@example.com" not in d4, "メールアドレスを含むコメントは取り込まない")
+        check("テスト：長すぎる" not in d4 and "500" in r.stdout, "500字を超えるコメントは取り込まない")
+        check("テスト：URLが不正" not in d4 and "記事のURLを読めません" in r.stdout, "記事のURLが読めない行はエラー")
+        check("非公開のメモ" not in d4, "審査メモは取り込まない")
+        v = run([str(REPO / "engine/scripts/validate.py"), "--data-only", "--submissions", str(out4)], sport=pd)
+        check("エラー 0 件" in v.stdout, "取り込んだコメントが検証を通る " + v.stdout[-300:])
+        # フォームが未設定：承認済みのコメントだけ表示し、入力欄は出さない
+        psite.write_text('{"sports": [], "comment_form": {"action": ""}}', encoding="utf-8")
+        env_site = dict(CORESPORTS_PORTAL_SITE=str(psite))
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist4), "--submissions", str(out4), "--today", "2026-12-03"], sport=pd, env_extra=env_site)
+        check(b.returncode == 0, "コメントを含めて生成できる " + b.stderr[-300:])
+        art = (dist4 / "notes/beginner-what-is-padel/index.html").read_text(encoding="utf-8")
+        check("この記事へのコメント" in art and "テスト：わかりやすい記事でした。" in art and "読者の投稿" in art, "記事にコメントが「読者の投稿」で出る")
+        check(">読者 ・" in art, "表示名のないコメントは「読者」と表示する")
+        check("<script>alert(1)</script>" not in art and "&#123;&#123;root&#125;&#125;" in art and "テスト&#123;&#123;site_title" in art,
+              "コメントの HTML と {{…}} はエスケープする")
+        check("data-comment-form" not in art, "フォームが未設定なら入力欄を出さない")
+        other = (dist4 / "notes/beginner-watching/index.html").read_text(encoding="utf-8")
+        check('id="comments"' not in other, "フォームが未設定でコメントもない記事にはコメント欄を出さない")
+        # フォームを設定：入力欄が出る（送信先は Google フォーム。ページを開いただけでは送らない）
+        psite.write_text(json.dumps({"sports": [], "comment_form": {"action": "https://docs.google.com/forms/d/e/TEST_FORM/formResponse",
+                         "entries": {"article": "entry.1", "body": "entry.2", "name": "entry.3", "consent": "entry.4"}, "consent_value": "同意する"}}), encoding="utf-8")
+        shutil.rmtree(dist4)
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist4), "--submissions", str(out4), "--today", "2026-12-03"], sport=pd, env_extra=env_site)
+        other = (dist4 / "notes/beginner-watching/index.html").read_text(encoding="utf-8")
+        check(b.returncode == 0 and "data-comment-form" in other and "TEST_FORM/formResponse" in other, "フォームを設定すると全記事に入力欄が出る")
+        check('<script src="https://docs.google.com' not in other and '<iframe' not in other, "フォームを埋め込まない（ページを開いただけでは送信しない）")
+        psite.write_text('{"sports": [], "comment_form": {"action": "https://example.com/formResponse", "entries": {}}}', encoding="utf-8")
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist4), "--submissions", str(out4), "--today", "2026-12-03"], sport=pd, env_extra=env_site)
+        check(b.returncode != 0 and "comment_form" in (b.stdout + b.stderr), "Google フォーム以外の送信先は止める")
 
         # リポジトリの中の CSV は読まない
         r = run([str(REPO / "engine/scripts/import_submissions.py"), "--csv", str(FIX), "--out", str(out), "--dry-run"])

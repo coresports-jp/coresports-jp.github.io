@@ -391,3 +391,62 @@ document.addEventListener("click", function (ev) {
     });
   });
 })();
+
+// 記事へのコメント。送信ボタンを押したときだけ、専用の Google フォームに送る（ページを開いただけでは送らない）。
+// 掲載は編集部が確認してから。送った内容はこの画面にはすぐ出ない。
+(function () {
+  "use strict";
+  var form = document.querySelector("[data-comment-form]");
+  if (!form) return;
+  var body = form.querySelector("textarea[name=body]");
+  var name = form.querySelector("input[name=name]");
+  var consent = form.querySelector("input[name=consent]");
+  var hp = form.querySelector("input[name=website]");
+  var count = form.querySelector("[data-cf-count]");
+  var status = form.querySelector("[data-cf-status]");
+  var button = form.querySelector("button[type=submit]");
+  var max = parseInt(body.getAttribute("maxlength"), 10) || 500;
+  var KEY = "coresports:comment-last";
+  var WAIT = 60 * 1000;   // 連続送信の間隔（端末ごと）
+
+  function say(msg, kind) {
+    status.textContent = msg;
+    status.className = "cf-status" + (kind ? " is-" + kind : "");
+  }
+  function update() { count.textContent = body.value.length; }
+  body.addEventListener("input", update);
+  update();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var text = body.value.trim();
+    if (text.length < 2) { say("コメントを入力してください。", "error"); body.focus(); return; }
+    if (text.length > max) { say("コメントは" + max + "字までです。", "error"); body.focus(); return; }
+    if (!consent.checked) { say("プライバシーポリシーへの同意にチェックを入れてください。", "error"); consent.focus(); return; }
+    var last = 0;
+    try { last = parseInt(localStorage.getItem(KEY) || "0", 10); } catch (e) { /* 保存できない環境でも送れる */ }
+    if (Date.now() - last < WAIT) { say("続けて送るときは、1分ほど待ってからお送りください。", "error"); return; }
+    if (hp && hp.value) { form.reset(); update(); say("送信しました。編集部が確認してから掲載します。", "ok"); return; }   // ボット
+
+    var ent = JSON.parse(form.getAttribute("data-entries"));
+    var p = new URLSearchParams();
+    p.append(ent.article, form.getAttribute("data-article-url"));
+    p.append(ent.body, text);
+    p.append(ent.name, name.value.trim().slice(0, 30));
+    p.append(ent.consent, form.getAttribute("data-consent"));
+    button.disabled = true;
+    say("送信しています…");
+    // Google フォームは別のドメインなので応答は読めない（no-cors）。通信に失敗したときだけエラーになる。
+    fetch(form.getAttribute("data-action"), { method: "POST", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer", body: p })
+      .then(function () {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { /* 無視 */ }
+        form.reset(); update();
+        say("送信しました。編集部が内容を確認してから掲載します（すぐには表示されません）。", "ok");
+        track("submit_comment", { page_type: "article" });
+      })
+      .catch(function () {
+        say("送信できませんでした。通信の状態を確かめて、もう一度お試しください。", "error");
+      })
+      .then(function () { button.disabled = false; });
+  });
+})();

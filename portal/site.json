@@ -9,10 +9,11 @@
   "address": "東京都品川区西五反田8丁目4番13号 五反田JPビルディング2F co-lab 五反田 with JPRE",
   "established": "2026年11月",
   "policy_date": "2026年11月29日",
-  "policy_revised": "2026年12月2日",
+  "policy_revised": "2026年12月3日",
   "contact_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSe1ICejwpXGVJLk42xl4i4RLoFBT46pvOEQVNrM1go2awv5Og/viewform",
   "contact_form_service": "Google フォーム",
   "submit_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfr5jnQ1I70e35RWeRkjilE-mLlGidt5x8W5TAXMDlLhEiN7Q/viewform",
+  "comment_form": {"_comment": "記事へのコメントの送信先（専用の Google フォーム）。action が空のあいだは記事にコメント欄を出さない（承認済みのコメントがあれば表示だけする）。値は python3 scripts/comment_form_entries.py <フォームのURL> で調べる。", "action": "", "entries": {}, "consent_value": ""},
   "sports": [
     {
       "name": "ラクロス",
