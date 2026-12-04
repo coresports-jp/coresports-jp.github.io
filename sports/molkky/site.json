@@ -18,7 +18,8 @@
   },
   "tracking_disclosed": [
     "ga4",
-    "a8"
+    "a8",
+    "rakuten_affiliate"
   ],
   "image_credit": "AI生成イメージ"
 }
