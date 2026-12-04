@@ -1,0 +1,60 @@
+name: preview
+# PR ごとのテストサイト。PR の内容（下書きの記事を含む）で全体をビルドし、Cloudflare Pages（プロジェクト coresports-preview）に置いて、URL を PR にコメントする。
+# 全ページに noindex と「テスト用のページ」の帯を付ける（scripts/mark_preview.py）。本番（coresports.jp）には影響しない。
+# リポジトリの Secrets に CLOUDFLARE_API_TOKEN（Cloudflare Pages の編集権限）と CLOUDFLARE_ACCOUNT_ID が必要。未設定なら何もしない。
+# 手順は docs/preview.md。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository   # フォークからの PR には Secrets を渡さない
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: 設定の確認
+        id: cfg
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "Cloudflare の Secrets が未設定のため、テストサイトは作りません（docs/preview.md）"; fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - name: ビルド（下書きを含む）とテスト用の印
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          python3 build.py --drafts
+          python3 scripts/mark_preview.py --pr "${{ github.event.pull_request.number }}" --sha "${{ github.event.pull_request.head.sha }}"
+      - name: Cloudflare Pages に置く
+        id: deploy
+        if: steps.cfg.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=coresports-preview --branch=pr-${{ github.event.pull_request.number }} --commit-dirty=true
+      - name: PR にURLを書く
+        if: steps.cfg.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+          ALIAS: https://pr-${{ github.event.pull_request.number }}.coresports-preview.pages.dev/
+        run: |
+          body="**テストサイト**（この PR の内容・下書きの記事を含む。検索エンジンには登録しない）
+
+          - 最新: ${ALIAS}
+          - このコミット（${{ github.event.pull_request.head.sha }}）: ${URL}
+
+          確認してからマージしてください。マージすると coresports.jp に公開されます。"
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "$body" --edit-last 2>/dev/null \
+            || gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "$body"

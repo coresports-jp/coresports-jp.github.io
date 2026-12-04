@@ -16,6 +16,7 @@
 | `scripts/add_sport.sh`・`scripts/write_beginner_articles.sh` | 競技の追加（`docs/routines/add-sport.md`）・初心者向けの記事4本（`docs/routines/beginner-articles.md`）を Claude Code で実行。下書きPRまで。Claude Code の中では `/add-sport`・`/beginner-articles`（`.claude/skills/`） |
 | `scripts/run_official_check.sh` | 競技を指定して公式情報チェック（`sports/<slug>/routines/official-check.md`）を Claude Code で実行。下書きPRまで |
 | `docs/submissions.md` | 情報掲載・投稿の受付（Google フォーム）から公開・非公開化までの手順 |
+| `docs/preview.md`・`scripts/mark_preview.py` | PR ごとのテストサイト（Cloudflare Pages）の設定と、ページをテスト用にする処理 |
 | `dist/` | 生成物（git 管理外） |
 
 競技: `lacrosse`（CoreSports ラクロス）、`powerlifting`（CoreSports パワーリフティング）、`padel`（CoreSports パデル）、`orienteering`（CoreSports オリエンテーリング）、`pickleball`（CoreSports ピックルボール）、`molkky`（CoreSports モルック）、`ultimate`（CoreSports アルティメット）、`curling`（CoreSports カーリング）。
@@ -34,6 +35,7 @@ python3 sport.py lacrosse factsheet --suggest
 - `main` はブランチ保護あり：PR 必須、`validate`（`.github/workflows/validate.yml`）の合格が必須、管理者も直接 push 不可。承認の人数は 0（運営者がひとりのため、運営者のマージが承認）。
 - `main` へのマージで `.github/workflows/deploy.yml` が全体をビルド・検証して GitHub Pages に公開。毎日 0:05 JST にも再ビルド（日付表示のため）。Pages の Source は「GitHub Actions」、独自ドメインは Pages の設定で `coresports.jp`。
 - データ・記事・エンジンのどの変更も、作業ブランチ → PR → validate 合格 → マージ。
+- PR を出すと `.github/workflows/preview.yml` が PR の内容（下書きの記事を含む）でテストサイトを Cloudflare Pages に作り、`https://pr-<番号>.coresports-preview.pages.dev/` を PR にコメントする。マージ前にそこで確かめる。全ページに noindex と「テスト用のページ」の帯（`scripts/mark_preview.py`）。設定（Cloudflare の Secrets）は `docs/preview.md`。
 
 ## 全競技に共通のルール
 
