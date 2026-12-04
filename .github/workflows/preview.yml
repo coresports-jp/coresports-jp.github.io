@@ -35,6 +35,14 @@ jobs:
         run: |
           python3 build.py --drafts
           python3 scripts/mark_preview.py --pr "${{ github.event.pull_request.number }}" --sha "${{ github.event.pull_request.head.sha }}"
+      - name: Pages のプロジェクトを用意（初回だけ作る。すでにあれば何もしない）
+        if: steps.cfg.outputs.ok == 'true'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create coresports-preview --production-branch=main
       - name: Cloudflare Pages に置く
         id: deploy
         if: steps.cfg.outputs.ok == 'true'
