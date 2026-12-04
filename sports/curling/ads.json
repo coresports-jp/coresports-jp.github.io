@@ -35,6 +35,11 @@
           "kind": "affiliate",
           "advertiser": "スーパースポーツゼビオ",
           "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"スーパースポーツゼビオ（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435095&wid=001&eno=01&mid=s00000020001001124000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+6OWU9\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "ヴィクトリアサーフ＆スノー",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIHVT+B72HBM+4ABU+O1P4H\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"ヴィクトリアサーフ＆スノー（広告）\" src=\"https://www27.a8.net/svt/bgt?aid=261203465677&wid=001&eno=01&mid=s00000020001004039000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIHVT+B72HBM+4ABU+O1P4H\" alt=\"\">"
         }
       ]
     },
@@ -51,12 +56,17 @@
     "guide-gear": {
       "size": "text",
       "note": "ガイド：チェックリストの下（用品のテキスト広告）",
-      "lead": "体験会に着ていく動きやすいウェアや手袋を探すなら",
+      "lead": "体験会や観戦に着ていく防寒ウェア・手袋を探すなら",
       "items": [
         {
           "kind": "affiliate",
           "advertiser": "スーパースポーツゼビオ",
           "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1KK78Y+4ABU+5YJRM\" rel=\"nofollow sponsored noopener\" target=\"_blank\">【公式】スポーツ用品総合通販ならスーパースポーツゼビオ</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIH37+1KK78Y+4ABU+5YJRM\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "ヴィクトリアサーフ＆スノー",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIHVT+B72HBM+4ABU+NWC82\" rel=\"nofollow sponsored noopener\" target=\"_blank\">ウィンタースポーツ用品ならヴィクトリアサーフアンドスノー</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIHVT+B72HBM+4ABU+NWC82\" alt=\"\">"
         }
       ]
     }
