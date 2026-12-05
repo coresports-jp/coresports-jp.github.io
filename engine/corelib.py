@@ -62,6 +62,31 @@ ASP_HOSTS = {"a8": r"a8\.net", "moshimo": r"moshimo\.com", "valuecommerce": r"va
              "rakuten_affiliate": r"afl\.rakuten\.co\.jp|hb\.afl\.rakuten", "amazon_associates": r"amzn\.to|amazon\.co\.jp/[^\"']*[?&]tag="}
 
 
+
+# A8.net の広告リンク（px.a8.net）に、成果の出どころを A8.net の管理画面で見分けるパラメータを付ける。
+# id1＝URL の第1階層（競技の slug。入口・共通ページは top）、id2＝第2階層（トップは index）、id3＝text / banner。
+# 楽天アフィリエイト（rpx.a8.net。a8mat に 84XAEQ）は対象外。画像の src（バナー・計測用の 1×1）は変えない。
+A8_LINK = re.compile(r'(<a\b[^>]*?\bhref=)(["\'])(https?://px\.a8\.net/[^"\']*)\2([^>]*>)(.*?)</a>', re.S | re.I)
+A8_SKIP = ("84XAEQ",)
+
+
+def a8_value(v):
+    """id1〜id3 の値：半角英数字とハイフンだけ。空なら index。"""
+    return re.sub(r"[^A-Za-z0-9-]", "", v or "") or "index"
+
+
+def a8_params(html_text, id1, id2):
+    """ページの HTML の px.a8.net へのリンクに &id1=…&id2=…&id3=… を付ける（ビルド時に全ページへ）。"""
+    def repl(m):
+        url = m.group(3)
+        if any(s in url for s in A8_SKIP) or "id1=" in url:
+            return m.group(0)
+        kind = "banner" if re.search(r"<img\b", m.group(5), re.I) else "text"
+        url += "&amp;id1=%s&amp;id2=%s&amp;id3=%s" % (a8_value(id1), a8_value(id2), kind)
+        return "%s%s%s%s%s%s</a>" % (m.group(1), m.group(2), url, m.group(2), m.group(4), m.group(5))
+    return A8_LINK.sub(repl, html_text)
+
+
 def og_key(spec):
     """OGP 画像の内容（題名・日付など）の指紋。make_og.py が画像の JPEG コメントに入れ、ビルドが照合する。"""
     raw = json.dumps([spec.get(k, "") for k in ("label", "title", "sub")], ensure_ascii=False)

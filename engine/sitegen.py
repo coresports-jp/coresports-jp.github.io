@@ -125,6 +125,9 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
            .replace("{{sport_switch}}", sport_switch(ctx)).replace("{{nav_links}}", nav_html).replace("{{tab_links}}", tab_html).replace("{{footer_links}}", footer_html))
     for k, v in values.items():
         out = out.replace("{{%s}}" % k, v)
+    # A8.net の広告リンクに出どころのパラメータ（id1＝競技、id2＝ページの種類、id3＝text / banner）
+    parts = Path(out_path).parts
+    out = L.a8_params(out, L.SPORT_SLUG, parts[0] if len(parts) > 1 else Path(out_path).stem)
     target = DIST / out_path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(out, encoding="utf-8")

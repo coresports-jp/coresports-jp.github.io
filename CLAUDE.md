@@ -12,7 +12,7 @@
 | `portal/` | 入口ページと全競技共通のページ（運営者情報・編集方針・広告掲載ポリシー・プライバシーポリシー・免責事項・お問い合わせ・情報掲載について）と、全競技の大会・イベント（`/events/`）・記事（`/articles/`）の一覧。`site.json` に運営者情報・フォームURL・計測タグ・競技の一覧（ヘッダーの競技切り替えにも使う）。ページ内の `{{block:名前}}` は `build_portal.py` が各競技のデータから作る（今週末・競技カード・新着記事など） |
 | `engine/` | 競技サイトの共通エンジン：`sitegen.py`（生成）、`corelib.py`（データ・記事の読み込み）、`templates/`、`static/`（CSS・JS）、`scripts/`（validate・factsheet・diff_events・fetch_sources・gen_images・make_visuals・import_submissions・roundup・make_og）、`tests/`（投稿のテスト） |
 | `sports/<slug>/` | 競技ごとのデータ・記事・画像・設定・手順書。`<slug>` が公開URLのパスになる。ルールは各フォルダの `CLAUDE.md` |
-| `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーの確認 |
+| `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーと、A8.net の広告リンクの出どころのパラメータの確認。パラメータはビルドが全ページの `px.a8.net` のリンクに付ける（`engine/corelib.py` の `a8_params`。`id1`＝URL の第1階層（入口・共通ページは `top`）、`id2`＝第2階層（トップは `index`）、`id3`＝`text`／`banner`。楽天アフィリエイト（`84XAEQ`）と画像の `src` は対象外）。`ads.json` には A8.net のコードをそのまま入れればよい |
 | `scripts/add_sport.sh`・`scripts/write_beginner_articles.sh` | 競技の追加（`docs/routines/add-sport.md`）・初心者向けの記事4本（`docs/routines/beginner-articles.md`）を Claude Code で実行。下書きPRまで。Claude Code の中では `/add-sport`・`/beginner-articles`（`.claude/skills/`） |
 | `scripts/run_official_check.sh` | 競技を指定して公式情報チェック（`sports/<slug>/routines/official-check.md`）を Claude Code で実行。下書きPRまで |
 | `docs/submissions.md` | 情報掲載・投稿の受付（Google フォーム）から公開・非公開化までの手順 |
