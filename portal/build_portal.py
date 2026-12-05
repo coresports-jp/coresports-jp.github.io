@@ -16,12 +16,17 @@ DIST = ROOT / "dist"
 
 
 
-def asp_hosts():
-    """ASP（アフィリエイト）のドメイン。競技サイトと同じ engine/corelib.py の ASP_HOSTS"""
+def corelib():
+    """競技サイトと共通の engine/corelib.py"""
     import sys
     sys.path.insert(0, str(ROOT / "engine"))
-    import corelib   # noqa: E402
-    return corelib.ASP_HOSTS
+    import corelib as L   # noqa: E402
+    return L
+
+
+def asp_hosts():
+    """ASP（アフィリエイト）のドメイン。競技サイトと同じ engine/corelib.py の ASP_HOSTS"""
+    return corelib().ASP_HOSTS
 
 
 PR_NOTICE = ('<div class="wrap"><p class="pr-notice" role="note"><span class="ad-pr">PR</span>このページには広告（アフィリエイト広告を含む）が表示されます。'
@@ -369,6 +374,8 @@ def main(today=None):
         out_html = out_html.replace("{{root}}", root)
         if "{{" in out_html:
             raise SystemExit("%s: 置き換えられていない {{...}} があります: %s" % (p.name, re.findall(r"\{\{[^}]+\}\}", out_html)))
+        # A8.net の広告リンクに出どころのパラメータ（入口・共通ページは id1=top、id2＝ページ。トップは index）
+        out_html = corelib().a8_params(out_html, "top", slug)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(out_html, encoding="utf-8")
         print("生成: %s" % out.relative_to(ROOT))
