@@ -149,20 +149,18 @@ document.addEventListener("click", function (ev) {
   if (tick()) setInterval(tick, 30000);
 })();
 
-// 共有ボタン（端末の共有機能。なければURLをコピー）
+// 共有：各 SNS へのリンクはビルドで作る（sitegen.py の share_bar）。ここでは「URLをコピー」だけを扱う（計測は data-track で送る）
 (function () {
   "use strict";
-  document.querySelectorAll("[data-share]").forEach(function (btn) {
+  document.querySelectorAll("[data-share-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var data = { title: document.title, url: location.href };
-      track("share_content", { content_type: document.body.getAttribute("data-page") || "" });
-      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(location.href).then(function () {
-          btn.textContent = "URLをコピーしました";
-          setTimeout(function () { btn.textContent = "共有"; }, 2000);
-        });
-      }
+      var url = btn.getAttribute("data-share-copy");
+      var done = function () {
+        btn.textContent = "コピーしました";
+        setTimeout(function () { btn.textContent = "URLをコピー"; }, 2000);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, function () { window.prompt("このURLをコピーしてください", url); }); }
+      else { window.prompt("このURLをコピーしてください", url); }
     });
   });
 })();

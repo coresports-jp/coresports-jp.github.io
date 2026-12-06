@@ -25,6 +25,7 @@ except ImportError:  # pragma: no cover
     raise SystemExit("Pillow が必要です: python3 -m pip install Pillow")
 
 W, H = 1200, 630
+AP = None   # Anton のパス（main で決める）
 INK = (12, 15, 14)
 LIME = (212, 255, 63)
 WHITE = (246, 247, 242)
@@ -34,6 +35,7 @@ FONTS = [
     Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"),
     Path("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc"),
 ]
+ANTON = [Path.home() / "Library/Fonts/Anton-Regular.ttf", Path("/usr/share/fonts/truetype/anton/Anton-Regular.ttf")]   # ロゴの英字（サイトと同じ）
 
 
 def font(path, size, weight):
@@ -87,12 +89,18 @@ def render(spec, bg, site, fp):
     img = bg.copy()
     d = ImageDraw.Draw(img)
     x = 72
-    brand = font(fp, 40, 800)
-    d.text((x, 60), "CoreSports", font=brand, fill=WHITE)
+    # ロゴ：サイトのヘッダーと同じ Anton の「CoreSports.」＋「コアスポ」＋競技名
+    brand = ImageFont.truetype(str(AP), 46)
+    d.text((x, 56), "CoreSports", font=brand, fill=WHITE)
     bw = d.textlength("CoreSports", font=brand)
-    d.text((x + bw + 2, 60), ".", font=brand, fill=LIME)
+    d.text((x + bw, 56), ".", font=brand, fill=LIME)
+    bw += d.textlength(".", font=brand)
+    top = d.textbbox((0, 0), "C", font=brand)[1]
+    ja_f = font(fp, 17, 900)
+    d.text((x + bw + 10, 56 + top), "コアスポ", font=ja_f, fill=LIME)
+    bw += 10 + d.textlength("コアスポ", font=ja_f)
     chip_f = font(fp, 24, 700)
-    cx = x + bw + 30
+    cx = x + bw + 18
     cw = d.textlength(site["sport_name"], font=chip_f)
     d.rounded_rectangle((cx, 66, cx + cw + 28, 106), radius=8, fill=LIME)
     d.text((cx + 14, 70), site["sport_name"], font=chip_f, fill=INK)
@@ -126,6 +134,10 @@ def main(argv=None):
     fp = Path(args.font) if args.font else next((p for p in FONTS if p.exists()), None)
     if not fp or not fp.exists():
         raise SystemExit("日本語フォントが見つかりません。--font で指定してください")
+    global AP
+    AP = next((p for p in ANTON if p.exists()), None)
+    if not AP:
+        raise SystemExit("ロゴのフォント Anton（Anton-Regular.ttf）が見つかりません。Google Fonts から入れてください: %s" % ANTON[0])
     specs = json.loads(specs_path.read_text(encoding="utf-8"))
     site = L.load_site()
     bg = background(L.ROOT / site.get("hero_image", "static/img/hero.jpg"))
