@@ -13,7 +13,7 @@
   "contact_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSe1ICejwpXGVJLk42xl4i4RLoFBT46pvOEQVNrM1go2awv5Og/viewform",
   "contact_form_service": "Google フォーム",
   "submit_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfr5jnQ1I70e35RWeRkjilE-mLlGidt5x8W5TAXMDlLhEiN7Q/viewform",
-  "comment_form": {"_comment": "記事へのコメントの送信先（専用の Google フォーム）。action が空のあいだは記事にコメント欄を出さない（承認済みのコメントがあれば表示だけする）。値は python3 scripts/comment_form_entries.py <フォームのURL> で調べる。", "action": "", "entries": {}, "consent_value": ""},
+  "comment_form": {"_comment": "記事へのコメントの送信先（専用の Google フォーム）。action が空のあいだは記事にコメント欄を出さない（承認済みのコメントがあれば表示だけする）。値は python3 scripts/comment_form_entries.py <フォームのURL> で調べる。", "action": "https://docs.google.com/forms/d/e/1FAIpQLSegSf3DqfyGuvVoeIYoW_SbuQl3wTiY4lM6qyWVyI0gPg0o8A/formResponse", "entries": {"article": "entry.1299691307", "body": "entry.1210194260", "name": "entry.2123708551", "consent": "entry.1271301025"}, "consent_value": "同意する"},
   "sports": [
     {
       "name": "ラクロス",

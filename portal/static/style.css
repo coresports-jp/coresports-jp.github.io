@@ -7,6 +7,7 @@ a{color:inherit}
 header{padding:28px 0}
 .logo{font-family:var(--display);font-size:26px;text-decoration:none;letter-spacing:.01em}
 .logo i{color:var(--lime);font-style:normal}
+.logo-ja{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--lime);margin-left:8px;vertical-align:7px}
 .hero{padding:40px 0 64px}
 .eyebrow{font-family:var(--display);font-size:13px;letter-spacing:.16em;color:var(--lime);margin:0 0 12px}
 .wordmark{font-family:var(--display);font-size:clamp(48px,17vw,240px);line-height:.85;margin:0 0 28px;white-space:nowrap}

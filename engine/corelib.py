@@ -90,8 +90,8 @@ def a8_params(html_text, id1, id2):
 def og_key(spec):
     """OGP 画像の内容（題名・日付など）の指紋。make_og.py が画像の JPEG コメントに入れ、ビルドが照合する。"""
     raw = json.dumps([spec.get(k, "") for k in ("label", "title", "sub")], ensure_ascii=False)
-    # og2: 画像の中の「AI生成イメージ」の表記をやめた版（それより前の画像は使わない）
-    return "coresports-og2:" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+    # og2: 画像の中の「AI生成イメージ」の表記をやめた版。og3: ロゴを Anton と「コアスポ」にした版（それより前の画像は使わない）
+    return "coresports-og3:" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def og_stamp(path):

@@ -334,6 +334,8 @@ def main(today=None):
     today_date = dt.date.fromisoformat(today) if today else dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     DIST.mkdir(exist_ok=True)
     shutil.copytree(SRC / "static", DIST / "static", dirs_exist_ok=True)
+    if (SRC / "static" / "favicon.ico").exists():   # ブラウザが既定で見に行く /favicon.ico（scripts/make_brand_assets.py が作る）
+        shutil.copy(SRC / "static" / "favicon.ico", DIST / "favicon.ico")
     asset_v = hashlib.sha1((SRC / "static" / "style.css").read_bytes()).hexdigest()[:8]
     ads = load_ads(site)
     pages = sorted((SRC / "pages").glob("*.html"))

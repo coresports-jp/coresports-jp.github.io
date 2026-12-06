@@ -18,6 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap">
+<link rel="icon" href="{{root}}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{root}}static/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{root}}static/apple-touch-icon.png">
 <link rel="stylesheet" href="{{root}}static/style.css?v={{asset_v}}">
 <script src="{{root}}static/portal.js?v={{asset_js}}" defer></script>
 {{tracking_tags}}
@@ -25,7 +28,7 @@
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="{{root}}" aria-label="{{brand}} トップ">{{brand}}<i>.</i></a>
+  <a class="logo" href="{{root}}" aria-label="{{brand}}（コアスポ）トップ">{{brand}}<i>.</i><span class="logo-ja">コアスポ</span></a>
   <nav aria-label="メインメニュー">
     <details class="sport-switch"><summary>競技<span class="visually-hidden">を選ぶ</span></summary><ul>{{sport_menu}}</ul></details>
     <a href="{{root}}events/"{{nav_events}}>大会・イベント</a><a href="{{root}}articles/"{{nav_articles}}>記事</a><a class="nav-join" href="{{root}}submit/"{{nav_submit}}>情報掲載</a>

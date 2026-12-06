@@ -36,6 +36,7 @@ h3{font-size:18px}
   box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .logo{color:#fff;text-decoration:none;font-family:var(--display);font-size:24px;letter-spacing:.01em;white-space:nowrap}
 .logo i{color:var(--lime);font-style:normal}
+.logo-ja{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--lime);margin-left:7px;vertical-align:6px}
 .logo:hover{color:#fff}
 .logo-sport{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:900;letter-spacing:.04em;color:var(--lime-ink);background:var(--lime);border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:5px}
 .site-header nav{display:flex;gap:2px;margin:0 auto;overflow-x:auto}
@@ -699,3 +700,16 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .cf-status.is-ok{color:#1f7a3d}
 .cf-status.is-error{color:#b42318}
 @media (max-width:560px){.cf-row{justify-content:stretch}.cf-row input[name=name]{flex:1 1 100%}.cf-row .btn{flex:1 1 100%}}
+
+/* 共有（主要な SNS へのリンク） */
+.share-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}
+.share-label{font-size:13px;font-weight:900;color:var(--muted);margin-right:2px}
+.share-btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;font:inherit;font-size:13px;font-weight:900;text-decoration:none;cursor:pointer;color:#fff;background:var(--ink)}
+.share-btn:hover{opacity:.85;color:#fff}
+.share-facebook{background:#1877f2}
+.share-line{background:#06c755}
+.share-threads{background:#000}
+.share-bluesky{background:#1185fe}
+.share-hatena{background:#00a4de}
+.share-copy{background:transparent;color:var(--ink);border-color:var(--line)}
+.share-copy:hover{color:var(--ink);border-color:var(--ink)}

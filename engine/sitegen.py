@@ -93,6 +93,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     site = ctx["site"]
     canonical = ""
     url = abs_url(ctx, str(out_path).replace("index.html", ""))
+    content = content.replace("SHAREBAR", share_bar(url, title))
     if site.get("base_url") and kind != "404":
         canonical = '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (e(url), e(url))
     img = image or site.get("hero_image", "static/img/hero.jpg")
@@ -652,6 +653,28 @@ COMMENT_FORM_KEYS = ("article", "body", "name", "consent")
 FORM_ACTION_RE = re.compile(r"^https://docs\.google\.com/forms/d/e/[A-Za-z0-9_-]+/formResponse$")
 
 
+SHARE_TAGS = ("coresports", "コアスポ")   # 共有の文章に付けるハッシュタグ（X・Threads・Bluesky。Facebook・LINE・はてブは URL だけ）
+
+
+def share_bar(url, title):
+    """主要な SNS で共有するリンク。リンクを押したときだけ各サービスを開く（ページを開いただけでは外部に送らない）。"""
+    from urllib.parse import quote
+    tags = " ".join("#" + t for t in SHARE_TAGS)
+    text = "%s %s" % (title, tags)
+    links = [
+        ("x", "X", "https://x.com/intent/post?text=%s&url=%s&hashtags=%s" % (quote(title), quote(url, safe=""), quote(",".join(SHARE_TAGS)))),
+        ("facebook", "Facebook", "https://www.facebook.com/sharer/sharer.php?u=%s" % quote(url, safe="")),
+        ("line", "LINE", "https://social-plugins.line.me/lineit/share?url=%s" % quote(url, safe="")),
+        ("threads", "Threads", "https://www.threads.net/intent/post?text=%s" % quote("%s %s" % (text, url))),
+        ("bluesky", "Bluesky", "https://bsky.app/intent/compose?text=%s" % quote("%s %s" % (text, url))),
+        ("hatena", "はてブ", "https://b.hatena.ne.jp/entry/%s" % re.sub(r"^https://", "s/", url)),
+    ]
+    items = "".join('<a class="share-btn share-%s" href="%s" target="_blank" rel="noopener noreferrer nofollow" data-track="share_content" data-link-type="%s">%s</a>' % (
+        k, e(href), k, label) for k, label, href in links)
+    return ('<div class="share-bar" aria-label="このページを共有"><span class="share-label">共有</span>%s'
+            '<button type="button" class="share-btn share-copy" data-share-copy="%s" data-track="share_content" data-link-type="copy">URLをコピー</button></div>') % (items, e(url))
+
+
 def comment_form_config():
     """記事へのコメントの送信先（portal/site.json の comment_form。専用の Google フォーム）。未設定なら None。"""
     p = Path(os.environ.get("CORESPORTS_PORTAL_SITE") or L.REPO / "portal" / "site.json")   # テストでは差し替える
@@ -736,7 +759,8 @@ def build_community(ctx):
     <div class="prose">%s</div>
     %s
     <aside class="ai-disclosure"><b>読者の投稿です</b><p>投稿者の体験と意見で、{{site_title}} 編集部の見解ではありません。編集部が<a href="{{org_url}}editorial/#submissions">掲載の基準</a>に沿って確認し、掲載しています。内容の修正・削除のご依頼は<a href="{{org_url}}contact/">お問い合わせ</a>から。</p></aside>
-    <div class="actions"><button type="button" class="btn btn-ghost" data-share>共有</button><a class="btn" href="{{org_url}}submit/#report" data-track="click_submit_content">レポートを投稿する</a></div>
+    <div class="actions"><a class="btn" href="{{org_url}}submit/#report" data-track="click_submit_content">レポートを投稿する</a></div>
+    SHAREBAR
     %s
   </div>
 </article>""" % (e(s.get("fields", {}).get("kind", "")), provider_chip("reader"), e(s.get("fields", {}).get("kind", "")), e(s["title"]),
@@ -1459,7 +1483,8 @@ def build_event_pages(ctx):
 </section>
 <section class="wrap section narrow">
   <dl class="detail">{rows}</dl>
-  <div class="actions">{ticket}{official}{cal}<button type="button" class="btn btn-ghost" data-share>共有</button></div>
+  <div class="actions">{ticket}{official}{cal}</div>
+  SHAREBAR
   {next_first}
   {provided}
   {ad}
@@ -1824,7 +1849,7 @@ def build_notes(ctx):
     <p class="lead">%s</p>
     <div class="prose">%s</div>
     %s
-    <div class="actions"><button type="button" class="btn btn-ghost" data-share>共有</button></div>
+    SHAREBAR
     <section class="related"><h2>この記事のデータ</h2><ul class="plain">%s</ul>
     <p class="fine">記事内の日程・会場・時刻・チケット・配信・スコア・順位は大会データ（各大会ページ・順位表）から表示しています。</p></section>
     %s
