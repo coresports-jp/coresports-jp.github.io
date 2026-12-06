@@ -171,6 +171,29 @@ def main():
         b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist4), "--submissions", str(out4), "--today", "2026-12-03"], sport=pd, env_extra=env_site)
         check(b.returncode != 0 and "comment_form" in (b.stdout + b.stderr), "Google フォーム以外の送信先は止める")
 
+        # 応援メッセージ（専用のフォーム。競技とあて先は「ページのURL」から）
+        hcsv, out5, dist5 = tmp / "cheers.csv", tmp / "pd-cheers.json", tmp / "pd-cheers-dist"
+        shutil.copy(FIX.parent / "cheer_responses.csv", hcsv)
+        r = run([str(REPO / "engine/scripts/import_submissions.py"), "--csv", str(hcsv), "--out", str(out5)], sport=pd)
+        d5 = out5.read_text(encoding="utf-8") if out5.exists() else ""
+        check("テスト：大会がんばってください！" in d5 and '"related_event_id": "jpc10-main-amagasaki"' in d5, "承認した応援メッセージを大会あてに取り込む")
+        check("テスト：保留の応援" not in d5 and "テスト：ラクロスの応援" not in d5, "未審査・ほかの競技の応援メッセージは取り込まない")
+        check("テスト：ない大会への応援" not in d5 and "no-such-event" in r.stdout, "ない大会への応援メッセージはエラー")
+        check("テスト：URLが不正な応援" not in d5 and "ページのURLを読めません" in r.stdout, "チーム・大会のページでないURLはエラー")
+        check("テスト：名前のない応援" not in d5, "表示名のない応援メッセージは取り込まない")
+        check("非公開のメモ" not in d5, "審査メモは取り込まない（応援メッセージ）")
+        psite.write_text(json.dumps({"sports": [], "cheer_form": {"action": "https://docs.google.com/forms/d/e/CHEER_FORM/formResponse",
+                         "entries": {"page": "entry.11", "body": "entry.12", "name": "entry.13", "consent": "entry.14"}, "consent_value": "同意する"}}), encoding="utf-8")
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist5), "--submissions", str(out5), "--today", "2026-12-03"], sport=pd, env_extra=env_site)
+        check(b.returncode == 0, "応援メッセージの入力欄を含めて生成できる " + b.stderr[-300:])
+        evp = (dist5 / "events/jpc10-main-amagasaki/index.html").read_text(encoding="utf-8")
+        check("テスト：大会がんばってください！" in evp and 'data-kind="cheer"' in evp and "CHEER_FORM/formResponse" in evp
+              and "https://coresports.jp/padel/events/jpc10-main-amagasaki/" in evp, "大会のページに応援メッセージと入力欄が出る")
+        check("submit/#cheer" not in evp, "入力欄があるときは情報掲載ページへのボタンを出さない")
+        psite.write_text('{"sports": [], "cheer_form": {"action": "https://example.com/formResponse", "entries": {}}}', encoding="utf-8")
+        b = run([str(REPO / "engine/sitegen.py"), "--out", str(dist5), "--submissions", str(out5), "--today", "2026-12-03"], sport=pd, env_extra=env_site)
+        check(b.returncode != 0 and "cheer_form" in (b.stdout + b.stderr), "応援メッセージも Google フォーム以外の送信先は止める")
+
         # リポジトリの中の CSV は読まない
         r = run([str(REPO / "engine/scripts/import_submissions.py"), "--csv", str(FIX), "--out", str(out), "--dry-run"])
         check(r.returncode != 0 and "リポジトリの中" in (r.stdout + r.stderr), "リポジトリの中の CSV は取り込まない")

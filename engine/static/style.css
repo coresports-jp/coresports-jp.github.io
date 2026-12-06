@@ -605,6 +605,7 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .cheer-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--lime);color:var(--lime-ink);border-radius:var(--radius);padding:16px 20px;margin-top:4px}
 .cheer-cta p{margin:0;font-size:14px;font-weight:700;flex:1 1 320px}
 .cheer-cta .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cf-lead{margin:4px 0 10px;font-size:14px;font-weight:700}
 
 /* ルール解説（rules.html） */
 .rules-toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 22px;margin:0 0 8px}
