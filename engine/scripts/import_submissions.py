@@ -9,6 +9,7 @@
 - メールアドレス・投稿者と団体との関係・審査メモは取り込まない（公開する項目だけを書き出す）。
 - 列の名前は docs/submissions.md の表のとおり。取り込んだあとは build・validate をして、PR で公開する。
 - 記事へのコメント（専用のフォーム。列「記事のURL」「コメント」）も同じコマンドで取り込める。競技と記事は「記事のURL」から決める。
+- 応援メッセージ（専用のフォーム。列「ページのURL」「応援メッセージ」）も同じ。競技とあて先のチーム・大会は「ページのURL」から決める。
 """
 import argparse
 import csv
@@ -42,8 +43,9 @@ FIELD_COLUMNS = {
     "comment": {},
 }
 # 本文の列。フォームで種類ごとに文字数の上限を変えるため、応援メッセージ・自己ベストは専用の質問でもよい（どちらか空でないほうを使う）
-BODY_COLUMNS = {"cheer": ["応援メッセージ（200文字以内）", "本文"], "personal_best": ["ひとこと（200文字以内）", "本文"], "comment": ["コメント"]}
+BODY_COLUMNS = {"cheer": ["応援メッセージ（200文字以内）", "応援メッセージ", "本文"], "personal_best": ["ひとこと（200文字以内）", "本文"], "comment": ["コメント"]}
 SHORT_TYPES = ("cheer", "personal_best")   # 題名なし・本文は200字まで
+PAGE_URL_RE = re.compile(r"^https://[^/]+/([a-z][a-z0-9-]*)/(teams|events)/([A-Za-z0-9][A-Za-z0-9_-]*)/?(?:[?#].*)?$")
 ARTICLE_URL_RE = re.compile(r"^https://[^/]+/([a-z][a-z0-9-]*)/notes/([a-z0-9][a-z0-9-]*)/?(?:[?#].*)?$")
 PRIVATE_COLUMNS = {"メールアドレス", "投稿者と団体との関係", "審査メモ"}   # 読み込まない
 LIMITS = {"title": 80, "body": 3000, "author_display_name": 30}
@@ -97,6 +99,17 @@ def is_comment_row(row):
     return "コメント" in row and not clean(row.get("投稿の種類"))
 
 
+def is_cheer_row(row):
+    """応援メッセージのフォームの行（「投稿の種類」の列がなく「ページのURL」の列がある）。"""
+    return "ページのURL" in row and not clean(row.get("投稿の種類"))
+
+
+def cheer_target(row):
+    """「ページのURL」から（競技のslug, "teams"/"events", ID）。読めなければ (None, None, None)。"""
+    m = PAGE_URL_RE.match(clean(row.get("ページのURL")))
+    return m.groups() if m else (None, None, None)
+
+
 def comment_target(row):
     """「記事のURL」から（競技のslug, 記事のslug）。読めなければ (None, None)。"""
     m = ARTICLE_URL_RE.match(clean(row.get("記事のURL")))
@@ -104,7 +117,7 @@ def comment_target(row):
 
 
 def row_to_submission(row, existing):
-    t = "comment" if is_comment_row(row) else TYPE_BY_LABEL.get(clean(row.get("投稿の種類")))
+    t = "comment" if is_comment_row(row) else "cheer" if is_cheer_row(row) else TYPE_BY_LABEL.get(clean(row.get("投稿の種類")))
     if not t:
         raise ValueError("投稿の種類が不明です: %r" % row.get("投稿の種類"))
     ts = parse_ts(row["タイムスタンプ"])
@@ -123,6 +136,9 @@ def row_to_submission(row, existing):
          "moderation_status": "published",
          "submitted_at": ts.date().isoformat(), "reviewed_at": reviewed,
          "published_at": old.get("published_at") or reviewed, "updated_at": reviewed}
+    if is_cheer_row(row):
+        _, kind, target = cheer_target(row)
+        s["related_team_id" if kind == "teams" else "related_event_id"] = target
     fields = {}
     for col, key in FIELD_COLUMNS[t].items():
         raw = row.get(col)
@@ -172,6 +188,14 @@ def main(argv=None):
                 if sport is None:
                     if clean(row.get("審査")) == "承認":   # 未審査・却下の行の不正なURLは報告しない
                         errors.append("%d行目: 記事のURLを読めません（https://coresports.jp/<競技>/notes/<記事>/ の形）: %r" % (i, row.get("記事のURL")))
+                    continue
+                if sport != L.SPORT_SLUG:
+                    continue
+            elif is_cheer_row(row):
+                sport, _, _ = cheer_target(row)
+                if sport is None:
+                    if clean(row.get("審査")) == "承認":
+                        errors.append("%d行目: ページのURLを読めません（https://coresports.jp/<競技>/teams/<ID>/ か /events/<ID>/ の形）: %r" % (i, row.get("ページのURL")))
                     continue
                 if sport != L.SPORT_SLUG:
                     continue

@@ -635,21 +635,29 @@ def reports_section(reports, ctx, heading="観戦・参加レポート"):
         e(heading), "".join(report_card(s, ctx) for s in reports))
 
 
-def cheer_section(msgs, ctx, target):
-    """応援メッセージ（読者の投稿 type: cheer）。編集部が承認したものだけを表示し、投稿の入口（情報掲載ページ）を案内する。"""
+def cheer_section(msgs, ctx, target, path):
+    """応援メッセージ（読者の投稿 type: cheer）。編集部が承認したものだけを表示する。
+    送信はページの入力欄から専用の Google フォームへ（portal/site.json の cheer_form。送信ボタンを押したときだけ）。未設定なら情報掲載ページへ案内する。"""
     items = "".join('<li class="cheer-msg"><p>%s</p><small>%s ・ <time datetime="%s">%s</time></small></li>' % (
-        e(m["body"]), e(m["author_display_name"]), m["published_at"], e(L.fmt_date(m["published_at"], with_year=False))) for m in msgs[:12])
+        ue(m["body"]), ue(m["author_display_name"]), m["published_at"], e(L.fmt_date(m["published_at"], with_year=False))) for m in msgs[:12])
     lst = ('<ul class="cheer-list">%s</ul>' % items) if items else '<p class="empty">まだ応援メッセージはありません。最初のメッセージを送ってみませんか。</p>'
+    cf = ctx.get("cheer_form")
+    if cf:
+        lead = '<p class="cf-lead">%sへの応援メッセージを募集しています（%d字まで）。表示名はニックネームで構いません。</p>' % (e(target), L.CHEER_MAX)
+        box = lead + inline_form(cf, CHEER_FORM_KEYS, "cheer", abs_url(ctx, path), L.CHEER_MAX, "応援メッセージを入力する", "応援メッセージを送る", name_required=True)
+    else:
+        box = """<div class="cheer-cta"><p>%sへの応援メッセージを募集しています（%d字まで。表示名はニックネームで構いません）。編集部が内容を確認してから掲載します。</p>
+  <a class="btn" href="{{org_url}}submit/#cheer" data-track="click_submit_content">応援メッセージを送る</a></div>""" % (e(target), L.CHEER_MAX)
     return """<section class="related cheer" id="cheer">
   <h2>応援メッセージ %s</h2>
   %s
-  <div class="cheer-cta"><p>%sへの応援メッセージを募集しています（%d字まで。表示名はニックネームで構いません）。編集部が内容を確認してから掲載します。</p>
-  <a class="btn" href="{{org_url}}submit/#cheer" data-track="click_submit_content">応援メッセージを送る</a></div>
-  <p class="fine">応援メッセージは読者の投稿で、{{site_title}} 編集部の見解ではありません。選手個人の名前や、誹謗中傷にあたる内容は掲載しません。</p>
-</section>""" % (provider_chip("reader"), lst, e(target), L.CHEER_MAX)
+  %s
+  <p class="fine">応援メッセージは読者の投稿で、{{site_title}} 編集部の見解ではありません。選手個人の名前や、誹謗中傷にあたる内容は掲載しません。編集部が内容を確認してから掲載するため、すぐには表示されません。%s</p>
+</section>""" % (provider_chip("reader"), lst, box, "送信ボタンを押すと、入力した内容が Google フォーム（Google LLC）に送られます。" if cf else "")
 
 
 COMMENT_FORM_KEYS = ("article", "body", "name", "consent")
+CHEER_FORM_KEYS = ("page", "body", "name", "consent")
 FORM_ACTION_RE = re.compile(r"^https://docs\.google\.com/forms/d/e/[A-Za-z0-9_-]+/formResponse$")
 
 
@@ -675,18 +683,50 @@ def share_bar(url, title):
             '<button type="button" class="share-btn share-copy" data-share-copy="%s" data-track="share_content" data-link-type="copy">URLをコピー</button></div>') % (items, e(url))
 
 
-def comment_form_config():
-    """記事へのコメントの送信先（portal/site.json の comment_form。専用の Google フォーム）。未設定なら None。"""
+def form_config(key, keys):
+    """ページから直接送る Google フォームの設定（portal/site.json の comment_form・cheer_form）。未設定なら None。"""
     p = Path(os.environ.get("CORESPORTS_PORTAL_SITE") or L.REPO / "portal" / "site.json")   # テストでは差し替える
-    cf = (L.load_json(p).get("comment_form") or {}) if p.exists() else {}
+    cf = (L.load_json(p).get(key) or {}) if p.exists() else {}
     if not cf.get("action"):
         return None
     ent = cf.get("entries") or {}
-    if not FORM_ACTION_RE.match(cf["action"]) or any(not re.fullmatch(r"entry\.\d+", ent.get(k, "")) for k in COMMENT_FORM_KEYS) or not cf.get("consent_value"):
-        raise SystemExit("portal/site.json の comment_form は action（https://docs.google.com/forms/d/e/…/formResponse）・"
+    if not FORM_ACTION_RE.match(cf["action"]) or any(not re.fullmatch(r"entry\.\d+", ent.get(k, "")) for k in keys) or not cf.get("consent_value"):
+        raise SystemExit("portal/site.json の %s は action（https://docs.google.com/forms/d/e/…/formResponse）・"
                          "entries（%s がそれぞれ entry.数字）・consent_value（同意の選択肢の文言）が必要です。"
-                         "python3 scripts/comment_form_entries.py <フォームのURL> で調べられます" % "・".join(COMMENT_FORM_KEYS))
+                         "python3 scripts/comment_form_entries.py <フォームのURL> で調べられます" % (key, "・".join(keys)))
     return cf
+
+
+def comment_form_config():
+    return form_config("comment_form", COMMENT_FORM_KEYS)
+
+
+def cheer_form_config():
+    return form_config("cheer_form", CHEER_FORM_KEYS)
+
+
+def inline_form(cf, keys, kind, target_url, maxlen, placeholder, button, name_required=False):
+    """入力欄と送信ボタン。送信は site.js が送信ボタンを押したときだけ Google フォームに送る（フォームを埋め込まない）。
+    entries は送る値の役割（target＝ページのURL・body・name・consent）→ フォームの質問の ID。"""
+    ent = {"target": cf["entries"][keys[0]], "body": cf["entries"]["body"], "name": cf["entries"]["name"], "consent": cf["entries"]["consent"]}
+    pre = "cf-%s" % kind
+    name_ph = "表示名（ニックネーム可）" if name_required else "表示名（任意）"
+    return """<form class="comment-form" data-comment-form data-kind="%s" data-action="%s" data-entries="%s" data-consent="%s" data-target-url="%s"%s novalidate>
+    <label class="visually-hidden" for="%s-body">%s</label>
+    <textarea id="%s-body" name="body" maxlength="%d" rows="4" required placeholder="%s（%d字まで）"></textarea>
+    <p class="cf-note">※<a href="{{org_url}}submit/#rules">投稿のガイドライン</a>をお読みのうえ、誹謗中傷や名誉毀損、他の人に不快感を与える投稿をしないようご注意ください。個人の連絡先は書かないでください。</p>
+    <label class="cf-consent"><input type="checkbox" name="consent" required> <span><a href="{{org_url}}privacy/">プライバシーポリシー</a>に同意し、編集部の確認後に掲載されることを了承します</span></label>
+    <div class="cf-row">
+      <span class="cf-count" aria-live="polite"><span data-cf-count>0</span> / %d</span>
+      <label class="visually-hidden" for="%s-name">%s</label>
+      <input id="%s-name" name="name" maxlength="30" autocomplete="nickname" placeholder="%s"%s>
+      <div class="cf-hp" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn">%s</button>
+    </div>
+    <p class="cf-status" role="status" aria-live="polite" data-cf-status></p>
+  </form>""" % (kind, e(cf["action"]), e(json.dumps(ent)), e(cf["consent_value"]), e(target_url),
+               " data-name-required" if name_required else "", pre, e(placeholder), pre, maxlen, e(placeholder), maxlen, maxlen,
+               pre, name_ph, pre, name_ph, " required" if name_required else "", e(button))
 
 
 def comment_section(ctx, a):
@@ -698,23 +738,8 @@ def comment_section(ctx, a):
     items = "".join('<li class="comment"><p>%s</p><small>%s ・ <time datetime="%s">%s</time></small></li>' % (
         ue(m["body"]), ue(m.get("author_display_name") or L.COMMENT_ANON), m["published_at"], e(L.fmt_date(m["published_at"]))) for m in reversed(msgs))
     lst = ('<ol class="comment-list">%s</ol>' % items) if items else ""
-    form = ""
-    if cf:
-        form = """<form class="comment-form" data-comment-form data-action="%s" data-entries="%s" data-consent="%s" data-article-url="%s" novalidate>
-    <label class="visually-hidden" for="cf-body">コメント</label>
-    <textarea id="cf-body" name="body" maxlength="%d" rows="4" required placeholder="コメントを入力する（%d字まで）"></textarea>
-    <p class="cf-note">※<a href="{{org_url}}submit/#rules">投稿のガイドライン</a>をお読みのうえ、誹謗中傷や名誉毀損、他の人に不快感を与える投稿をしないようご注意ください。個人の連絡先は書かないでください。</p>
-    <label class="cf-consent"><input type="checkbox" name="consent" required> <span><a href="{{org_url}}privacy/">プライバシーポリシー</a>に同意し、編集部の確認後に掲載されることを了承します</span></label>
-    <div class="cf-row">
-      <span class="cf-count" aria-live="polite"><span data-cf-count>0</span> / %d</span>
-      <label class="visually-hidden" for="cf-name">表示名（任意）</label>
-      <input id="cf-name" name="name" maxlength="30" autocomplete="nickname" placeholder="表示名（任意）">
-      <div class="cf-hp" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button type="submit" class="btn">コメントを送る</button>
-    </div>
-    <p class="cf-status" role="status" aria-live="polite" data-cf-status></p>
-  </form>""" % (e(cf["action"]), e(json.dumps({k: cf["entries"][k] for k in COMMENT_FORM_KEYS})), e(cf["consent_value"]),
-               e(abs_url(ctx, "notes/%s/" % a["slug"])), L.COMMENT_MAX, L.COMMENT_MAX, L.COMMENT_MAX)
+    form = inline_form(cf, COMMENT_FORM_KEYS, "comment", abs_url(ctx, "notes/%s/" % a["slug"]), L.COMMENT_MAX,
+                       "コメントを入力する", "コメントを送る") if cf else ""
     return """<section class="related comments" id="comments">
   <h2>この記事へのコメント %s</h2>
   %s
@@ -1458,7 +1483,7 @@ def build_event_pages(ctx):
         rel_ev = related_events(ev, ctx)
         rep_html = reports_section(subs_of(ctx, "report", related_event_id=ev["id"]), ctx)
         if ev["status"] != "cancelled":
-            rep_html += cheer_section(subs_of(ctx, "cheer", related_event_id=ev["id"]), ctx, "この大会")
+            rep_html += cheer_section(subs_of(ctx, "cheer", related_event_id=ev["id"]), ctx, "この大会", "events/%s/" % ev["id"])
         provided_html = ('<section class="provided"><h2 class="group-h">主催者からの案内 %s</h2><div class="prose">%s</div><p class="fine">主催者から提供いただいた情報です（掲載日 %s）。編集部が主催者の公式案内で確認できた範囲で掲載しています。</p></section>' % (
             provider_chip("organizer"), paras(sub["body"]), e(sub["published_at"]))) if sub else ""
         next_html = ('<section class="related"><h2>%s</h2><ul class="mini-fixtures">%s</ul><p><a class="pill-link" href="{{root}}calendar/">%sを見る</a></p></section>' % (
@@ -1647,7 +1672,7 @@ def build_teams(ctx):
             (DIST / "teams" / t["id"] / "team.ics").write_bytes(team_ics(t, games, ctx).encode("utf-8"))
         content = content.replace('<p class="fine">成績は', tcal + '\n  <p class="fine">成績は', 1)
         team_reports = recruit_section(active_recruits(ctx, related_team_id=t["id"]), ctx) + team_reports
-        team_reports += cheer_section(subs_of(ctx, "cheer", related_team_id=t["id"]), ctx, t["name"])
+        team_reports += cheer_section(subs_of(ctx, "cheer", related_team_id=t["id"]), ctx, t["name"], "teams/%s/" % t["id"])
         content = content.replace('<p class="fine contrib">チーム関係者の方へ', team_reports + '\n  <p class="fine contrib">チーム関係者の方へ', 1)
         page("teams/%s/index.html" % t["id"], "%s｜チーム｜%s" % (t["name"], ctx["site"]["title"]), content, ctx,
              description=C(ctx, "team_description") % (t["name"], t["kind"]), kind="team", nav="teams",
@@ -2173,7 +2198,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
            "teams": data.get("teams", []), "teams_by_id": {t["id"]: t for t in data.get("teams", [])},
            "leagues": data.get("leagues", []), "leagues_by_id": {g["id"]: g for g in data.get("leagues", [])},
            "ads": L.load_json(ROOT / "ads.json"), "ads_preview": ads_preview,
-           "copy": L.load_json(ROOT / "copy.json"), "submissions": subs, "comment_form": comment_form_config(),
+           "copy": L.load_json(ROOT / "copy.json"), "submissions": subs, "comment_form": comment_form_config(), "cheer_form": cheer_form_config(),
            "today": today or L.today_jst(), "pages": []}
     if DIST.exists():
         shutil.rmtree(DIST)
