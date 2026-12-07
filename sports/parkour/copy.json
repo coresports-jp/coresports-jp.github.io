@@ -1,0 +1,115 @@
+{
+  "title_strip": [],
+  "round_label": "種目",
+  "venue_illust": "",
+  "wordmark_size": "clamp(40px,11vw,170px)",
+  "hero_coord": "MOVE WITH CARE",
+  "nav_cta": "はじめてのガイド",
+  "nav_cta_href": "guide/",
+  "title_with_round": false,
+  "hero_html": "<h1>教室で、安全に、<br>はじめよう。</h1>\n        <p class=\"intro\">走る・跳ぶ・登るといった動きで、障害物を越えていくパルクール。教室・練習場所の探し方、安全とマナー、競技（スピード・フリースタイル）のしくみを、公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}guide/\">はじめてのガイド</a><a class=\"secondary\" href=\"{{root}}rules/\">競技のしくみ</a></div>",
+  "statement_html": "自分の力量を知って、段階を踏む。<span>はじめの一歩は、指導者のいる場所から。</span>",
+  "home_guide_heading_html": "はじめてのパルクール<span>探す・体験する・安全に続ける</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "教室を探す",
+      "指導者のいる場所から",
+      "guide/#step-1"
+    ],
+    [
+      "guide-check.svg",
+      "体験の準備",
+      "持ち物と確認",
+      "guide/#step-2"
+    ],
+    [
+      "guide-safe.svg",
+      "安全を知る",
+      "段階的な練習と管理",
+      "guide/#step-3"
+    ],
+    [
+      "guide-manner.svg",
+      "場所のマナー",
+      "許可と規則を守る",
+      "guide/#step-4"
+    ]
+  ],
+  "calendar_lead": "日本体操協会パルクール委員会などの公式ページで確かめられた大会・イベントを、開催日順に掲載します。日付は日本時間です。延期・中止・日程未確認は一覧にラベルで表示します。",
+  "calendar_fine_html": "日程は変わることがあります。出かける前に、公式の案内で最新の情報を確認してください。<a href=\"https://www.japanparkourcommission.jp/event/\" rel=\"noopener\" target=\"_blank\">日本体操協会パルクール委員会 イベント</a>",
+  "calendar_description": "パルクールの日本選手権・国際大会などの日程と公式の案内。",
+  "venues_title": "教室・練習場所",
+  "venue_word": "施設",
+  "venues_lead": "パルクールの教室・練習施設のうち、施設の公式サイトで内容を確認できたものを掲載します。料金・営業時間・クラスの内容は、各施設の公式サイトで確認してください。",
+  "venues_description": "パルクールの教室・練習施設の一覧（所在地・公式サイト）。",
+  "venue_description": "%s（%s）のパルクール施設。公式サイトと開催される大会。",
+  "venue_no_events": "この施設で開かれる大会は、いま掲載していません。施設の公式サイトでクラスやイベントの案内を確認できます。",
+  "notes_description": "パルクールの教室・安全・競技のしくみのまとめ。",
+  "guide_title": "はじめてのパルクール",
+  "guide_description": "パルクールの教室の探し方、体験の準備、安全、場所のマナーを、公式の案内をもとに紹介します。",
+  "results_links_note": "選手個人の結果・ランキングは公式発表でご確認ください。",
+  "nav": [
+    "calendar",
+    "notes",
+    "tools",
+    "guide",
+    "rules"
+  ],
+  "tabbar": [
+    "home",
+    "calendar",
+    "notes",
+    "guide"
+  ],
+  "nav_labels": {
+    "calendar": "大会・イベント"
+  },
+  "tab_labels": {
+    "calendar": "大会",
+    "guide": "ガイド"
+  },
+  "venue_directory": true,
+  "site_purpose": "パルクールをはじめたい人・続けたい人",
+  "notes_lead": "教室・安全・競技のまとめ。どの記事も、公式発表から確認した情報をもとに書いています。",
+  "event_venue_label": "開催地",
+  "event_region_label": "都道府県",
+  "event_title_suffix": "",
+  "event_entry": "参加資格・申込・日程は、公式の案内で確認してください。",
+  "event_official_button": "公式の案内",
+  "event_fine": "日程・開催地・主催は、公式ページで確認できた内容だけを掲載しています。最新情報は公式の案内を確認してください。",
+  "event_description_tail": "日程、開催地、公式の案内。",
+  "list_venue_word": "開催地",
+  "home_sections": [
+    "upcoming",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_upcoming_heading_html": "大会・イベント<span>日本時間で自動更新</span>",
+  "home_upcoming_link": "すべての大会",
+  "portal_pitch": "教室・練習場所の探し方、安全とマナー、スピードとフリースタイルの競技のしくみ。",
+  "portal_theme": "安全に、動きを磨く",
+  "join_heading": "教室・施設・大会の情報を掲載しませんか",
+  "join_text": "教室・練習施設の紹介や、体験会・大会の案内など、運営者・主催者からの情報をお待ちしています。料金・営業時間は公式サイトで確認できる内容だけを掲載します。公共の場所での無断の練習を勧める情報は掲載しません。",
+  "tools": [
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "title": "体験・練習の持ち物と安全チェック",
+      "lead": "教室の体験や練習に出かける前に、持ち物と安全面の確認をチェックできます。",
+      "items": [
+        "体験できる教室・施設の公式サイトで、申込方法と対象年齢を確認した",
+        "指導者のいるクラスか、施設の利用ルール（初回の講習など）があるか確認した",
+        "動きやすい服装と、足に合った室内用のシューズ（施設の指定があれば従う）",
+        "飲み物とタオル。体調が悪い日は休む",
+        "ウォーミングアップとクールダウンの時間を見込んだ",
+        "スポーツ保険や個人賠償責任保険への加入を検討した（日本パルクール協会が推奨）",
+        "未成年は保護者の同意が必要か、施設の案内で確認した",
+        "自分の力量を超える技はしない・させないと決めた"
+      ]
+    }
+  ]
+}

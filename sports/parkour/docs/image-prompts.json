@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for an urban sports magazine. Deep charcoal and near-black color palette with warm concrete tones and a single lime-yellow accent. Soft film grain, shallow depth of field, cinematic side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no team names, no brand marks, no jersey numbers. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Not a real stadium, not a real team",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "Low angle view of an indoor parkour gym at dusk, a low concrete-textured vault box and a metal rail in the foreground, padded floor, warm light from high windows, no people"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of dark gray rubberized gym floor with one crisp pale line, absolutely no people, no equipment, no objects, very dark, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "A single pair of worn athletic shoes beside a low padded vault box in a parkour gym, soft afternoon light, no people"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Empty parkour speed course with low obstacles and a bar, padded landing mats, floodlights glowing, anticipation before an event, no people"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "After practice: a water bottle and a towel resting on a low wall in a parkour gym, evening light, no people"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Macro detail of chalk-dusted hands gripping a metal bar, dark background, orange rim light, no face"
+    }
+  },
+  "article_alt": "パデルのコートのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "Padel rackets and balls on the turf after a match, floodlights, empty court",
+    "preview": "Empty padel court with glass walls before a tournament, anticipation",
+    "standings": "Rows of padel courts seen from above in late afternoon light, long shadows",
+    "memo": "Spectator view of a padel court through glass, blurred distant figures",
+    "feature": "Detail of padel equipment, perforated racket and ball, dramatic light"
+  }
+}

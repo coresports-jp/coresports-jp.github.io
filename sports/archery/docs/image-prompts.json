@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for an archery magazine. Deep forest green and near-black color palette with a single lime-yellow accent. Soft film grain, shallow depth of field, cinematic side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no brand marks. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Never depict an arrow or bow aimed at a person; arrows only at targets or resting. Not a real venue",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "Low angle view of a recurve bow resting on a stand beside an empty outdoor archery range at dusk, a round target with colored rings far in the distance, lime-yellow light on the grass"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat top-down texture of dark green short grass, subtle even texture, absolutely no people, no equipment, very dark green, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "A wide empty indoor archery range seen from behind the shooting line, rows of targets in the distance, no people, soft light"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Round archery target with colored rings in soft morning light on an empty outdoor range, anticipation, green-toned"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "After practice: a quiver and a few arrows resting on a bench near a target boss, evening light, no people"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Macro detail of fletched arrows lying on dark wood, orange rim light, dark background"
+    }
+  },
+  "article_alt": "アーチェリーの射場のイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "Quiver and arrows resting on a bench after practice, evening light, no people",
+    "preview": "Empty archery range with round targets before an event, anticipation",
+    "standings": "Rows of archery targets seen from above in late afternoon light, long shadows",
+    "memo": "Wide empty archery range seen from behind the shooting line, no people",
+    "feature": "Detail of arrows and fletching, dramatic light"
+  }
+}

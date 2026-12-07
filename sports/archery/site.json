@@ -1,0 +1,23 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "アーチェリー",
+  "sport_en": "ARCHERY",
+  "title": "CoreSports アーチェリー",
+  "tagline": "体験できる射場と大会のガイド",
+  "description": "アーチェリーの体験・講習の探し方、射場の情報、種目と用具の基礎、全日本アーチェリー連盟の大会日程を、公式発表からまとめる独立系メディア。",
+  "base_url": "https://coresports.jp/archery/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "全日本アーチェリー連盟",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "G-DG9RMLRJLG",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [
+    "ga4"
+  ],
+  "image_credit": "AI生成イメージ"
+}

@@ -44,7 +44,7 @@ def fmt(v):
 def classify(old, new):
     kinds = []
     if new["status"] != old["status"]:
-        kinds.append({"postponed": "延期", "cancelled": "中止", "scheduled": "開催予定に戻る"}[new["status"]])
+        kinds.append({"postponed": "延期", "cancelled": "中止", "scheduled": "開催予定に戻る", "unverified": "日程未確認"}[new["status"]])
     if new["date"] != old["date"]:
         kinds.append("日程変更")
     if (new.get("venue_id"), new.get("venue_detail"), new.get("region")) != \

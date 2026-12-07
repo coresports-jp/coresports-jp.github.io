@@ -1,0 +1,15 @@
+{
+  "sport": "アーチェリー",
+  "categories": [
+    "全日本選手権",
+    "体験会・講習",
+    "一般大会"
+  ],
+  "team_kinds": [],
+  "divisions": [
+    "リカーブ",
+    "コンパウンド",
+    "ベアボウ"
+  ],
+  "standings_columns": []
+}

@@ -252,6 +252,8 @@ def validate_events(data, base=None):
             pending = [g.get("division", "") for g in ev.get("games") or [] if g.get("teams") and "score" not in g]
             if pending:
                 warn("%s: 開催日を過ぎた試合に結果がありません（%s）。公式の結果を確認してください" % (where, "・".join(pending)))
+        if ev.get("status") == "unverified" and not ev.get("status_note"):
+            err("%s: 日程未確認（unverified）の大会は status_note に、何が確認できていないかを書いてください" % where)
         if ev.get("status") == "postponed" and not ev.get("status_note") and not ev.get("original_date"):
             warn("%s: 延期の大会は status_note か original_date の記載を推奨" % where)
     for tid in sorted(set(teams) - used_teams):
@@ -325,8 +327,8 @@ def validate_articles(articles, events_by_id, data=None):
             check_date(where + ".date", a["date"])
         if a.get("status") and a["status"] not in ARTICLE_STATUSES:
             err("%s: status は draft / published: %r" % (where, a["status"]))
-        if not a.get("events") and not a.get("leagues"):
-            err("%s: 前付け events（大会ID）か leagues（リーグID）のどちらかが必要です" % where)
+        if not a.get("events") and not a.get("leagues") and a.get("author") != "editorial":
+            err("%s: 前付け events（大会ID）か leagues（リーグID）のどちらかが必要です（大会のない競技の解説記事は author: editorial なら不要）" % where)
         if a.get("type") not in L.ARTICLE_TYPES:
             err("%s: type は %s のいずれか: %r" % (where, " / ".join(L.ARTICLE_TYPES), a.get("type")))
         if a.get("author") not in ARTICLE_AUTHORS:

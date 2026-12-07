@@ -1,0 +1,132 @@
+{
+  "title_strip": [],
+  "round_label": "種目",
+  "venue_illust": "",
+  "wordmark_size": "clamp(40px,12.5vw,185px)",
+  "hero_coord": "AIM WITH A COACH",
+  "nav_cta": "体験できる射場を探す",
+  "nav_cta_href": "venues/",
+  "title_with_round": true,
+  "hero_html": "<h1>はじめの一射は、<br>指導を受けながら。</h1>\n        <p class=\"intro\">弓で的を狙い、矢の当たった位置で得点を競うアーチェリー。体験できる射場・アーチェリー場、種目と用具の基礎、全日本アーチェリー連盟の大会日程を、公式発表からまとめています。弓具は、講習や体験で指導を受けてから選びます。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}venues/\">射場を探す</a><a class=\"secondary\" href=\"{{root}}calendar/\">大会を探す</a></div>",
+  "statement_html": "狙うのは、的の真ん中。<span>はじめの一射は、指導者と一緒に。</span>",
+  "home_guide_heading_html": "はじめてのアーチェリー<span>探す・体験する・安全に射つ</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "射場を探す",
+      "体験・講習のある施設",
+      "venues/"
+    ],
+    [
+      "guide-check.svg",
+      "指導を受ける",
+      "講習・体験会で基本を",
+      "guide/#step-2"
+    ],
+    [
+      "guide-bow.svg",
+      "種目と用具を知る",
+      "弓の種類と部門",
+      "guide/#step-3"
+    ],
+    [
+      "guide-go.svg",
+      "安全に射つ",
+      "射場のルール",
+      "guide/#step-4"
+    ]
+  ],
+  "calendar_lead": "全日本アーチェリー連盟の大会情報に載っている国内の全国大会を、開催日順に掲載しています。日付は日本時間です。延期・中止は一覧にラベルで表示します。",
+  "calendar_fine_html": "開催要項・参加資格・観戦の可否は大会ごとに違います。出かける前に、各大会ページの公式案内で最新の情報を確認してください。<a href=\"https://www.archery.or.jp/tournament/\" rel=\"noopener\" target=\"_blank\">全日本アーチェリー連盟 大会情報</a>",
+  "calendar_description": "アーチェリーの全国大会の日程、会場、種目・部門、公式案内。",
+  "venues_title": "射場・アーチェリー場",
+  "venue_word": "射場",
+  "venues_lead": "アーチェリーの体験・講習に関わる射場と、大会の会場です。掲載は各施設の公式ページで確認できたことだけです。利用条件・講習の有無・予約・休場の予定は変わるので、必ず各施設の公式ページで最新の情報を確認し、はじめての人は講習や指導者のいる機会に参加してください。",
+  "venues_description": "アーチェリーの体験・講習のある射場と、大会の会場の一覧（地域・施設の特徴）。",
+  "venue_description": "%s（%s）。アーチェリーの射場・大会会場の情報。",
+  "venue_no_events": "この施設で開かれる大会は、いま掲載していません。利用条件・講習・休場の予定は、施設の公式ページで確認してください。",
+  "notes_description": "アーチェリーの始め方、種目と用具、大会の読み方のまとめ。",
+  "guide_title": "はじめてのアーチェリー",
+  "guide_description": "アーチェリーの体験・講習の探し方、持ち物、射場のマナーと安全、種目と用具の概要を紹介します。",
+  "results_links_note": "結果は公式発表でご確認ください。",
+  "nav": [
+    "venues",
+    "calendar",
+    "notes",
+    "tools",
+    "guide",
+    "rules"
+  ],
+  "tabbar": [
+    "home",
+    "venues",
+    "calendar",
+    "notes",
+    "guide"
+  ],
+  "nav_labels": {
+    "venues": "射場・施設",
+    "calendar": "大会"
+  },
+  "tab_labels": {
+    "venues": "射場",
+    "guide": "ガイド",
+    "calendar": "大会"
+  },
+  "venue_directory": true,
+  "site_purpose": "アーチェリーの体験や大会に関心のある人",
+  "notes_lead": "始め方・種目・用具・大会の読み方のまとめ。どの記事も、全日本アーチェリー連盟など公式の情報をもとに書いています。",
+  "event_venue_label": "会場",
+  "event_region_label": "都道府県",
+  "event_title_suffix": "",
+  "event_entry": "参加資格・要項・申込は、大会ページと開催要項で確認してください。一般の観戦の可否も主催者の案内に従ってください。",
+  "event_official_button": "公式の大会ページ",
+  "event_fine": "日程・会場・部門は、全日本アーチェリー連盟の大会ページで確認できた内容だけを掲載しています。最新情報は公式の案内を確認してください。",
+  "event_description_tail": "日程、会場、部門、公式案内。",
+  "list_venue_word": "会場",
+  "home_sections": [
+    "venues",
+    "upcoming",
+    "stories",
+    "community",
+    "statement",
+    "ad",
+    "guide",
+    "join"
+  ],
+  "home_beginner_categories": [
+    "体験会・講習"
+  ],
+  "home_venues_en": "RANGES",
+  "home_venues_heading_html": "体験できる射場を探す<span>施設の公式ページで確認</span>",
+  "home_upcoming_heading_html": "大会カレンダー<span>日本時間で自動更新</span>",
+  "home_upcoming_link": "すべての大会",
+  "portal_pitch": "体験・講習の探し方、射場、種目と用具の基礎、全国大会の日程。はじめの一射は指導を受けながら。",
+  "portal_theme": "狙うのは、的の真ん中",
+  "join_heading": "射場・体験会・クラブの情報を掲載しませんか",
+  "join_text": "体験会・講習会の案内や、射場・クラブの紹介など、施設・主催者・指導者からの情報をお待ちしています。",
+  "tools": [
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "title": "体験・講習の持ち物と確認チェックリスト",
+      "lead": "体験会や講習に出かける前に、確認しておくことをチェックできます。弓具は、多くの場合その場で案内されます。まず施設の案内を確認してください。",
+      "items": [
+        "体験・講習の日時、対象年齢、事前予約の要否（施設の公式ページで確認）",
+        "弓具の貸し出しがあるか、自分で用意するものがあるか（自分で買う前に、まず施設に確認）",
+        "動きやすい服装と、足元を覆う靴（施設の案内に従う）",
+        "袖や装飾が弦にかかりにくい服装（施設の案内に従う）",
+        "指導者・スタッフがつく時間帯か（はじめての人は、指導者のいる時間に）",
+        "休場・利用制限の予定（工事・大会・天候による変更）",
+        "射場のルール（立ち入る場所、矢を取りに行く合図など）を、利用前に聞く"
+      ]
+    },
+    {
+      "id": "compare",
+      "kind": "venue_compare",
+      "title": "射場の比較",
+      "lead": "掲載している射場を、地域・屋内外・体験会で絞り込んで比べられます。内容は施設の公式ページで確認できたことだけです。"
+    }
+  ]
+}

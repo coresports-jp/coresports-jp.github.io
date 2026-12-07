@@ -1,0 +1,23 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "パルクール",
+  "sport_en": "PARKOUR",
+  "title": "CoreSports パルクール",
+  "tagline": "教室・練習場所と競技のガイド",
+  "description": "パルクールの教室・練習場所の探し方、安全とマナー、競技（スピード・フリースタイル）のしくみを、公式発表からまとめる独立系メディア。",
+  "base_url": "https://coresports.jp/parkour/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本体操協会パルクール委員会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "G-DG9RMLRJLG",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [
+    "ga4"
+  ],
+  "image_credit": "AI生成イメージ"
+}

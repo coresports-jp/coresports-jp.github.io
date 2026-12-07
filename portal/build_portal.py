@@ -172,6 +172,8 @@ def event_row(ev, root):
         chips += '<span class="chip chip-beginner">初心者歓迎</span>'
     if ev["status"] == "postponed":
         chips += '<span class="chip chip-warn">延期</span>'
+    elif ev["status"] == "unverified":
+        chips += '<span class="chip chip-warn">日程未確認</span>'
     return ('<li class="ev-row" data-sport="%s"%s><a href="%s%s/events/%s/" data-track="click_related_content" data-sport="%s">'
             '<time datetime="%s"><b>%s%s</b><small>%s</small></time><span class="ev-main"><span class="ev-chips">%s</span>'
             '<span class="ev-title">%s</span><span class="ev-meta">%s ・ %s</span></span></a></li>') % (

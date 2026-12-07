@@ -464,6 +464,8 @@ def status_badges(ev, when):
         out.append('<span class="badge badge-postponed">延期</span>')
     elif ev["status"] == "cancelled":
         out.append('<span class="badge badge-cancelled">中止</span>')
+    elif ev["status"] == "unverified":
+        out.append('<span class="badge badge-unverified">日程未確認</span>')
     label = {"today": "本日開催", "finished": "終了", "upcoming": ""}[when]
     out.append('<span class="badge badge-when" data-when-badge>%s</span>' % label)
     return "".join(out)
@@ -480,6 +482,9 @@ def status_line(ev):
     if ev["status"] == "cancelled":
         msg = "この大会は中止になりました。" + ev.get("status_note", "")
         return '<p class="status-note cancelled">%s</p>' % e(msg)
+    if ev["status"] == "unverified":
+        msg = "この大会の日程・会場は、公式の最新の案内で確認できていません。" + ev.get("status_note", "") + "参加を決める前に、必ず公式の案内を確認してください。"
+        return '<p class="status-note unverified">%s</p>' % e(msg)
     return ""
 
 
@@ -1415,7 +1420,7 @@ def gcal_url(ev, ctx):
 
 def event_ld(ev, ctx, title):
     st = first_start(ev)
-    status = {"scheduled": "EventScheduled", "postponed": "EventPostponed", "cancelled": "EventCancelled"}[ev["status"]]
+    status = {"scheduled": "EventScheduled", "postponed": "EventPostponed", "cancelled": "EventCancelled", "unverified": "EventScheduled"}[ev["status"]]
     out = {"@context": "https://schema.org", "@type": "Event", "name": title,
            "startDate": ("%sT%s:00+09:00" % (ev["date"], st.zfill(5))) if st else ev["date"],
            "eventStatus": "https://schema.org/" + status, "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -1493,7 +1498,7 @@ def build_event_pages(ctx):
             e(C(ctx, "guide_title")), e(C(ctx, "guide_description")), "ガイドを読む")
         done_html = ('<p class="status-note done">この大会は終了しました。%s</p>' % ("結果は下の表と公式発表で確認できます。" if (ev.get("games") or ev.get("results_links")) else "次の大会は下の一覧から探せます。")) \
             if when == "finished" and ev["status"] == "scheduled" else ""
-        cal_btns = "" if when == "finished" else (
+        cal_btns = "" if (when == "finished" or ev["status"] == "unverified") else (
             '<a class="btn btn-ghost" href="event.ics" download data-track="add_to_calendar" data-event="%s" data-link-type="ics">カレンダーに追加（.ics）</a>'
             '<a class="btn btn-ghost" href="%s" rel="noopener" target="_blank" data-track="add_to_calendar" data-event="%s" data-link-type="google">Google カレンダー</a>' % (ev["id"], e(gcal_url(ev, ctx)), ev["id"]))
         history = "".join("<li><time>%s</time> %s</li>" % (e(h["date"]), e(h["change"])) for h in ev.get("history", []))

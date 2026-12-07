@@ -39,7 +39,7 @@ def records_config():
     return SPORT.get("records")
 TEAM_KINDS = SPORT["team_kinds"]
 DIVISIONS = SPORT["divisions"]
-STATUSES = {"scheduled": "開催予定", "postponed": "延期", "cancelled": "中止"}
+STATUSES = {"scheduled": "開催予定", "postponed": "延期", "cancelled": "中止", "unverified": "日程未確認"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHORTCODE_RE = re.compile(r"\{\{(event|date|venue|results):([a-z0-9-]+)\}\}")   # 大会IDを参照
 REF_RE = re.compile(r"\{\{(team|league|standings):([a-z0-9-]+)\}\}")            # チーム・リーグIDを参照
