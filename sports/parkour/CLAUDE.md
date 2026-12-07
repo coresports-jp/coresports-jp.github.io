@@ -7,7 +7,7 @@
 
 ## 情報源
 
-- 国内大会・ルール・ニュース: 日本体操協会パルクール委員会（https://www.japanparkourcommission.jp/ の `event`・`news`・`rules`）。
+- 国内大会・ルール・ニュース: 日本体操協会 パルクール委員会（https://www.japanparkourcommission.jp/ の `event`・`news`・`rules`）。
 - 安全・倫理・用語・普及（パルクールの日など）: 日本パルクール協会（https://parkour.jp/ の `safety-ethics`・`about-parkour`・お知らせ）。
 - 国際: FIG（World Gymnastics）のパルクール（世界ランキング https://www.gymnastics.sport/site/rankings/ranking_pk.php ほか）。
 - 教室・施設: 各施設の公式サイトだけを根拠にする（JPA のお知らせにジムの名前が出ても、公式サイトを確認できるまで載せない）。

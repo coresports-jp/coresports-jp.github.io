@@ -8,10 +8,10 @@ author: editorial
 summary: 日本選手権や国際大会など、競技会のしくみを整理します。種目ごとの採点、国内の大会を運営する団体、大会情報の確かめ方を、公式の案内にそって紹介します。
 ---
 <!-- 出典（編集部の確認用）:
-- 日本体操協会パルクール委員会「RULES」 https://www.japanparkourcommission.jp/rules/ （確認 2026-12-07）: スピード・フリースタイルの内容、Dスコア・Eスコア、6人の審判、ジュニアの制限
-- 日本体操協会パルクール委員会「ABOUT PARKOUR」 https://www.japanparkourcommission.jp/about-parkour/ （確認 2026-12-07）: FIGが2017年に部門化、委員会が国内大会運営・指導者育成・安全基準の普及を実施、世界ランキング・世界選手権が整備
-- 日本体操協会パルクール委員会 イベント https://www.japanparkourcommission.jp/event/ と過去の大会ページ（確認 2026-12-07）: 日本選手権・日本選手権予選・NEXT GEN選考会・FIGパルクール世界選手権（北九州）の例。大会ページに会期・会場・主催・主管・種目・参加資格・年齢区分・スケジュールが載る。年齢区分や参加資格は大会ごとに異なる（選手登録が必要な大会がある）
-- 日本体操協会パルクール委員会 EDUCATION https://www.japanparkourcommission.jp/education/ （確認 2026-12-07）: FIG公認のコーチ資格・審判資格の講習
+- 日本体操協会 パルクール委員会「RULES」 https://www.japanparkourcommission.jp/rules/ （確認 2026-12-07）: スピード・フリースタイルの内容、Dスコア・Eスコア、6人の審判、ジュニアの制限
+- 日本体操協会 パルクール委員会「ABOUT PARKOUR」 https://www.japanparkourcommission.jp/about-parkour/ （確認 2026-12-07）: FIGが2017年に部門化、委員会が国内大会運営・指導者育成・安全基準の普及を実施、世界ランキング・世界選手権が整備
+- 日本体操協会 パルクール委員会 イベント https://www.japanparkourcommission.jp/event/ と過去の大会ページ（確認 2026-12-07）: 日本選手権・日本選手権予選・NEXT GEN選考会・FIGパルクール世界選手権（北九州）の例。大会ページに会期・会場・主催・主管・種目・参加資格・年齢区分・スケジュールが載る。年齢区分や参加資格は大会ごとに異なる（選手登録が必要な大会がある）
+- 日本体操協会 パルクール委員会 EDUCATION https://www.japanparkourcommission.jp/education/ （確認 2026-12-07）: FIG公認のコーチ資格・審判資格の講習
 -->
 ## 国内の大会は、日本体操協会が運営
 

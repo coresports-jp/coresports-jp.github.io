@@ -37,8 +37,8 @@
       "guide/#step-4"
     ]
   ],
-  "calendar_lead": "日本体操協会パルクール委員会などの公式ページで確かめられた大会・イベントを、開催日順に掲載します。日付は日本時間です。延期・中止・日程未確認は一覧にラベルで表示します。",
-  "calendar_fine_html": "日程は変わることがあります。出かける前に、公式の案内で最新の情報を確認してください。<a href=\"https://www.japanparkourcommission.jp/event/\" rel=\"noopener\" target=\"_blank\">日本体操協会パルクール委員会 イベント</a>",
+  "calendar_lead": "日本体操協会 パルクール委員会などの公式ページで確かめられた大会・イベントを、開催日順に掲載します。日付は日本時間です。延期・中止・日程未確認は一覧にラベルで表示します。",
+  "calendar_fine_html": "日程は変わることがあります。出かける前に、公式の案内で最新の情報を確認してください。<a href=\"https://www.japanparkourcommission.jp/event/\" rel=\"noopener\" target=\"_blank\">日本体操協会 パルクール委員会 イベント</a>",
   "calendar_description": "パルクールの日本選手権・国際大会などの日程と公式の案内。",
   "venues_title": "教室・練習場所",
   "venue_word": "施設",

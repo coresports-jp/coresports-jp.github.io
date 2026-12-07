@@ -115,7 +115,7 @@
   "event_description_tail": "日程、開催地、公式の大会掲載ページ。",
   "notes_lead": "はじめ方と大会のまとめ。どの記事も、{{site_title}} が公式発表から確認した情報をもとに書いています。",
   "home_beginner_categories": [
-    "体験会・初心者向け"
+    "体験会・交流イベント"
   ],
   "home_upcoming_heading_html": "大会カレンダー<span>日本時間で自動更新</span>"
 }

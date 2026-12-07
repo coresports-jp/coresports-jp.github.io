@@ -4,49 +4,49 @@
     "greetings-cc2026-shiwasu-yokohama": {
       "name": "Greetings Challenge Cup 2026 師走 in 横浜",
       "official_name": "Greetings Challenge Cup 2026 師走 in 横浜",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=23618"
     },
     "the-squash-open-2026-winter": {
       "name": "THE SQUASH OPEN 2026 WINTER",
       "official_name": "THE SQUASH OPEN 2026 WINTER",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=22736"
     },
     "yokohama-open5": {
       "name": "第5回横浜オープンスカッシュ選手権大会",
       "official_name": "第5回横浜オープンスカッシュ選手権大会",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=24040"
     },
     "shizuoka-open10": {
       "name": "第10回静岡オープンスカッシュ選手権大会",
       "official_name": "第10回静岡オープンスカッシュ選手権大会",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=23903"
     },
     "club-cup-2026": {
       "name": "2026年度 クラブカップ",
       "official_name": "2026年度 クラブカップ",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=24105"
     },
     "aida-championships-2027-winter": {
       "name": "アイダ設計 Championships Greetings Squash 2027 Winter",
       "official_name": "アイダ設計 Championships Greetings Squash 2027 Winter",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=24060"
     },
     "okayama-open26": {
       "name": "第26回岡山オープンスカッシュ選手権",
       "official_name": "第26回岡山オープンスカッシュ選手権",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=24063"
     },
     "greetings-cc2027-sapporo": {
       "name": "Greetings Challenge Cup 2027 in 札幌",
       "official_name": "Greetings Challenge Cup 2027 in 札幌",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=24138"
     }
   },
@@ -158,7 +158,7 @@
     {
       "id": "greetings-cc2026-shiwasu-yokohama",
       "series": "greetings-cc2026-shiwasu-yokohama",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "神奈川",
       "venue_id": "greetings-yokohama",
@@ -171,19 +171,27 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=23618"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：株式会社Greetings）。募集要項とドロー（組み合わせ）が公式に掲載されている。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "団体会員・その他",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は株式会社Greetings（民間事業者）。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     },
     {
       "id": "the-squash-open-2026-winter",
       "series": "the-squash-open-2026-winter",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "福岡",
       "venue_id": "the-squash-kitakyushu",
@@ -196,19 +204,27 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=22736"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：THE SQUASH）。要項とドローが掲載されている。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "団体会員・その他",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催はTHE SQUASH（施設）。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     },
     {
       "id": "yokohama-open5",
       "series": "yokohama-open5",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "神奈川",
       "venue_id": "greetings-yokohama",
@@ -221,19 +237,27 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=24040"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：日本スカッシュ協会神奈川県支部）。募集期間が延長されている。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "JSA支部",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は日本スカッシュ協会神奈川県支部。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     },
     {
       "id": "shizuoka-open10",
       "series": "shizuoka-open10",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "静岡",
       "venue_id": "splash-shizuoka",
@@ -246,19 +270,27 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=23903"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：日本スカッシュ協会静岡県支部）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "JSA支部",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は日本スカッシュ協会静岡県支部。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     },
     {
       "id": "club-cup-2026",
       "series": "club-cup-2026",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "京都",
       "venue_id": "standout-kyoto",
@@ -271,19 +303,27 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=24105"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：日本スカッシュ協会関西支部）。クラブ単位の大会として掲載されている。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "JSA支部",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は日本スカッシュ協会関西支部。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     },
     {
       "id": "aida-championships-2027-winter",
       "series": "aida-championships-2027-winter",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "埼玉",
       "venue_id": "greetings-saitama",
@@ -296,19 +336,27 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=24060"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：株式会社Greetings）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "団体会員・その他",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は株式会社Greetings（民間事業者）。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     },
     {
       "id": "okayama-open26",
       "series": "okayama-open26",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "岡山",
       "venue_id": "kurashiki-muscat",
@@ -321,19 +369,27 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=24063"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：日本スカッシュ協会中国四国支部）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "JSA支部",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は日本スカッシュ協会中国四国支部。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     },
     {
       "id": "greetings-cc2027-sapporo",
       "series": "greetings-cc2027-sapporo",
-      "category": "一般大会",
+      "category": "団体会員主催大会・その他",
       "round": "個人戦",
       "region": "北海道",
       "venue_id": "tbox-sapporo",
@@ -346,14 +402,22 @@
           "url": "https://squash.or.jp/game/other/detail/?pid=24138"
         }
       ],
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：株式会社Greetings）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
       "history": [
         {
           "date": "2026-12-07",
           "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-08",
+          "change": "区分を見直し（一般大会→団体会員主催大会・その他。主催者区分・公認・ランキング対象の補助項目を追加）"
         }
-      ]
+      ],
+      "organizer_type": "団体会員・その他",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は株式会社Greetings（民間事業者）。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
     }
   ]
 }

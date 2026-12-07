@@ -8,7 +8,8 @@
   "base_url": "https://coresports.jp/parkour/",
   "timezone": "Asia/Tokyo",
   "hero_image": "static/img/hero.jpg",
-  "governing_body": "日本体操協会パルクール委員会",
+  "governing_body": "公益財団法人日本体操協会 パルクール委員会",
+  "governing_body_detail": {"display_name": "日本体操協会 パルクール委員会", "legal_name": "公益財団法人日本体操協会", "department": "パルクール委員会", "official_url": "https://www.japanparkourcommission.jp/", "note": "パルクール委員会は日本体操協会の内部の委員会で、独立した法人ではない"},
   "org_url": "https://coresports.jp/",
   "operator": "株式会社オクノテ",
   "tracking": {

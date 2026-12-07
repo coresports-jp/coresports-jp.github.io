@@ -19,7 +19,7 @@
 | `docs/preview.md`・`scripts/mark_preview.py` | PR ごとのテストサイト（Cloudflare Pages）の設定と、ページをテスト用にする処理 |
 | `dist/` | 生成物（git 管理外） |
 
-競技: `lacrosse`（CoreSports ラクロス）、`powerlifting`（CoreSports パワーリフティング）、`padel`（CoreSports パデル）、`orienteering`（CoreSports オリエンテーリング）、`pickleball`（CoreSports ピックルボール）、`molkky`（CoreSports モルック）、`ultimate`（CoreSports アルティメット）、`curling`（CoreSports カーリング）。
+競技: `lacrosse`（CoreSports ラクロス）、`powerlifting`（CoreSports パワーリフティング）、`padel`（CoreSports パデル）、`orienteering`（CoreSports オリエンテーリング）、`pickleball`（CoreSports ピックルボール）、`molkky`（CoreSports モルック）、`ultimate`（CoreSports アルティメット）、`curling`（CoreSports カーリング）、`squash`（CoreSports スカッシュ）、`parkour`（CoreSports パルクール）、`archery`（CoreSports アーチェリー）。スカッシュ・パルクール・アーチェリーは参加型で、広告の枠だけ用意し、提携前のため広告は入れていない。公式の最新の案内で日程が確かめられない大会は `status: "unverified"`（日程未確認。`status_note` 必須。バッジと注意文が出る）。
 
 ## よく使うコマンド
 
