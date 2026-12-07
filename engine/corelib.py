@@ -135,6 +135,14 @@ def load_events(path=EVENTS_FILE):
     return load_json(path)
 
 
+CLASSES_FILE = ROOT / "classes.json"
+
+
+def load_classes():
+    """定期教室・体験会（classes.json）。大会とは別に扱う。ファイルがない競技は空。"""
+    return load_json(CLASSES_FILE).get("classes", []) if CLASSES_FILE.exists() else []
+
+
 def parse_front_matter(text):
     """--- で囲んだ key: value 形式の前付けを読む（依存ライブラリなし）。"""
     if not text.startswith("---\n"):

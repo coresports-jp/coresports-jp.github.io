@@ -9,7 +9,7 @@
   "title_with_round": false,
   "hero_html": "<h1>教室で、安全に、<br>はじめよう。</h1>\n        <p class=\"intro\">走る・跳ぶ・登るといった動きで、障害物を越えていくパルクール。教室・練習場所の探し方、安全とマナー、競技（スピード・フリースタイル）のしくみを、公式発表からまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}guide/\">はじめてのガイド</a><a class=\"secondary\" href=\"{{root}}rules/\">競技のしくみ</a></div>",
   "statement_html": "自分の力量を知って、段階を踏む。<span>はじめの一歩は、指導者のいる場所から。</span>",
-  "home_guide_heading_html": "はじめてのパルクール<span>探す・体験する・安全に続ける</span>",
+  "home_guide_heading_html": "初心者向け教室を探す<span>探す・体験する・安全に続ける</span>",
   "home_guide_link": "ガイドを読む",
   "home_steps": [
     [
@@ -42,7 +42,7 @@
   "calendar_description": "パルクールの日本選手権・国際大会などの日程と公式の案内。",
   "venues_title": "教室・練習場所",
   "venue_word": "施設",
-  "venues_lead": "パルクールの教室・練習施設のうち、施設の公式サイトで内容を確認できたものを掲載します。料金・営業時間・クラスの内容は、各施設の公式サイトで確認してください。",
+  "venues_lead": "パルクールの教室・練習施設のうち、公式の案内で内容を確認できたものを掲載します。「専用施設」「定期教室」「公共施設の教室」を区別しています。料金・開放日時・クラスは変わるため、各公式サイトで確認してください。",
   "venues_description": "パルクールの教室・練習施設の一覧（所在地・公式サイト）。",
   "venue_description": "%s（%s）のパルクール施設。公式サイトと開催される大会。",
   "venue_no_events": "この施設で開かれる大会は、いま掲載していません。施設の公式サイトでクラスやイベントの案内を確認できます。",
@@ -52,6 +52,8 @@
   "results_links_note": "選手個人の結果・ランキングは公式発表でご確認ください。",
   "nav": [
     "calendar",
+    "venues",
+    "classes",
     "notes",
     "tools",
     "guide",
@@ -64,7 +66,9 @@
     "guide"
   ],
   "nav_labels": {
-    "calendar": "大会・イベント"
+    "calendar": "大会・イベント",
+    "venues": "教室・練習場所",
+    "classes": "体験会・定期教室"
   },
   "tab_labels": {
     "calendar": "大会",
@@ -82,13 +86,18 @@
   "event_description_tail": "日程、開催地、公式の案内。",
   "list_venue_word": "開催地",
   "home_sections": [
+    "block:about",
+    "guide",
+    "venues",
+    "classes",
     "upcoming",
+    "past",
+    "block:safety",
     "statement",
     "ad",
-    "guide",
     "join"
   ],
-  "home_upcoming_heading_html": "大会・イベント<span>日本時間で自動更新</span>",
+  "home_upcoming_heading_html": "大会情報<span>公式発表のある大会</span>",
   "home_upcoming_link": "すべての大会",
   "portal_pitch": "教室・練習場所の探し方、安全とマナー、スピードとフリースタイルの競技のしくみ。",
   "portal_theme": "安全に、動きを磨く",
@@ -111,5 +120,44 @@
         "自分の力量を超える技はしない・させないと決めた"
       ]
     }
-  ]
+  ],
+  "home_blocks": {
+    "about": {
+      "eyebrow": "( ABOUT PARKOUR )",
+      "heading_html": "パルクールとは<span>大会だけでなく、練習と文化の競技</span>",
+      "body_html": "<p>パルクールは、走る・跳ぶ・登るといった動きで、環境の中を移動していく運動です。大会（スピード・フリースタイル）もありますが、日々の練習や教室、仲間とのつながりも大切にされています。このサイトでは、大会の日程だけでなく、教室・練習できる施設・安全についても、公式の案内をもとにまとめています。</p>",
+      "links": [
+        [
+          "パルクールとは（記事）",
+          "notes/beginner-what-is-parkour/"
+        ],
+        [
+          "競技のしくみ",
+          "rules/"
+        ]
+      ]
+    },
+    "safety": {
+      "eyebrow": "( SAFETY )",
+      "heading_html": "安全に始めるために<span>場所・許可・段階的な練習</span>",
+      "body_html": "<ul><li>はじめは、指導者のいる教室や施設で練習します。</li><li>公園・駅・商業施設など公共の場所での、許可のない練習はおすすめしません。施設の規則と管理者の許可、安全管理に従ってください。</li><li>自分の力量を超える技はしません。ウォームアップと、けがへの備え（保険など）も確認してください。</li></ul>",
+      "links": [
+        [
+          "はじめてのガイド",
+          "guide/"
+        ],
+        [
+          "教室に行く前に（記事）",
+          "notes/beginner-first-class/"
+        ]
+      ]
+    }
+  },
+  "home_venues_en": "PLACES",
+  "home_venues_heading_html": "練習できる施設<span>教室・専用施設・公共施設の教室</span>",
+  "home_upcoming_empty_html": "現在、公式発表を確認できる今後の大会はありません。今後の公式日程は未発表です。最新の情報は<a href=\"https://jpn-gym.or.jp/event/\" rel=\"noopener\" target=\"_blank\">日本体操協会の大会・イベント一覧</a>で確認してください。",
+  "home_past_heading_html": "終了した主要大会<span>2026年の日本選手権</span>",
+  "classes_title": "体験会・定期教室",
+  "classes_lead": "大会とは別に、教室・体験会の案内を掲載しています。パルクールでは、大会に出ることだけでなく、教室で学び、練習を続けることも大切にされています。",
+  "classes_description": "パルクールの体験会・定期教室の案内（公式ページで日程を確認できる期間だけ掲載）。"
 }

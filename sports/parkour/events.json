@@ -1,6 +1,203 @@
 {
   "schema_version": 2,
-  "series": {},
-  "venues": [],
-  "events": []
+  "series": {
+    "parkour-japan-7-qualifier": {
+      "name": "第7回パルクール日本選手権予選／2026ネクストジェン選考会予選",
+      "official_name": "第7回パルクール日本選手権予選／2026ネクストジェン選考会予選",
+      "category": "日本選手権",
+      "official_url": "https://jpn-gym.or.jp/event/event-7522/"
+    },
+    "parkour-japan-7-final": {
+      "name": "第7回パルクール日本選手権決勝／第7回パルクールネクストジェン選考会決勝",
+      "official_name": "第7回パルクール日本選手権決勝／第7回パルクールネクストジェン選考会決勝",
+      "category": "日本選手権",
+      "official_url": "https://jpn-gym.or.jp/event/event-9767/"
+    }
+  },
+  "venues": [
+    {
+      "id": "hiroshima-gate-park",
+      "name": "ひろしまゲートパーク",
+      "region": "広島",
+      "area": "広島県",
+      "url": ""
+    },
+    {
+      "id": "cocoland-taiikukan",
+      "name": "COCOLAND体育館",
+      "region": "山口",
+      "area": "山口県宇部市",
+      "url": ""
+    },
+    {
+      "id": "ptvillage-park-onibato",
+      "name": "PTvillage PARK オニバト店",
+      "region": "東京",
+      "area": "東京都大田区",
+      "url": "https://park.pt-village.com/",
+      "facility": {
+        "kinds": [
+          "dedicated",
+          "school"
+        ],
+        "lessons": true,
+        "trial": true,
+        "open_practice": true,
+        "address": "東京都大田区下丸子3丁目28-7 中島ビル1階",
+        "note": "パルクールとトリッキングに対応し、未就学児から大人までのクラスがあります。料金・開放日時・クラス構成は変わることがあるため、公式サイトで確認してください。",
+        "sources": [
+          {
+            "label": "PTvillage PARK 公式サイト",
+            "url": "https://park.pt-village.com/"
+          }
+        ],
+        "checked_at": "2026-12-08"
+      }
+    },
+    {
+      "id": "parkour-field-nakameguro",
+      "name": "パルクール教室FIELD 中目黒",
+      "region": "東京",
+      "area": "東京都目黒区",
+      "url": "https://parkour-field.com/",
+      "facility": {
+        "kinds": [
+          "school"
+        ],
+        "lessons": true,
+        "trial": true,
+        "address": "東京都目黒区上目黒1丁目5-10 中目黒マンションB15号室",
+        "note": "初心者向けクラス・小学生向けクラス・体験の案内があり、提携するパルクール施設の利用案内も公式サイトにあります。曜日・クラス・料金・キャンペーンは変わるため、公式サイトで確認してください。",
+        "sources": [
+          {
+            "label": "パルクール教室FIELD 公式サイト",
+            "url": "https://parkour-field.com/"
+          }
+        ],
+        "checked_at": "2026-12-08"
+      }
+    },
+    {
+      "id": "yokosuka-kita-taiikukaikan",
+      "name": "横須賀市北体育会館",
+      "region": "神奈川",
+      "area": "神奈川県横須賀市（追浜エリア）",
+      "url": "",
+      "facility": {
+        "kinds": [
+          "municipal_class"
+        ],
+        "note": "横須賀市の公式ページで、パルクール教室「パルスカ！」の実施場所として案内されています（企画運営は東京都体操協会パルクール委員会）。パルクール専用の施設ではありません。",
+        "sources": [
+          {
+            "label": "横須賀市 パルクール（アーバンスポーツ）",
+            "url": "https://www.city.yokosuka.kanagawa.jp/sports/urban/003.html"
+          }
+        ],
+        "checked_at": "2026-12-08"
+      }
+    },
+    {
+      "id": "yokosuka-minami-taiikukaikan",
+      "name": "横須賀市南体育会館",
+      "region": "神奈川",
+      "area": "神奈川県横須賀市（久里浜エリア）",
+      "url": "",
+      "facility": {
+        "kinds": [
+          "municipal_class"
+        ],
+        "note": "横須賀市の公式ページで、パルクール教室「パルスカ！」の実施場所として案内されています（企画運営は東京都体操協会パルクール委員会）。パルクール専用の施設ではありません。",
+        "sources": [
+          {
+            "label": "横須賀市 パルクール（アーバンスポーツ）",
+            "url": "https://www.city.yokosuka.kanagawa.jp/sports/urban/003.html"
+          }
+        ],
+        "checked_at": "2026-12-08"
+      }
+    },
+    {
+      "id": "yokosuka-sogo-taiikukaikan",
+      "name": "横須賀市総合体育会館",
+      "region": "神奈川",
+      "area": "神奈川県横須賀市（不入斗エリア）",
+      "url": "",
+      "facility": {
+        "kinds": [
+          "municipal_class"
+        ],
+        "note": "横須賀市の公式ページで、パルクール教室「パルスカ！」の実施場所として案内されています（企画運営は東京都体操協会パルクール委員会）。パルクール専用の施設ではありません。",
+        "sources": [
+          {
+            "label": "横須賀市 パルクール（アーバンスポーツ）",
+            "url": "https://www.city.yokosuka.kanagawa.jp/sports/urban/003.html"
+          }
+        ],
+        "checked_at": "2026-12-08"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "parkour-japan-7-qualifier",
+      "series": "parkour-japan-7-qualifier",
+      "category": "日本選手権",
+      "round": "予選",
+      "region": "広島",
+      "venue_id": "hiroshima-gate-park",
+      "date": "2026-04-17",
+      "date_end": "2026-04-19",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本体操協会 大会ページ",
+          "url": "https://jpn-gym.or.jp/event/event-7522/"
+        },
+        {
+          "label": "日本体操協会 大会・イベント一覧",
+          "url": "https://jpn-gym.or.jp/event/"
+        }
+      ],
+      "checked_at": "2026-12-08",
+      "summary": "終了した大会。主催は一般社団法人日本アーバンスポーツ支援協議会・一般社団法人アーバンスポーツ大会組織委員会、共催は公益財団法人日本体操協会。",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "掲載（日本体操協会の公式ページで開催期間・会場を確認。終了済みの大会として掲載）"
+        }
+      ],
+      "review_notes": "会場の市区町村は公式ページで確認できていないため、都道府県までの掲載。初心者の参加可否は確認していないため記載しない。"
+    },
+    {
+      "id": "parkour-japan-7-final",
+      "series": "parkour-japan-7-final",
+      "category": "日本選手権",
+      "round": "決勝",
+      "region": "山口",
+      "venue_id": "cocoland-taiikukan",
+      "date": "2026-09-05",
+      "date_end": "2026-09-06",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "日本体操協会 大会ページ",
+          "url": "https://jpn-gym.or.jp/event/event-9767/"
+        },
+        {
+          "label": "日本体操協会 大会・イベント一覧",
+          "url": "https://jpn-gym.or.jp/event/"
+        }
+      ],
+      "checked_at": "2026-12-08",
+      "summary": "終了した大会。主催は公益財団法人日本体操協会。",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "掲載（日本体操協会の公式ページで開催期間・会場を確認。終了済みの大会として掲載）"
+        }
+      ],
+      "review_notes": "初心者の参加可否は確認していないため記載しない。"
+    }
+  ]
 }

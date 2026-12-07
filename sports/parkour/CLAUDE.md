@@ -25,3 +25,9 @@
 
 - `routines/official-check.md`。初心者向けの記事は `status: draft` で下書き済み。公開は運営者が確認して `status: published` にする。
 - 画像は `docs/image-prompts.json`（顔・ロゴ・文字なし）。いまの `static/img/` は仮の画像。
+
+## 教室・施設・定期教室（2026-12-08 追加）
+
+- 施設は `events.json` の `venues[].facility.kinds` で区分する：`dedicated`（専用・常設設備）／`school`（定期教室）／`municipal_class`（公共体育施設で開かれる教室。専用施設と表示しない）／`temporary_event`（体験会などの一時開催）。公式で確認できた区分だけ付ける。
+- 定期教室・体験会は大会と混ぜず `classes.json`（`event_type: recurring_class`、`schedule_summary`・`date_from`・`date_to`・`official_url`・`schedule_verified_at`）に入れる。`date_to` は公式ページに載っている日程の最終日。過ぎると自動で「掲載日程の終了」になり、開催を延長して見せない。個々の開催日・料金は載せない。
+- 大会は公式（日本体操協会 https://jpn-gym.or.jp/event/ ）で確認できたものだけ。今後の日程が未発表のときは推測で登録せず、トップに「今後の公式日程は未発表」と出る。
