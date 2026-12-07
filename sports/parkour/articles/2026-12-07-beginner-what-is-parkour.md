@@ -2,7 +2,7 @@
 title: パルクールとは？ 競技の2種目と、技の用語の基本
 slug: beginner-what-is-parkour
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 summary: パルクールがどんな運動なのか、競技としての2種目（スピードとフリースタイル）、よく聞く技の用語を、公式の説明をもとに整理しました。

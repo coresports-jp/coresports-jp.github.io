@@ -2,7 +2,7 @@
 title: スカッシュの大会のしくみ：日本スカッシュ協会の大会の読み方
 slug: beginner-tournaments
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: aida-championships-2027-winter, okayama-open26, greetings-cc2027-sapporo

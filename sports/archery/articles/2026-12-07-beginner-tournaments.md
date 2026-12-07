@@ -2,7 +2,7 @@
 title: アーチェリーの大会のしくみ：公式の大会ページと部門の読み方
 slug: beginner-tournaments
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: all-japan-indoor-36, all-japan-field-56

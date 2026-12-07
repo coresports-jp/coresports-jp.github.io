@@ -2,7 +2,7 @@
 title: アーチェリーの用具の基礎知識：弓の種類と、指導を受けてから選ぶ理由
 slug: beginner-equipment
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: all-japan-field-56

@@ -2,7 +2,7 @@
 title: 大会・競技会のしくみ：スピードとフリースタイル、公式の読み方
 slug: beginner-competition-basics
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 summary: 日本選手権や国際大会など、競技会のしくみを整理します。種目ごとの採点、国内の大会を運営する団体、大会情報の確かめ方を、公式の案内にそって紹介します。

@@ -2,7 +2,7 @@
 title: はじめてアーチェリーを体験するまで：射場の探し方・持ち物・安全
 slug: beginner-first-try
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: all-japan-indoor-36

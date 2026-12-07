@@ -2,7 +2,7 @@
 title: はじめてスカッシュを体験するまで：施設の探し方・持ち物・マナー
 slug: beginner-first-play
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: club-cup-2026

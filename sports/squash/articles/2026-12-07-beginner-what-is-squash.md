@@ -2,7 +2,7 @@
 title: スカッシュとは？ 壁を使うラリーと、ルールの基本
 slug: beginner-what-is-squash
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: yokohama-open5, shizuoka-open10

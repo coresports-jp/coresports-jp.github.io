@@ -2,7 +2,7 @@
 title: はじめて教室に行くまで：探し方・持ち物・場所のマナーと安全
 slug: beginner-first-class
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 summary: パルクールの教室や練習施設の探し方、体験の前に確かめること、持ち物、守りたいマナーと安全の基本を、日本パルクール協会の案内をもとにまとめました。

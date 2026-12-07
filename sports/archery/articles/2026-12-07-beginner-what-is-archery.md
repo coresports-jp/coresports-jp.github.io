@@ -2,7 +2,7 @@
 title: アーチェリーとは？ 3つの種目と3つの部門をやさしく整理
 slug: beginner-what-is-archery
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: all-japan-indoor-36, all-japan-field-56

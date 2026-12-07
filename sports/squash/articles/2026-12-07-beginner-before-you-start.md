@@ -2,7 +2,7 @@
 title: スカッシュを始める前に：練習の場・安全・用具の考え方
 slug: beginner-before-you-start
 date: 2026-12-07
-status: draft
+status: published
 type: feature
 author: editorial
 events: yokohama-open5
