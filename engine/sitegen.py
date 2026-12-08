@@ -1203,8 +1203,10 @@ def home_upcoming(ctx):
     return """<section class="wrap section" id="upcoming">
   %s
   <div class="fixtures" data-hide-finished>%s</div>
-  <p class="empty" data-empty-upcoming hidden>%s<a href="{{root}}calendar/?when=finished">終了した大会</a></p>
-</section>""" % (section_heading("( NEXT EVENTS )", c.get("home_upcoming_heading_html", "直近の大会<span>日本時間で自動更新</span>"), "calendar/", c.get("home_upcoming_link", "すべての日程")), up_html, empty)
+  %s
+</section>""" % (section_heading("( NEXT EVENTS )", c.get("home_upcoming_heading_html", "直近の大会<span>日本時間で自動更新</span>"), "calendar/", c.get("home_upcoming_link", "すべての日程")), up_html,
+        # 開催予定が1件もないときは、上の文がすでに出ているので、JS 用の予備の文は出さない（同じ文が2回出るのを防ぐ）
+        ('<p class="empty" data-empty-upcoming hidden>%s<a href="{{root}}calendar/?when=finished">終了した大会</a></p>' % empty) if upcoming else "")
 
 
 def home_beginner(ctx):
