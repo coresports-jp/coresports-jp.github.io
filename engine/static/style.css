@@ -180,6 +180,7 @@ select{min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding
 .when-today .badge-when:before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--lime-ink)}
 .badge-postponed{background:var(--amber-bg);color:var(--amber);border:1px solid #f3c98b}
 .badge-cancelled{background:var(--red-bg);color:var(--red);border:1px solid #f4b4ac}
+.badge-unverified{background:var(--amber-bg);color:var(--amber);border:1px solid #f3c98b}
 .fixture.when-finished{opacity:.78}
 .fixture.when-finished:before{background:#b9c0bc}
 .fixture.when-finished .fx-date{color:var(--muted)}
@@ -189,6 +190,7 @@ select{min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding
 .status-note{border-radius:12px;padding:8px 14px;font-size:14px;margin:8px 0 0}
 .status-note.postponed{background:var(--amber-bg);color:var(--amber)}
 .status-note.cancelled{background:var(--red-bg);color:var(--red)}
+.status-note.unverified{background:var(--amber-bg);color:var(--amber)}
 
 /* ---------- post cards（記事） ---------- */
 .post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}

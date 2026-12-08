@@ -1,0 +1,121 @@
+{
+  "title_strip": [],
+  "round_label": "種別",
+  "venue_illust": "",
+  "hero_html": "<h1>スカッシュを、<br>知って、はじめよう。</h1>\n        <p class=\"intro\">四方を壁に囲まれたコートで、ボールを交互に打ち合うラケットスポーツ。はじめ方やルールの基本と、全国のコート・施設、日本スカッシュ協会に掲載された大会の日程をまとめています。</p>\n        <div class=\"hero-actions\"><a class=\"primary\" href=\"{{root}}guide/\">はじめてのスカッシュ</a><a class=\"secondary\" href=\"{{root}}venues/\">コート・施設を探す</a></div>",
+  "statement_html": "まず知って、近くのコートへ。<span>大会は、そのあとで。</span>",
+  "home_guide_heading_html": "はじめてのスカッシュ<span>知る・探す・体験する</span>",
+  "home_guide_link": "ガイドを読む",
+  "home_steps": [
+    [
+      "guide-find.svg",
+      "知る",
+      "ルールと基本",
+      "rules/"
+    ],
+    [
+      "guide-go.svg",
+      "施設を探す",
+      "全国のコート・施設",
+      "venues/"
+    ],
+    [
+      "guide-check.svg",
+      "大会日程",
+      "日本スカッシュ協会の掲載",
+      "calendar/"
+    ],
+    [
+      "guide-racket.svg",
+      "道具・持ち物",
+      "体験前のチェック",
+      "tools/"
+    ]
+  ],
+  "calendar_lead": "日本スカッシュ協会のサイトに掲載された大会を、開催日順に掲載しています。日付は日本時間です。クラス・参加資格・締切は募集要項で確認してください。",
+  "calendar_fine_html": "日程・会場・主催は、日本スカッシュ協会の大会掲載ページで確認できた内容だけを掲載しています。最新情報は公式の募集要項を確認してください。<a href=\"https://squash.or.jp/game/other/\" rel=\"noopener\" target=\"_blank\">日本スカッシュ協会 大会掲載</a>",
+  "calendar_description": "スカッシュの大会日程（日本スカッシュ協会の掲載）、会場、公式の大会情報。",
+  "venues_lead": "スカッシュのコートがある施設のうち、公式サイトで確認できたものと、大会の会場になる施設を掲載しています。体験・レッスン・予約・料金は、各施設の公式サイトで確認してください。日本スカッシュ協会の「コートリスト」にも全国の施設が載っています。",
+  "venues_description": "スカッシュのコート・施設の一覧（所在地・公式サイト・開催大会）。",
+  "venue_description": "%s（%s）のスカッシュコート。施設の公式サイトと開催される大会。",
+  "venue_no_events": "この施設で開かれる大会は、いま掲載していません。施設の公式サイトでイベントや体験レッスンの案内を確認できます。",
+  "notes_description": "スカッシュの基本と、はじめ方・大会の読み方。",
+  "guide_title": "はじめてのスカッシュ",
+  "guide_description": "スカッシュのはじめ方、コートの探し方、持ち物とマナー、安全のことを紹介します。",
+  "results_links_note": "選手個人の結果・ランキングは公式発表でご確認ください。",
+  "nav": [
+    "calendar",
+    "venues",
+    "notes",
+    "tools",
+    "guide",
+    "rules"
+  ],
+  "tabbar": [
+    "home",
+    "venues",
+    "calendar",
+    "notes",
+    "guide"
+  ],
+  "nav_labels": {
+    "venues": "コート・施設"
+  },
+  "tab_labels": {
+    "venues": "施設",
+    "guide": "ガイド"
+  },
+  "venue_directory": true,
+  "venues_title": "コート・施設",
+  "venue_word": "施設",
+  "hero_coord": "FIND A COURT",
+  "nav_cta": "施設を探す",
+  "nav_cta_href": "venues/",
+  "site_purpose": "スカッシュをはじめたい人・プレーする人",
+  "home_sections": [
+    "guide",
+    "venues",
+    "upcoming",
+    "stories",
+    "community",
+    "statement",
+    "ad",
+    "join"
+  ],
+  "home_venues_en": "COURTS",
+  "home_venues_heading_html": "コート・施設を探す<span>地域ごとの掲載数</span>",
+  "portal_pitch": "スカッシュのはじめ方・ルールと、全国のコート・施設、大会の日程。",
+  "portal_theme": "知って、はじめる",
+  "join_heading": "コート・施設・体験会の情報を掲載しませんか",
+  "join_text": "施設の紹介、予約ページ、初心者向けの体験・レッスンや大会の案内など、施設・主催者からの情報をお待ちしています。料金・営業時間は公式サイトで確認できる内容だけを掲載します。",
+  "tools": [
+    {
+      "id": "checklist",
+      "kind": "checklist",
+      "title": "体験・大会の持ち物チェックリスト",
+      "lead": "スカッシュの体験や大会に出かける前に、持ち物と確認しておくことをチェックできます。",
+      "items": [
+        "施設の体験・予約の方法と、集合時間（施設の公式サイトで確認）",
+        "動きやすい服装と、室内用のシューズ（施設で貸し出しがあるかは公式サイトで確認）",
+        "アイガード（保護ゴーグル）。持っていない場合は、貸し出しがあるか施設に確認",
+        "ラケットとボールの貸し出しがあるか（施設によって違う）",
+        "飲み物とタオル",
+        "大会の場合は、募集要項で申込方法・締切・クラスを確認"
+      ]
+    }
+  ],
+  "title_with_round": false,
+  "event_venue_label": "開催地",
+  "event_region_label": "都道府県",
+  "event_title_suffix": "",
+  "list_venue_word": "開催地",
+  "event_entry": "クラス・参加資格・参加費・締切は、募集要項で確認してください。",
+  "event_official_button": "大会の掲載ページ",
+  "event_fine": "日程・会場・主催は、日本スカッシュ協会の大会掲載ページで確認できた内容だけを掲載しています。最新情報は募集要項と主催者の発表を確認してください。",
+  "event_description_tail": "日程、開催地、公式の大会掲載ページ。",
+  "notes_lead": "はじめ方と大会のまとめ。どの記事も、{{site_title}} が公式発表から確認した情報をもとに書いています。",
+  "home_beginner_categories": [
+    "体験会・交流イベント"
+  ],
+  "home_upcoming_heading_html": "大会カレンダー<span>日本時間で自動更新</span>"
+}

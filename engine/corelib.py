@@ -39,7 +39,7 @@ def records_config():
     return SPORT.get("records")
 TEAM_KINDS = SPORT["team_kinds"]
 DIVISIONS = SPORT["divisions"]
-STATUSES = {"scheduled": "開催予定", "postponed": "延期", "cancelled": "中止"}
+STATUSES = {"scheduled": "開催予定", "postponed": "延期", "cancelled": "中止", "unverified": "日程未確認"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHORTCODE_RE = re.compile(r"\{\{(event|date|venue|results):([a-z0-9-]+)\}\}")   # 大会IDを参照
 REF_RE = re.compile(r"\{\{(team|league|standings):([a-z0-9-]+)\}\}")            # チーム・リーグIDを参照
@@ -133,6 +133,14 @@ def load_site():
 
 def load_events(path=EVENTS_FILE):
     return load_json(path)
+
+
+CLASSES_FILE = ROOT / "classes.json"
+
+
+def load_classes():
+    """定期教室・体験会（classes.json）。大会とは別に扱う。ファイルがない競技は空。"""
+    return load_json(CLASSES_FILE).get("classes", []) if CLASSES_FILE.exists() else []
 
 
 def parse_front_matter(text):

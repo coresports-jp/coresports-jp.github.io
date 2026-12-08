@@ -1,0 +1,32 @@
+{
+  "classes": [
+    {
+      "id": "yokosuka-sogo-thursday",
+      "event_type": "recurring_class",
+      "kind_label": "定期教室",
+      "name": "パルスカ！ 不入斗（総合体育会館サブアリーナ）教室",
+      "venue_id": "yokosuka-sogo-taiikukaikan",
+      "schedule_summary": "木曜日（クラスと時間は公式ページ）",
+      "date_from": "2026-11-05",
+      "date_to": "2027-03-25",
+      "period_note": "それ以降の開催は未確認",
+      "official_url": "https://parkour-tokyo.com/paru_mainarena/",
+      "schedule_verified_at": "2026-12-08",
+      "review_notes": "公式ページの日付一覧は2026年11月5日〜2027年3月25日。11月・12月の年はページに明記がなく、2027年1月以降の記載から2026年と判断。対象は小学生〜中学生のクラスの記載を確認（大人クラスの記載は確認できず）。料金・個別の開催日は掲載しない。"
+    },
+    {
+      "id": "yokosuka-oppama-60plus",
+      "event_type": "recurring_class",
+      "kind_label": "定期教室",
+      "name": "転ばないためのパルクール教室【60歳以上】追浜教室",
+      "venue_id": "yokosuka-kita-taiikukaikan",
+      "schedule_summary": "毎週火曜日（60歳以上向け・時間は公式ページ）",
+      "date_from": "2026-10-06",
+      "date_to": "2027-03-23",
+      "period_note": "それ以降の開催は未確認",
+      "official_url": "https://parkour-tokyo.com/60saiparusuka/",
+      "schedule_verified_at": "2026-12-08",
+      "review_notes": "公式ページの日付一覧は10月6日〜2027年3月23日。2026年の10月〜12月の年はページに明記がなく、2027年1月以降の記載から2026年と判断。対象は60歳以上（自立歩行できる方など条件は公式ページ）。料金・個別の開催日は掲載しない。"
+    }
+  ]
+}

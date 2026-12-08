@@ -113,7 +113,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
         "canonical": canonical,
         "og_type": og_type,
     }
-    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "community", "guide", "rules", "records", "recruit", "tools"):
+    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "community", "guide", "rules", "records", "recruit", "tools", "classes"):
         values["nav_" + key] = ' aria-current="page"' if nav == key else ""
     for k in ("brand", "sport_name", "sport_en", "governing_body", "org_url", "operator"):
         values[k] = e(site[k])
@@ -188,7 +188,8 @@ NAV_ITEMS = {
     "rules": "<a href=\"{{root}}rules/\"{{nav_rules}}>ルール</a>",
     "records": "<a href=\"{{root}}records/\"{{nav_records}}>記録</a>",
     "recruit": "<a href=\"{{root}}recruit/\"{{nav_recruit}}>メンバー募集</a>",
-    "tools": "<a href=\"{{root}}tools/\"{{nav_tools}}>ツール</a>"
+    "tools": "<a href=\"{{root}}tools/\"{{nav_tools}}>ツール</a>",
+    "classes": "<a href=\"{{root}}classes/\"{{nav_classes}}>教室・体験会</a>"
 }
 TAB_ITEMS = {
     "home": "<a href=\"{{root}}\"{{nav_home}}><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>ホーム</a>",
@@ -464,6 +465,8 @@ def status_badges(ev, when):
         out.append('<span class="badge badge-postponed">延期</span>')
     elif ev["status"] == "cancelled":
         out.append('<span class="badge badge-cancelled">中止</span>')
+    elif ev["status"] == "unverified":
+        out.append('<span class="badge badge-unverified">日程未確認</span>')
     label = {"today": "本日開催", "finished": "終了", "upcoming": ""}[when]
     out.append('<span class="badge badge-when" data-when-badge>%s</span>' % label)
     return "".join(out)
@@ -480,6 +483,9 @@ def status_line(ev):
     if ev["status"] == "cancelled":
         msg = "この大会は中止になりました。" + ev.get("status_note", "")
         return '<p class="status-note cancelled">%s</p>' % e(msg)
+    if ev["status"] == "unverified":
+        msg = "この大会の日程・会場は、公式の最新の案内で確認できていません。" + ev.get("status_note", "") + "参加を決める前に、必ず公式の案内を確認してください。"
+        return '<p class="status-note unverified">%s</p>' % e(msg)
     return ""
 
 
@@ -552,7 +558,10 @@ def yesno(v, yes="あり", no="なし"):
     return yes if v is True else no if v is False else e(str(v))
 
 
-FACILITY_FLAGS = (("lessons", "初心者向けレッスン"), ("trial", "体験会・体験レッスン"), ("rental", "レンタル用具"))
+FACILITY_FLAGS = (("lessons", "初心者向けレッスン"), ("trial", "体験会・体験レッスン"), ("rental", "レンタル用具"), ("open_practice", "一般開放・自主練習"))
+# 施設の区分（facility.kinds）。公共体育施設の教室を専用施設と混同しない
+FACILITY_KINDS = {"dedicated": "専用・常設設備のある施設", "school": "定期教室", "municipal_class": "公共体育施設で開かれる教室",
+                  "temporary_event": "体験会などの一時開催"}
 
 
 def facility_rows(v):
@@ -560,11 +569,18 @@ def facility_rows(v):
     f = v.get("facility") or {}
     if not f:
         return []
-    rows = [("屋内・屋外", e(f["setting"]))] if f.get("setting") else []
+    rows = [("区分", e(" ・ ".join(FACILITY_KINDS[k] for k in f["kinds"])))] if f.get("kinds") else []
+    if "municipal_class" in (f.get("kinds") or []) and "dedicated" not in f["kinds"]:
+        rows.append(("ご注意", "公共の体育施設です。パルクール専用の施設ではなく、教室が開かれている会場として掲載しています。"))
+    if f.get("address"):
+        rows.append(("住所", e(f["address"])))
+    rows += [("屋内・屋外", e(f["setting"]))] if f.get("setting") else []
     rows += [(label, "あり") for key, label in FACILITY_FLAGS if f.get(key)]
+    if f.get("note"):
+        rows.append(("備考", e(f["note"])))
     if f.get("booking_url"):
         rows.append(("予約", ext_link(f["booking_url"], "施設の予約ページ")))
-    rows.append(("確認", "施設の公式サイトで確認（%s ・ %s）。料金・空き状況・対象は施設の案内を確認してください。" % (
+    rows.append(("確認", "公式ページで確認（%s ・ %s）。料金・空き状況・対象は公式の案内を確認してください。" % (
         e(f["checked_at"]), " ".join(ext_link(x["url"], x["label"]) for x in f.get("sources", [])))))
     return rows
 
@@ -572,8 +588,9 @@ def facility_rows(v):
 def facility_tags(v):
     """施設一覧のカードに出す短いラベル。"""
     f = v.get("facility") or {}
-    tags = [f["setting"]] if f.get("setting") else []
-    tags += [label for key, label in (("lessons", "レッスン"), ("trial", "体験"), ("rental", "レンタル")) if f.get(key)]
+    tags = [{"dedicated": "専用施設", "school": "教室", "municipal_class": "公共施設の教室", "temporary_event": "一時開催"}[k] for k in f.get("kinds", [])]
+    tags += [f["setting"]] if f.get("setting") else []
+    tags += [label for key, label in (("lessons", "レッスン"), ("trial", "体験"), ("rental", "レンタル"), ("open_practice", "一般開放")) if f.get(key)]
     return tags
 
 
@@ -1180,14 +1197,14 @@ def section_heading(eyebrow, title_html, link_href=None, link_label=None, light=
 
 def home_upcoming(ctx):
     upcoming = upcoming_events(ctx, limit=4)
-    up_html = "\n".join(fixture(ev, ctx) for ev in upcoming) or \
-        '<p class="empty">現在、掲載している開催予定の大会はありません。</p>'
     c = ctx["copy"]
+    empty = c.get("home_upcoming_empty_html", "現在、掲載している開催予定の大会はありません。")
+    up_html = "\n".join(fixture(ev, ctx) for ev in upcoming) or '<p class="empty">%s</p>' % empty
     return """<section class="wrap section" id="upcoming">
   %s
   <div class="fixtures" data-hide-finished>%s</div>
-  <p class="empty" data-empty-upcoming hidden>現在、掲載している開催予定の大会はありません。<a href="{{root}}calendar/?when=finished">終了した大会</a></p>
-</section>""" % (section_heading("( NEXT EVENTS )", c.get("home_upcoming_heading_html", "直近の大会<span>日本時間で自動更新</span>"), "calendar/", c.get("home_upcoming_link", "すべての日程")), up_html)
+  <p class="empty" data-empty-upcoming hidden>%s<a href="{{root}}calendar/?when=finished">終了した大会</a></p>
+</section>""" % (section_heading("( NEXT EVENTS )", c.get("home_upcoming_heading_html", "直近の大会<span>日本時間で自動更新</span>"), "calendar/", c.get("home_upcoming_link", "すべての日程")), up_html, empty)
 
 
 def home_beginner(ctx):
@@ -1301,7 +1318,65 @@ def home_ad(ctx):
     return ('<div class="wrap">%s</div>' % slot) if slot else ""
 
 
-HOME_SECTIONS = {"community": home_community, "upcoming": home_upcoming, "beginner": home_beginner, "stories": home_stories, "results": home_results,
+def class_active(c, ctx):
+    """掲載日程が終わっていない教室。date_to を過ぎたら自動で外れ、開催を延長して見せない。"""
+    return L.parse_date(c["date_to"]) >= ctx["today"]
+
+
+def class_card(c, ctx, ended=False):
+    v = ctx["venues_by_id"].get(c.get("venue_id"))
+    where = '<a href="{{root}}venues/%s/">%s</a>' % (v["id"], e(v["name"])) if v else ""
+    period = "%s〜%s" % (L.fmt_date(c["date_from"]), L.fmt_date(c["date_to"]))
+    state = ('<p class="status-note done">公式ページに掲載されていた日程は終了しました。</p>' if ended else "")
+    return """<article class="note-card class-card"><p class="cc-kind"><span class="chip">%s</span></p><h3>%s</h3>
+  <p>%s%s</p><p>開催：%s</p><p class="fine">公式ページに掲載されている日程：%s（%s）。クラス・時間・対象・料金・申込は、公式ページで最新の案内を確認してください。</p>%s
+  <p>%s <small>情報確認日 %s</small></p></article>""" % (
+        e(c.get("kind_label", "定期教室")), e(c["name"]), where, (" ・ " + e(c["area"])) if c.get("area") else "", e(c["schedule_summary"]),
+        e(period), e(c.get("period_note", "それ以降の開催は未確認")), state, ext_link(c["official_url"], "公式ページ"), e(L.fmt_date(c["schedule_verified_at"])))
+
+
+def home_classes(ctx):
+    act = [c for c in ctx["classes"] if class_active(c, ctx)]
+    if not act:
+        return ""
+    c0 = ctx["copy"]
+    return """<section class="wrap section reveal" id="classes">
+  %s
+  <div class="note-grid">%s</div>
+  <p class="fine">%s</p>
+</section>""" % (section_heading("( CLASSES )", c0.get("home_classes_heading_html", "体験会・定期教室<span>公式ページの日程の範囲だけ掲載</span>"), "classes/", "教室・体験会の一覧"),
+                 "".join(class_card(c, ctx) for c in act),
+                 e(c0.get("home_classes_note", "定期教室は大会の日程とは別に掲載しています。掲載しているのは、公式ページで日程が確認できる期間だけです。")))
+
+
+def home_past(ctx):
+    """終了した主要な大会（アーカイブ）。"""
+    fin = [ev for ev in ctx["events"] if L.event_when(ev, ctx["today"]) == "finished" and ev["status"] != "cancelled"]
+    if not fin:
+        return ""
+    c = ctx["copy"]
+    return """<section class="wrap section reveal" id="past">
+  %s
+  <div class="fixtures">%s</div>
+</section>""" % (section_heading("( PAST EVENTS )", c.get("home_past_heading_html", "終了した主要大会<span>公式ページで確認</span>"), "calendar/?when=finished", "大会アーカイブ"),
+                 "\n".join(fixture(ev, ctx) for ev in reversed(fin[-4:])))
+
+
+def home_block(name):
+    """copy.json の home_blocks[name]（eyebrow・heading_html・body_html・links）をそのまま置く文章のセクション。"""
+    def render(ctx):
+        b = ctx["copy"].get("home_blocks", {}).get(name)
+        if not b:
+            return ""
+        links = "".join('<a class="btn btn-ghost" href="{{root}}%s">%s</a> ' % (e(h), e(t)) for t, h in b.get("links", []))
+        return """<section class="wrap section reveal" id="%s">
+  %s
+  <div class="prose">%s</div>%s
+</section>""" % (e(name), section_heading(b.get("eyebrow", "( INFO )"), b["heading_html"]), b["body_html"], ('<p class="actions">%s</p>' % links) if links else "")
+    return render
+
+
+HOME_SECTIONS = {"classes": home_classes, "past": home_past, "community": home_community, "upcoming": home_upcoming, "beginner": home_beginner, "stories": home_stories, "results": home_results,
                  "standings": home_standings, "venues": home_venues, "statement": home_statement, "guide": home_guide,
                  "join": home_join, "ad": home_ad}
 HOME_DEFAULT = ["statement", "upcoming", "stories", "community", "results", "ad", "standings", "guide", "join"]
@@ -1311,9 +1386,11 @@ def build_index(ctx):
     """競技のトップ。ヒーローと帯のあとに、copy.json の home_sections の順でセクションを並べる（データがないセクションは出さない）。"""
     order = ctx["copy"].get("home_sections", HOME_DEFAULT)
     for k in order:
+        if k.startswith("block:"):
+            continue
         if k not in HOME_SECTIONS:
             raise SystemExit("copy.json home_sections の %s は未対応です（%s）" % (k, " / ".join(HOME_SECTIONS)))
-    parts = [x for x in (HOME_SECTIONS[k](ctx) for k in order) if x]
+    parts = [x for x in ((home_block(k[6:]) if k.startswith("block:") else HOME_SECTIONS[k])(ctx) for k in order) if x]
     side = ad_slot("home-side", ctx)
     if parts and side:   # ファーストビューのすぐ下は2カラム：左に最初のセクション、右に広告（狭い画面では下）
         parts[0] = '<div class="wrap home-split"><div class="hs-main">%s</div><aside class="hs-side">%s</aside></div>' % (parts[0], side)
@@ -1415,7 +1492,7 @@ def gcal_url(ev, ctx):
 
 def event_ld(ev, ctx, title):
     st = first_start(ev)
-    status = {"scheduled": "EventScheduled", "postponed": "EventPostponed", "cancelled": "EventCancelled"}[ev["status"]]
+    status = {"scheduled": "EventScheduled", "postponed": "EventPostponed", "cancelled": "EventCancelled", "unverified": "EventScheduled"}[ev["status"]]
     out = {"@context": "https://schema.org", "@type": "Event", "name": title,
            "startDate": ("%sT%s:00+09:00" % (ev["date"], st.zfill(5))) if st else ev["date"],
            "eventStatus": "https://schema.org/" + status, "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -1493,7 +1570,7 @@ def build_event_pages(ctx):
             e(C(ctx, "guide_title")), e(C(ctx, "guide_description")), "ガイドを読む")
         done_html = ('<p class="status-note done">この大会は終了しました。%s</p>' % ("結果は下の表と公式発表で確認できます。" if (ev.get("games") or ev.get("results_links")) else "次の大会は下の一覧から探せます。")) \
             if when == "finished" and ev["status"] == "scheduled" else ""
-        cal_btns = "" if when == "finished" else (
+        cal_btns = "" if (when == "finished" or ev["status"] == "unverified") else (
             '<a class="btn btn-ghost" href="event.ics" download data-track="add_to_calendar" data-event="%s" data-link-type="ics">カレンダーに追加（.ics）</a>'
             '<a class="btn btn-ghost" href="%s" rel="noopener" target="_blank" data-track="add_to_calendar" data-event="%s" data-link-type="google">Google カレンダー</a>' % (ev["id"], e(gcal_url(ev, ctx)), ev["id"]))
         history = "".join("<li><time>%s</time> %s</li>" % (e(h["date"]), e(h["change"])) for h in ev.get("history", []))
@@ -1679,6 +1756,30 @@ def build_teams(ctx):
              ld=[breadcrumb_ld(ctx, [("チーム", "teams/"), (t["name"], "teams/%s/" % t["id"])])])
 
 
+def build_classes(ctx):
+    """定期教室・体験会のページ（classes.json がある競技だけ）。大会カレンダーとは混ぜない。"""
+    if not ctx["classes"]:
+        return
+    act = [c for c in ctx["classes"] if class_active(c, ctx)]
+    ended = [c for c in ctx["classes"] if not class_active(c, ctx)]
+    c0 = ctx["copy"]
+    content = """<section class="wrap section page-head">
+  <p class="eyebrow">( CLASSES )</p>
+  <h1>%s</h1>
+  <p class="lead">%s</p>
+</section>
+<section class="wrap section">
+  <div class="note-grid">%s</div>%s
+  <p class="fine">掲載しているのは、公式ページで日程が確認できた期間だけです。期間が過ぎた教室は自動で「掲載日程の終了」になり、開催が続くかどうかは公式ページで確認してください。個々の開催日・料金・空き状況は掲載していません。</p>
+</section>""" % (e(c0.get("classes_title", "体験会・定期教室")),
+                 e(c0.get("classes_lead", "大会とは別に、教室・体験会の案内を掲載しています。")),
+                 "".join(class_card(c, ctx) for c in act) or '<p class="empty">いま、公式ページで日程を確認できる教室は掲載していません。</p>',
+                 ('<h2 class="group-h">掲載日程が終了した教室</h2><div class="note-grid">%s</div>' % "".join(class_card(c, ctx, True) for c in ended)) if ended else "")
+    page("classes/index.html", "%s｜%s" % (c0.get("classes_title", "体験会・定期教室"), ctx["site"]["title"]), content, ctx,
+         description=c0.get("classes_description", "定期教室・体験会の案内。"), kind="classes", nav="classes",
+         ld=[breadcrumb_ld(ctx, [(c0.get("classes_title", "体験会・定期教室"), "classes/")])])
+
+
 def build_venues(ctx):
     venues = ctx["venues"]
     if not venues:
@@ -1732,6 +1833,7 @@ def build_venues(ctx):
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
   %s
+  VENUECLASSES
   <h2 class="group-h">このVENUEWORDの大会</h2>
   <div class="fixtures">%s</div>
   <p class="fine">会場の設備・交通・駐車場の最新情報は、施設と各大会の公式案内を確認してください。</p>
@@ -1742,6 +1844,9 @@ def build_venues(ctx):
                  ('<h2 class="group-h">アクセス・来場の注意</h2><ul class="plain">%s</ul>' % "".join(notes)) if notes else "",
                  "\n".join(fixture(ev, ctx) for ev in evs) or ('<p class="empty">%s</p>' % e(ctx["copy"].get("venue_no_events", "この会場で開かれる大会は、いま掲載していません。"))),
                  ad_slot("venue-bottom", ctx))
+        vcl = [x for x in ctx["classes"] if x.get("venue_id") == v["id"]]
+        content = content.replace("VENUECLASSES", ('<h2 class="group-h">この施設で開かれている教室</h2><div class="note-grid">%s</div>' % "".join(
+            class_card(x, ctx, not class_active(x, ctx)) for x in vcl)) if vcl else "")
         content = content.replace("VENUEFAV", fav_button(ctx, "venue", v["id"], v["name"], "venues/%s/" % v["id"]))
         vrep = [x for x in subs_of(ctx, "report") if x.get("related_venue_id") == v["id"]][:4]
         content = content.replace("NEARBY", recruit_section(active_recruits(ctx, related_venue_id=v["id"]), ctx)
@@ -2196,6 +2301,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
            "events_by_id": {ev["id"]: ev for ev in events}, "articles": articles,
            "venues": data.get("venues", []), "venues_by_id": {v["id"]: v for v in data.get("venues", [])},
            "teams": data.get("teams", []), "teams_by_id": {t["id"]: t for t in data.get("teams", [])},
+           "classes": L.load_classes(),
            "leagues": data.get("leagues", []), "leagues_by_id": {g["id"]: g for g in data.get("leagues", [])},
            "ads": L.load_json(ROOT / "ads.json"), "ads_preview": ads_preview,
            "copy": L.load_json(ROOT / "copy.json"), "submissions": subs, "comment_form": comment_form_config(), "cheer_form": cheer_form_config(),
@@ -2211,6 +2317,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
     build_event_pages(ctx)
     build_teams(ctx)
     build_venues(ctx)
+    build_classes(ctx)
     build_leagues(ctx)
     build_notes(ctx)
     build_guide(ctx)

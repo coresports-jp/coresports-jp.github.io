@@ -55,6 +55,21 @@
       "name": "カーリング",
       "path": "curling/",
       "status": "公開中"
+    },
+    {
+      "name": "スカッシュ",
+      "path": "squash/",
+      "status": "公開中"
+    },
+    {
+      "name": "パルクール",
+      "path": "parkour/",
+      "status": "公開中"
+    },
+    {
+      "name": "アーチェリー",
+      "path": "archery/",
+      "status": "公開中"
     }
   ],
   "tracking": {

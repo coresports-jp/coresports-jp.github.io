@@ -1,0 +1,58 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for a racket sports magazine. Deep teal green and near-black color palette with a single lime-yellow accent. Soft film grain, shallow depth of field, cinematic side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no team names, no brand marks, no jersey numbers. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Not a real stadium, not a real team",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "Low angle view inside an indoor squash court with white walls and red lines, a dark squash racket and a small dark rubber ball resting on the polished wooden floor in the foreground, bright overhead lights"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of a polished light wooden squash court floor in deep teal tint with one crisp red line, absolutely no people, no equipment, no objects, very dark teal, subtle even texture, suitable as a dark background behind text"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Spectator's view through the glass back wall of a squash court, blurred distant players as silhouettes only, soft light"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Close view of a squash racket and protective eyewear resting on a wooden bench in a gym locker area, shallow depth of field, no people"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Empty squash court seen from the side after play, a ball near the front wall, quiet evening light, no people"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Wide view of a squash court from behind the glass back wall, a squash racket on the floor, no people, soft light"
+    }
+  },
+  "article_alt": "パデルのコートのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "Padel rackets and balls on the turf after a match, floodlights, empty court",
+    "preview": "Empty padel court with glass walls before a tournament, anticipation",
+    "standings": "Rows of padel courts seen from above in late afternoon light, long shadows",
+    "memo": "Spectator view of a padel court through glass, blurred distant figures",
+    "feature": "Detail of padel equipment, perforated racket and ball, dramatic light"
+  }
+}

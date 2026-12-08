@@ -96,6 +96,30 @@ def validate_collection(name, items, required):
 
 
 FACILITY_SETTINGS = ("屋内", "屋外", "屋内・屋外")
+FACILITY_KINDS = ("dedicated", "school", "municipal_class", "temporary_event")
+
+
+def validate_classes(data):
+    """定期教室・体験会（classes.json）。日程は公式ページに載っている期間だけ（date_to を過ぎたら自動で終了扱い）。"""
+    venues = {v["id"] for v in data.get("venues", [])}
+    seen = set()
+    for i, c in enumerate(L.load_classes()):
+        where = "classes[%d](%s)" % (i, c.get("id", "?"))
+        for k in ("id", "name", "event_type", "venue_id", "schedule_summary", "date_from", "date_to", "official_url", "schedule_verified_at"):
+            if c.get(k) in (None, "", []):
+                err("%s: 必須項目 %s がありません" % (where, k))
+        if c.get("id") in seen:
+            err("%s: IDが重複しています" % where)
+        seen.add(c.get("id"))
+        if c.get("event_type") and c["event_type"] != "recurring_class":
+            err("%s: event_type は recurring_class" % where)
+        if c.get("venue_id") and c["venue_id"] not in venues:
+            err("%s: venue_id %r が venues にありません" % (where, c["venue_id"]))
+        if c.get("official_url"):
+            check_url(where + ".official_url", c["official_url"])
+        d = [check_date(where + "." + k, c[k]) for k in ("date_from", "date_to", "schedule_verified_at") if c.get(k)]
+        if c.get("date_from") and c.get("date_to") and c["date_to"] < c["date_from"]:
+            err("%s: date_to は date_from 以降にしてください" % where)
 
 
 def validate_facility(where, f):
@@ -103,12 +127,15 @@ def validate_facility(where, f):
     if not isinstance(f, dict):
         err("%s: オブジェクトで指定してください" % where)
         return
-    unknown = set(f) - {"setting", "lessons", "trial", "rental", "booking_url", "sources", "checked_at"}
+    unknown = set(f) - {"setting", "lessons", "trial", "rental", "open_practice", "kinds", "address", "note", "booking_url", "sources", "checked_at"}
     if unknown:
         err("%s: 不明な項目 %s" % (where, ", ".join(sorted(unknown))))
     if "setting" in f and f["setting"] not in FACILITY_SETTINGS:
         err("%s.setting は %s のいずれか: %r" % (where, " / ".join(FACILITY_SETTINGS), f["setting"]))
-    for k in ("lessons", "trial", "rental"):
+    for k in f.get("kinds", []):
+        if k not in FACILITY_KINDS:
+            err("%s.kinds は %s のいずれか: %r" % (where, " / ".join(FACILITY_KINDS), k))
+    for k in ("lessons", "trial", "rental", "open_practice"):
         if k in f and f[k] is not True:
             err("%s.%s: 公式サイトで確認できたときだけ true を入れてください（false・「なし」は記録しない）" % (where, k))
     if f.get("booking_url"):
@@ -252,6 +279,8 @@ def validate_events(data, base=None):
             pending = [g.get("division", "") for g in ev.get("games") or [] if g.get("teams") and "score" not in g]
             if pending:
                 warn("%s: 開催日を過ぎた試合に結果がありません（%s）。公式の結果を確認してください" % (where, "・".join(pending)))
+        if ev.get("status") == "unverified" and not ev.get("status_note"):
+            err("%s: 日程未確認（unverified）の大会は status_note に、何が確認できていないかを書いてください" % where)
         if ev.get("status") == "postponed" and not ev.get("status_note") and not ev.get("original_date"):
             warn("%s: 延期の大会は status_note か original_date の記載を推奨" % where)
     for tid in sorted(set(teams) - used_teams):
@@ -325,8 +354,8 @@ def validate_articles(articles, events_by_id, data=None):
             check_date(where + ".date", a["date"])
         if a.get("status") and a["status"] not in ARTICLE_STATUSES:
             err("%s: status は draft / published: %r" % (where, a["status"]))
-        if not a.get("events") and not a.get("leagues"):
-            err("%s: 前付け events（大会ID）か leagues（リーグID）のどちらかが必要です" % where)
+        if not a.get("events") and not a.get("leagues") and a.get("author") != "editorial":
+            err("%s: 前付け events（大会ID）か leagues（リーグID）のどちらかが必要です（大会のない競技の解説記事は author: editorial なら不要）" % where)
         if a.get("type") not in L.ARTICLE_TYPES:
             err("%s: type は %s のいずれか: %r" % (where, " / ".join(L.ARTICLE_TYPES), a.get("type")))
         if a.get("author") not in ARTICLE_AUTHORS:
@@ -582,6 +611,7 @@ def main(argv=None):
         err("記事を読めません: %s" % ex)
         articles = []
     validate_articles(articles, by_id, data)
+    validate_classes(data)
     validate_ads(L.ROOT / "ads.json")
     validate_copy(L.ROOT / "copy.json", data)
     validate_submissions(Path(args.submissions), data, by_id, articles)

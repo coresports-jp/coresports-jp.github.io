@@ -1,0 +1,23 @@
+{
+  "brand": "CoreSports",
+  "sport_name": "スカッシュ",
+  "sport_en": "SQUASH",
+  "title": "CoreSports スカッシュ",
+  "tagline": "コート・施設と大会のガイド",
+  "description": "全国のスカッシュコート・施設と、日本スカッシュ協会に掲載された大会の日程を、公式発表からまとめる独立系メディア。",
+  "base_url": "https://coresports.jp/squash/",
+  "timezone": "Asia/Tokyo",
+  "hero_image": "static/img/hero.jpg",
+  "governing_body": "日本スカッシュ協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "G-DG9RMLRJLG",
+    "google_ads": "",
+    "meta_pixel": ""
+  },
+  "tracking_disclosed": [
+    "ga4"
+  ],
+  "image_credit": "AI生成イメージ"
+}

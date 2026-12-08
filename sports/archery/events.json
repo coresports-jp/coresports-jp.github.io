@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "series": {
+    "all-japan-indoor-36": {
+      "name": "第36回全日本室内アーチェリー選手権大会",
+      "official_name": "第36回全日本室内アーチェリー選手権大会",
+      "category": "全日本選手権",
+      "official_url": "https://www.archery.or.jp/tournament/details/36.html"
+    },
+    "all-japan-field-56": {
+      "name": "第56回全日本フィールドアーチェリー選手権大会",
+      "official_name": "第56回全日本フィールドアーチェリー選手権大会",
+      "category": "全日本選手権",
+      "official_url": "https://www.archery.or.jp/tournament/details/56_1.html"
+    }
+  },
+  "venues": [
+    {
+      "id": "edogawa-sogo-taiikukan",
+      "name": "江戸川区総合体育館 アーチェリー場",
+      "region": "東京",
+      "area": "東京都江戸川区",
+      "url": "https://www.city.edogawa.tokyo.jp/e028/sports/sports/parasports/dekirusengen/archery.html",
+      "facility": {
+        "setting": "屋内",
+        "sources": [
+          {
+            "label": "江戸川区「アーチェリー」",
+            "url": "https://www.city.edogawa.tokyo.jp/e028/sports/sports/parasports/dekirusengen/archery.html"
+          }
+        ],
+        "checked_at": "2026-12-07"
+      }
+    },
+    {
+      "id": "yumenoshima-archery",
+      "name": "夢の島公園アーチェリー場",
+      "region": "東京",
+      "area": "東京都江東区",
+      "url": "https://www.yumenoshima.jp/archery",
+      "facility": {
+        "setting": "屋外",
+        "trial": true,
+        "sources": [
+          {
+            "label": "夢の島公園アーチェリー場（東京都公園協会）",
+            "url": "https://www.yumenoshima.jp/archery"
+          }
+        ],
+        "checked_at": "2026-12-07"
+      }
+    },
+    {
+      "id": "omuta-arena",
+      "name": "おおむたアリーナ（大牟田市総合体育館）",
+      "region": "福岡",
+      "area": "福岡県大牟田市"
+    },
+    {
+      "id": "gransnow-okibuki",
+      "name": "グランスノー奥伊吹 特設会場",
+      "region": "滋賀",
+      "area": "滋賀県米原市"
+    }
+  ],
+  "teams": [],
+  "leagues": [],
+  "events": [
+    {
+      "id": "all-japan-indoor-36",
+      "series": "all-japan-indoor-36",
+      "category": "全日本選手権",
+      "round": "インドア",
+      "region": "福岡",
+      "venue_id": "omuta-arena",
+      "date": "2027-02-13",
+      "date_end": "2027-02-14",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "全日本アーチェリー連盟 大会ページ",
+          "url": "https://www.archery.or.jp/tournament/details/36.html"
+        },
+        {
+          "label": "全日本アーチェリー連盟 大会情報",
+          "url": "https://www.archery.or.jp/tournament/"
+        }
+      ],
+      "checked_at": "2026-12-07",
+      "games": [
+        {
+          "division": "リカーブ",
+          "matchup": "リカーブ部門 インドアマッチラウンド（セットシステム）"
+        },
+        {
+          "division": "コンパウンド",
+          "matchup": "コンパウンド部門 インドアマッチラウンド（合計得点制）"
+        },
+        {
+          "division": "ベアボウ",
+          "matchup": "ベアボウ部門 インドアマッチラウンド（セットシステム）"
+        }
+      ],
+      "summary": "全日本アーチェリー連盟が主催するインドアの全国大会。主管は福岡県アーチェリー協会。開催要項は連盟の大会ページにある。",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "掲載開始（全日本アーチェリー連盟の大会ページで日程・会場・部門を確認）"
+        }
+      ],
+      "review_notes": "一般の観戦についての案内は大会ページに見当たらない（取材・視察の申請案内のみ）。観戦できるかは主催者に確認。"
+    },
+    {
+      "id": "all-japan-field-56",
+      "series": "all-japan-field-56",
+      "category": "全日本選手権",
+      "round": "フィールド",
+      "region": "滋賀",
+      "venue_id": "gransnow-okibuki",
+      "date": "2027-05-07",
+      "date_end": "2027-05-09",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "全日本アーチェリー連盟 大会ページ",
+          "url": "https://www.archery.or.jp/tournament/details/56_1.html"
+        },
+        {
+          "label": "全日本アーチェリー連盟 大会情報",
+          "url": "https://www.archery.or.jp/tournament/"
+        }
+      ],
+      "checked_at": "2026-12-07",
+      "games": [
+        {
+          "division": "リカーブ",
+          "matchup": "リカーブ部門"
+        },
+        {
+          "division": "コンパウンド",
+          "matchup": "コンパウンド部門"
+        },
+        {
+          "division": "ベアボウ",
+          "matchup": "ベアボウ部門"
+        }
+      ],
+      "summary": "全日本アーチェリー連盟が主催するフィールドアーチェリーの全国大会。自然の地形に設ける特設コースで行う。",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "掲載開始（全日本アーチェリー連盟の大会ページで日程・会場・部門を確認）"
+        }
+      ],
+      "review_notes": "大会ページの情報は2026年12月1日時点と明記されており、変更されることがある。一般の観戦の案内は大会ページに見当たらない。"
+    }
+  ]
+}
