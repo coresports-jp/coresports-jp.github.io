@@ -98,9 +98,9 @@ def portal_og():
     x = 72
     draw_logo(d, x, 64, 64)
     hf = noto(76, 900)
-    d.text((x, 238), "スポーツの熱狂は、", font=hf, fill=WHITE)
-    d.text((x, 336), "ひとつじゃない。", font=hf, fill=WHITE)
-    d.text((x, 460), "知る。観る。プレーする。応援する。", font=noto(32, 900), fill=LIME)
+    d.text((x, 238), "まだ知らない、", font=hf, fill=WHITE)
+    d.text((x, 336), "熱狂がある。", font=hf, fill=WHITE)
+    d.text((x, 460), "知る。観る。体験する。", font=noto(32, 900), fill=LIME)
     d.text((x, H - 76), "coresports.jp", font=noto(24, 700), fill=MUTED)
     return bg
 
