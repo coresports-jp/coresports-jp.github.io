@@ -2,9 +2,10 @@
 title: 全日本大学選手権 準決勝（東京会場）の試合結果まとめ
 slug: 2026-12-10-univ-sf-tokyo-results
 date: 2026-12-10
-status: draft
+status: published
 type: recap
 author: ai
+reviewed_at: 2026-12-10
 events: jnclc2026-sf-tokyo, jnclc2026-final
 teams: nittai-u, rakuno-gakuen-u, keio-u, nagoya-u, kwansei-gakuin-u, waseda-u
 summary: 全日本大学選手権の準決勝・東京会場の結果と、決勝の対戦カードをまとめます。

@@ -2,9 +2,10 @@
 title: 全日本クラブ選手権 決勝の試合結果まとめ
 slug: 2026-12-10-club-final-results
 date: 2026-12-10
-status: draft
+status: published
 type: recap
 author: ai
+reviewed_at: 2026-12-10
 events: jclc2026-final, jlc2027-a1
 teams: kawasaki-falcons, grizzlies, neo, mistral
 summary: 全日本クラブ選手権の決勝は男女2試合が行われ、男子は KAWASAKI FALCONS、女子は NeO が勝ちました。結果と、全日本選手権 A1 への流れをまとめます。
