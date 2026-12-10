@@ -270,6 +270,24 @@
    "official_name": "阿蘇オリエンテーリング大会（ロング・ディスタンス競技）",
    "category": "全日本・公認",
    "official_url": "https://japan-o-entry.com/event/view/2480"
+  },
+  "nokodai-oc50": {
+   "name": "農工大OL部50周年記念大会",
+   "official_name": "東京農工大学オリエンテーリング部50周年記念大会・第7回農工大OLC大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2611"
+  },
+  "chiba-olk-2602": {
+   "name": "千葉OLK大会",
+   "official_name": "千葉OLK大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2669"
+  },
+  "kolc16": {
+   "name": "第16回KOLC大会",
+   "official_name": "第16回KOLC大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2728"
   }
  },
  "venues": [
@@ -512,6 +530,24 @@
    "name": "大和民俗公園",
    "region": "奈良",
    "area": "奈良県大和郡山市"
+  },
+  {
+   "id": "musashino-no-mori",
+   "name": "武蔵野の森公園",
+   "region": "東京",
+   "area": "東京都"
+  },
+  {
+   "id": "kisarazu-ogose",
+   "name": "小櫃堰公園・太田山公園",
+   "region": "千葉",
+   "area": "千葉県木更津市"
+  },
+  {
+   "id": "kanagawa-kolc",
+   "name": "神奈川県",
+   "region": "神奈川",
+   "area": "神奈川県"
   }
  ],
  "teams": [],
@@ -725,6 +761,31 @@
    "history": [
     {
      "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "nokodai-oc50",
+   "series": "nokodai-oc50",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "東京",
+   "venue_id": "musashino-no-mori",
+   "date": "2027-01-09",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2611"
+    }
+   ],
+   "checked_at": "2026-12-10",
+   "summary": "主催は欅会・東京農工大学オリエンテーリング部。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-10",
      "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
     }
    ],
@@ -1128,6 +1189,31 @@
    "beginner": true
   },
   {
+   "id": "chiba-olk-2602",
+   "series": "chiba-olk-2602",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "千葉",
+   "venue_id": "kisarazu-ogose",
+   "date": "2027-02-20",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2669"
+    }
+   ],
+   "checked_at": "2026-12-10",
+   "summary": "主催は千葉オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-10",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
    "id": "keiyo-olc43",
    "series": "keiyo-olc43",
    "category": "一般大会",
@@ -1252,6 +1338,31 @@
     }
    ],
    "date_end": "2027-03-22",
+   "beginner": true
+  },
+  {
+   "id": "kolc16",
+   "series": "kolc16",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "神奈川",
+   "venue_id": "kanagawa-kolc",
+   "date": "2027-03-27",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2728"
+    }
+   ],
+   "checked_at": "2026-12-10",
+   "summary": "主催はKOLC。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-10",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
    "beginner": true
   },
   {
