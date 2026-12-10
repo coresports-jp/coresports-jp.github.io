@@ -9,7 +9,7 @@
   python3 sport.py lacrosse gen_images --list
   python3 sport.py lacrosse build --drafts      # この競技だけ dist/<競技>/ に生成
 
-使えるスクリプト: engine/scripts/ の validate / factsheet / diff_events / fetch_sources / gen_images / make_visuals / import_submissions / roundup / make_og と build。
+使えるスクリプト: engine/scripts/ の validate / factsheet / diff_events / fetch_sources / gen_images / gen_video / make_visuals / import_submissions / roundup / make_og と build。
 """
 import os
 import subprocess

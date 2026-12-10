@@ -1384,6 +1384,18 @@ HOME_SECTIONS = {"classes": home_classes, "past": home_past, "community": home_c
 HOME_DEFAULT = ["statement", "upcoming", "stories", "community", "results", "ad", "standings", "guide", "join"]
 
 
+def hero_video(ctx):
+    """トップのファーストビューの動画（site.json の hero_video、競技の static/ からのパス）。ない競技は画像だけ。
+    画像（hero-bg）を先に表示し、動画は site.js が読み込んで再生できたら重ねる。「視差効果を減らす」・データセーバーの人には読み込まない。"""
+    v = ctx["site"].get("hero_video")
+    if not v:
+        return ""
+    if not (ROOT / v).exists():
+        raise SystemExit("site.json hero_video のファイルがありません: %s" % v)
+    return ('\n  <video class="hero-bg hero-video" data-src="{{root}}%s" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" '
+            'disablepictureinpicture></video>' % e(v))
+
+
 def build_index(ctx):
     """競技のトップ。ヒーローと帯のあとに、copy.json の home_sections の順でセクションを並べる（データがないセクションは出さない）。"""
     order = ctx["copy"].get("home_sections", HOME_DEFAULT)
@@ -1415,7 +1427,7 @@ def build_index(ctx):
   </div>
 </section>
 %s
-%s""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), "", bracket("( %s ・ %s )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])),
+%s""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), hero_video(ctx), bracket("( %s ・ %s )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])),
          e(ctx["copy"].get("hero_coord", "DISCOVER. PLAY. SUPPORT.")), lead_mini, next_card(ctx), ticker(ctx), sections)
     wm = ctx["copy"].get("wordmark_size")   # 長い英字の競技名は copy.json で文字の大きさを指定（例 "clamp(40px,12.5vw,185px)"）
     content = content.replace("WMSTYLE", (' style="font-size:%s"' % e(wm)) if wm else "")

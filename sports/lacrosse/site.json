@@ -22,5 +22,6 @@
   "tracking_disclosed": [
     "ga4",
     "a8"
-  ]
+  ],
+  "hero_video": "static/video/hero.mp4"
 }

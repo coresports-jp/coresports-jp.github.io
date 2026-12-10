@@ -716,3 +716,8 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .share-hatena{background:#00a4de}
 .share-copy{background:transparent;color:var(--ink);border-color:var(--line)}
 .share-copy:hover{color:var(--ink);border-color:var(--ink)}
+
+/* トップの動画：再生が始まるまでは透明（下の画像が見える）。始まったらふわっと重ねる */
+.hero-video{opacity:0;transition:opacity .8s ease;pointer-events:none;animation:none!important}
+.hero-video.is-playing{opacity:1}
+.hero.has-video img.hero-bg{animation:none}
