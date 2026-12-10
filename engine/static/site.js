@@ -454,3 +454,18 @@ document.addEventListener("click", function (ev) {
     });
   });
 })();
+
+// トップの動画（site.json の hero_video）。画像を先に見せ、動画が再生できたら重ねる。
+// 「視差効果を減らす」・データセーバー・遅い回線では読み込まない（画像のまま）。
+(function () {
+  "use strict";
+  var v = document.querySelector(".hero-video[data-src]");
+  if (!v) return;
+  var c = navigator.connection || {};
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || "")) return;
+  v.muted = true;
+  v.addEventListener("playing", function () { v.classList.add("is-playing"); v.closest(".hero").classList.add("has-video"); }, { once: true });
+  v.src = v.dataset.src;
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { /* 自動再生できない端末では画像のまま */ });
+})();
