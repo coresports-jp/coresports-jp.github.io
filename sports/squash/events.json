@@ -48,6 +48,18 @@
       "official_name": "Greetings Challenge Cup 2027 in 札幌",
       "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=24138"
+    },
+    "greetings-cc2027-yayoi-yokohama": {
+      "name": "Greetings Challenge Cup 2027 弥生 in 横浜",
+      "official_name": "Greetings Challenge Cup 2027 弥生 in 横浜",
+      "category": "団体会員主催大会・その他",
+      "official_url": "https://squash.or.jp/game/other/detail/?pid=24298"
+    },
+    "mtj-cup-hiroshima-winter6": {
+      "name": "第6回 MTJカップ広島ウインターオープン",
+      "official_name": "第6回 MTJカップ広島ウインターオープン",
+      "category": "団体会員主催大会・その他",
+      "official_url": "https://squash.or.jp/game/other/detail/?pid=23813"
     }
   },
   "venues": [
@@ -150,6 +162,12 @@
         ],
         "checked_at": "2026-12-07"
       }
+    },
+    {
+      "id": "central-alpark-hiroshima",
+      "name": "セントラルフィットネスクラブ アルパーク店",
+      "region": "広島",
+      "area": "広島県"
     }
   ],
   "teams": [],
@@ -418,6 +436,64 @@
       "certification": "unverified",
       "ranking_eligible": "unknown",
       "review_notes": "区分見直し(2026-12-08)：JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は株式会社Greetings（民間事業者）。JSA公認・ランキング対象・地区選手権としての位置づけは、ページに記載がなく確認できていない（公認 unverified／ranking unknown）。「一般大会」は廃止し、確認できた掲載区分の団体会員主催大会・その他とした。"
+    },
+    {
+      "id": "mtj-cup-hiroshima-winter6",
+      "series": "mtj-cup-hiroshima-winter6",
+      "category": "団体会員主催大会・その他",
+      "round": "個人戦",
+      "region": "広島",
+      "venue_id": "central-alpark-hiroshima",
+      "date": "2027-01-09",
+      "date_end": "2027-01-11",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会情報（日本スカッシュ協会）",
+          "url": "https://squash.or.jp/game/other/detail/?pid=23813"
+        }
+      ],
+      "checked_at": "2026-12-15",
+      "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：セントラルスポーツ株式会社）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        }
+      ],
+      "organizer_type": "団体会員・その他",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）で日程・会場・主催（セントラルスポーツ株式会社）を確認。JSA公認・ランキング対象は記載がなく未確認。"
+    },
+    {
+      "id": "greetings-cc2027-yayoi-yokohama",
+      "series": "greetings-cc2027-yayoi-yokohama",
+      "category": "団体会員主催大会・その他",
+      "round": "個人戦",
+      "region": "神奈川",
+      "venue_id": "greetings-yokohama",
+      "date": "2027-03-13",
+      "date_end": "2027-03-14",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会情報（日本スカッシュ協会）",
+          "url": "https://squash.or.jp/game/other/detail/?pid=24298"
+        }
+      ],
+      "checked_at": "2026-12-15",
+      "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：株式会社Greetings）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        }
+      ],
+      "organizer_type": "団体会員・その他",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）で日程・会場・主催（株式会社Greetings）を確認。JSA公認・ランキング対象は記載がなく未確認。"
     }
   ]
 }
