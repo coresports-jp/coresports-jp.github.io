@@ -288,6 +288,18 @@
    "official_name": "第16回KOLC大会",
    "category": "一般大会",
    "official_url": "https://japan-o-entry.com/event/view/2728"
+  },
+  "ibanoko2026": {
+   "name": "いばのこ2026",
+   "official_name": "いばのこ2026",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2815"
+  },
+  "kanto-inkare-team-wwo": {
+   "name": "関東インカレ団体戦・WWO",
+   "official_name": "2026年度関東学生オリエンテーリング選手権大会団体戦",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2576"
   }
  },
  "venues": [
@@ -548,6 +560,18 @@
    "name": "神奈川県",
    "region": "神奈川",
    "area": "神奈川県"
+  },
+  {
+   "id": "hikari-kaze-hill-park",
+   "name": "光と風の丘公園",
+   "region": "茨城",
+   "area": "茨城県"
+  },
+  {
+   "id": "yaita-kouoka",
+   "name": "幸岡",
+   "region": "栃木",
+   "area": "栃木県矢板市"
   }
  ],
  "teams": [],
@@ -922,6 +946,31 @@
    "beginner": true
   },
   {
+   "id": "ibanoko2026",
+   "series": "ibanoko2026",
+   "category": "一般大会",
+   "round": "スプリント",
+   "region": "茨城",
+   "venue_id": "hikari-kaze-hill-park",
+   "date": "2027-01-23",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2815"
+    }
+   ],
+   "checked_at": "2026-12-14",
+   "summary": "主催は筑波大学体育会オリエンテーリング部有志。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-14",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
    "id": "sans-souci45",
    "series": "sans-souci45",
    "category": "一般大会",
@@ -1127,6 +1176,31 @@
    "history": [
     {
      "date": "2026-11-30",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "kanto-inkare-team-wwo",
+   "series": "kanto-inkare-team-wwo",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "栃木",
+   "venue_id": "yaita-kouoka",
+   "date": "2027-02-14",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2576"
+    }
+   ],
+   "checked_at": "2026-12-14",
+   "summary": "主催は坂野山遊地図企画。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-14",
      "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
     }
    ],
