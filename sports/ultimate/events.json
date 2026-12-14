@@ -577,11 +577,21 @@
      "url": "https://www.jfda.or.jp/schedule/"
     }
    ],
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-15",
    "history": [
     {
      "date": "2026-12-03",
      "change": "掲載開始（日本フライングディスク協会の大会特設ページと年間スケジュールで日程・会場を確認）"
+    },
+    {
+     "date": "2026-12-15",
+     "change": "結果リンク追加（大会特設ページの「最終順位・試合結果」PDF）"
+    }
+   ],
+   "results_links": [
+    {
+     "label": "最終順位・試合結果（日本フライングディスク協会）",
+     "url": "https://www.jfda.or.jp/web/wp/wp-content/uploads/2026/12/2026AJXUC_FinalStandingsMatchResults_20261207.pdf"
     }
    ]
   },
