@@ -4369,8 +4369,12 @@
       },
       "streaming": [
         {
-          "label": "Japan Lacrosse Live by rtv（試合ごとの配信ページは未確認）",
-          "url": "https://www.lacrosselive.jp/"
+          "label": "男子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/5735c86e-895d-45bd-bbea-73176dc3b653"
+        },
+        {
+          "label": "女子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/f3675907-77d7-40d3-9617-b05ccd2ccd19"
         }
       ],
       "summary": "各地区を勝ち抜いた大学チームが日本一を争う決勝。",
@@ -4382,9 +4386,13 @@
         {
           "label": "大会公式ページ（日本ラクロス協会）",
           "url": "https://www.lacrosse.gr.jp/national/62684/"
+        },
+        {
+          "label": "決勝戦（12月20日）開催のお知らせ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/64181/"
         }
       ],
-      "checked_at": "2026-12-10",
+      "checked_at": "2026-12-14",
       "history": [
         {
           "date": "2026-11-28",
@@ -4397,6 +4405,10 @@
         {
           "date": "2026-12-10",
           "change": "東京会場の準決勝の結果を受けて決勝の対戦を更新（公式の試合結果ページ）"
+        },
+        {
+          "date": "2026-12-14",
+          "change": "公式の開催案内で男女それぞれの配信ページを確認して更新"
         }
       ]
     },
