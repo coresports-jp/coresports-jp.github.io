@@ -24,6 +24,8 @@ jobs:
         run: python3 validate.py --data-only --base-ref "origin/${{ github.base_ref }}"
       - name: 投稿の取り込み〜公開〜非公開化のテスト
         run: python3 engine/tests/test_submissions.py
+      - name: X 自動投稿のテスト（文字数カウント・文面・投稿の選び方）
+        run: python3 scripts/tests/test_post_to_x.py
       - name: ビルド
         run: python3 build.py
       - name: 生成ページの検証（リンク・タイトル・置き換え漏れ）

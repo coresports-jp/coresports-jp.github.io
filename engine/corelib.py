@@ -180,6 +180,38 @@ def load_articles(directory=ARTICLES_DIR):
     return articles
 
 
+_FIRST_COMMIT = {}
+
+
+def first_commit_iso(path):
+    """ファイルが初めてコミットされた日時（ISO 8601）。git の履歴がない・浅い履歴のときは None。"""
+    import subprocess
+    key = str(path)
+    if key not in _FIRST_COMMIT:
+        try:
+            out = subprocess.run(["git", "log", "--diff-filter=A", "--follow", "--format=%aI", "--", key], cwd=str(REPO),
+                                 capture_output=True, text=True, timeout=60).stdout.split()
+        except (OSError, subprocess.SubprocessError):
+            out = []
+        _FIRST_COMMIT[key] = out[-1] if out else None
+    return _FIRST_COMMIT[key]
+
+
+def prefecture_name(region):
+    """events.json の region（例「東京」）を都道府県名（「東京都」）に。都道府県でない値はそのまま。"""
+    if region in ("北海道",):
+        return region
+    if region == "東京":
+        return "東京都"
+    if region in ("大阪", "京都"):
+        return region + "府"
+    if region.endswith(("都", "道", "府", "県")):
+        return region
+    ken = ("青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 兵庫 奈良 和歌山 "
+           "鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄").split()
+    return region + "県" if region in ken else region
+
+
 def event_when(event, today=None):
     """日本時間の今日を基準に upcoming / today / finished を返す。複数日の大会は date〜date_end の間を today とする。"""
     today = today or today_jst()
