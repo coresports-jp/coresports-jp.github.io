@@ -1,0 +1,45 @@
+name: x-post-approved
+# 投稿案の Issue（ラベル x-draft）に approved が付いたら、その Issue の文面を X に投稿して Issue を閉じる。
+# 23:00〜7:00（日本時間）に承認された案は、次の定期実行（x-post）が投稿する。
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: x-post
+  cancel-in-progress: false
+jobs:
+  post:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'x-draft')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      X_STATE_FILE: state/data/x_posted.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 投稿済みの記録（x-state ブランチ）を用意
+        run: scripts/x_state.sh prepare
+      - name: 承認された文面を投稿
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: python3 scripts/post_to_x.py approved --issue "$ISSUE" 2>&1 | tee x_post.log
+      - name: 投稿済みの記録を保存
+        if: always()
+        run: scripts/x_state.sh commit
+      - name: 失敗を Issue にする
+        if: failure()
+        run: scripts/x_state.sh error x_post.log

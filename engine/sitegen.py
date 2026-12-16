@@ -2270,6 +2270,38 @@ def build_data_json(ctx):
     (DIST / "events.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def feed_items(ctx):
+    """全サイトの /feed.json（X への自動投稿などの外部連携用）に載せる、この競技の掲載アイテム。
+    published_at は、大会は初回掲載の記録（history）、記事・ガイドはそのファイルが初めてコミットされた日時（git log）。"""
+    slug, name, base = L.SPORT_SLUG, ctx["site"]["sport_name"], "https://coresports.jp/%s/" % L.SPORT_SLUG
+    events_commit = L.first_commit_iso(L.EVENTS_FILE)
+    items = []
+
+    def jst(d):
+        return d + "T00:00:00+09:00" if len(d) == 10 else d
+    for ev in ctx["events"]:
+        if ev["status"] == "cancelled":
+            continue
+        first = (ev.get("history") or [{}])[0].get("date") or ev.get("checked_at")
+        items.append({"id": "/%s/events/%s/" % (slug, ev["id"]), "type": "event", "sport": slug, "sport_ja": name,
+                      "title": " ".join(event_title(ev, ctx["series"]).split()), "prefecture": L.prefecture_name(ev["region"]),
+                      "event_date": ev["date"], "url": base + "events/%s/" % ev["id"], "status": ev["status"],
+                      "description": ev.get("summary") or "",
+                      "published_at": jst(first) if first else (events_commit or "")})
+    for a in ctx["articles"]:
+        if a.get("status") != "published":
+            continue
+        items.append({"id": "/%s/notes/%s/" % (slug, a["slug"]), "type": "article", "sport": slug, "sport_ja": name,
+                      "title": a["title"], "url": base + "notes/%s/" % a["slug"], "description": a.get("summary", ""),
+                      "published_at": L.first_commit_iso(a["_path"]) or jst(str(a["date"]))})
+    guide = ROOT / "guide.html"
+    if guide.exists():
+        items.append({"id": "/%s/guide/" % slug, "type": "guide", "sport": slug, "sport_ja": name,
+                      "title": C(ctx, "guide_title"), "url": base + "guide/", "description": C(ctx, "guide_description"),
+                      "published_at": L.first_commit_iso(guide) or ""})
+    return items
+
+
 def build_feed(ctx):
     """入口（coresports.jp/）のトップに載せるための、この競技の公開データの要約（dist/_feeds/<slug>.json）。
     入口の生成が読み込んだあと削除する（公開しない）。公開ページに出ている情報だけを入れる。"""
@@ -2294,6 +2326,7 @@ def build_feed(ctx):
                          "author": s["author_display_name"], "excerpt": s["body"][:80]} for s in subs_of(ctx, "report")[:6]],
             "counts": {"events": len(ctx["events"]), "teams": len(ctx["teams"]), "venues": len(ctx["venues"]), "articles": len(ctx["articles"])},
             "image_credit": SITE_IMAGE_CREDIT}
+    data["feed_items"] = feed_items(ctx)
     out = L.REPO / "dist" / "_feeds"
     out.mkdir(parents=True, exist_ok=True)
     (out / ("%s.json" % L.SPORT_SLUG)).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")

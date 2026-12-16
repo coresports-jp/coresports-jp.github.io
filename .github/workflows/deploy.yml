@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # /feed.json の published_at（ファイルの初回コミット日時）に履歴が要る
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

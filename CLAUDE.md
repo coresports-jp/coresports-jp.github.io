@@ -15,6 +15,7 @@
 | `scripts/check.py` | `dist/` 全体の未置換・内部リンク・アンカーと、A8.net の広告リンクの出どころのパラメータの確認。パラメータはビルドが全ページの `px.a8.net` のリンクに付ける（`engine/corelib.py` の `a8_params`。`id1`＝URL の第1階層（入口・共通ページは `top`）、`id2`＝第2階層（トップは `index`）、`id3`＝`text`／`banner`。楽天アフィリエイト（`84XAEQ`）と画像の `src` は対象外）。`ads.json` には A8.net のコードをそのまま入れればよい |
 | `scripts/add_sport.sh`・`scripts/write_beginner_articles.sh` | 競技の追加（`docs/routines/add-sport.md`）・初心者向けの記事4本（`docs/routines/beginner-articles.md`）を Claude Code で実行。下書きPRまで。Claude Code の中では `/add-sport`・`/beginner-articles`（`.claude/skills/`） |
 | `scripts/run_official_check.sh` | 競技を指定して公式情報チェック（`sports/<slug>/routines/official-check.md`）を Claude Code で実行。下書きPRまで |
+| `scripts/post_to_x.py`・`scripts/x_state.sh`・`.github/workflows/x-post*.yml` | 新着（大会・記事・ガイド）の X への自動投稿。ビルドが `/feed.json` を作り、未投稿のものを `dry-run`／`approval`（Issue で承認）／`auto` で投稿する。投稿済みの記録は `x-state` ブランチ。手順は `docs/x-post.md` |
 | `docs/submissions.md` | 情報掲載・投稿の受付（Google フォーム）から公開・非公開化までの手順 |
 | `docs/preview.md`・`scripts/mark_preview.py` | PR ごとのテストサイト（Cloudflare Pages）の設定と、ページをテスト用にする処理 |
 | `dist/` | 生成物（git 管理外） |

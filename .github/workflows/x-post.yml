@@ -1,0 +1,62 @@
+name: x-post
+# CoreSports の新着を X に投稿する（定期実行）。モードはリポジトリ変数 X_POST_MODE（dry-run / approval / auto。未設定は approval）。
+#   dry-run  : 投稿せず、投稿予定の文面をログに出す
+#   approval : 投稿案を Issue（ラベル x-draft）にする。ラベル approved を付けると x-post-approved が投稿する
+#   auto     : そのまま投稿する
+# 投稿済みの記録（data/x_posted.json）は、保護された main には書けないので x-state ブランチに置く（scripts/x_state.sh）。
+# 23:00〜7:00（日本時間）の投稿は scripts/post_to_x.py が止める。失敗したら Issue（ラベル x-error）を作る。
+# 手順・Secrets は docs/x-post.md。
+on:
+  schedule:
+    - cron: "15 3 * * *"    # 毎日 12:15（日本時間）
+    - cron: "30 10 * * *"   # 毎日 19:30（日本時間）
+    - cron: "0 11 * * 5"    # 金曜 20:00（日本時間）。今週末の大会のまとめはこの回で出す
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "モード（空なら変数 X_POST_MODE、それも空なら approval）"
+        type: choice
+        options: ["", dry-run, approval, auto]
+        default: ""
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: x-post     # 状態ファイルの書き込みが重ならないよう、x-post-approved と同じグループ
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      X_STATE_FILE: state/data/x_posted.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # feed.json の published_at（初回コミット日時）に履歴が要る
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 投稿済みの記録（x-state ブランチ）を用意
+        run: scripts/x_state.sh prepare
+      - name: サイトをビルドして feed.json を作る
+        run: python3 build.py
+      - name: 投稿
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          MODE: ${{ inputs.mode || vars.X_POST_MODE || 'approval' }}
+        run: python3 scripts/post_to_x.py run --mode "$MODE" 2>&1 | tee x_post.log
+      - name: 投稿済みの記録を保存
+        if: always()
+        run: scripts/x_state.sh commit
+      - name: 失敗を Issue にする
+        if: failure()
+        run: scripts/x_state.sh error x_post.log

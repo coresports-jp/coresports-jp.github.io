@@ -137,6 +137,13 @@ def load_feeds(site):
     return feeds
 
 
+def write_feed_json(feeds):
+    """全競技の掲載アイテムを dist/feed.json に（X への自動投稿などの外部連携用。公開してよい情報だけ）。"""
+    items = [it for f in feeds for it in f.get("feed_items", [])]
+    items.sort(key=lambda it: (it["published_at"], it["id"]), reverse=True)
+    (DIST / "feed.json").write_text(json.dumps({"items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def weekend_range(today):
     """直近の週末（土・日）。土日なら今日を含む週末。"""
     import datetime as dt
@@ -383,6 +390,7 @@ def main(today=None):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(out_html, encoding="utf-8")
         print("生成: %s" % out.relative_to(ROOT))
+    write_feed_json(load_feeds(site))
     shutil.rmtree(DIST / "_feeds", ignore_errors=True)   # 各競技の要約は入口の生成にだけ使う（公開しない）
 
 
