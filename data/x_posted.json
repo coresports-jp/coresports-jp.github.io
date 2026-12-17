@@ -721,6 +721,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/powerlifting/notes/beginner-watch-nationals/": {
+   "at": "2026-12-17T14:35:13+09:00",
+   "tweet_id": "2133435832816242730"
+  },
   "/squash/events/aida-championships-2027-winter/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -858,6 +862,15 @@
    "note": "初回登録（投稿していない）"
   }
  },
- "posts": [],
+ "posts": [
+  {
+   "at": "2026-12-17T14:35:13+09:00",
+   "keys": [
+    "/powerlifting/notes/beginner-watch-nationals/"
+   ],
+   "kind": "article",
+   "tweet_id": "2133435832816242730"
+  }
+ ],
  "version": 1
 }
