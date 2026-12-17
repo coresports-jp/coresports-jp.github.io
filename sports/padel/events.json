@@ -567,9 +567,13 @@
         {
           "label": "日本パデル協会 ニュース",
           "url": "https://www.japanpadel.com/news/"
+        },
+        {
+          "label": "第10回ダンロップ全日本パデル選手権 公式結果",
+          "url": "https://www.japanpadel.com/2026/news/3355/"
         }
       ],
-      "checked_at": "2026-11-30",
+      "checked_at": "2026-12-17",
       "games": [
         {
           "division": "男子",
@@ -585,9 +589,19 @@
         {
           "date": "2026-11-30",
           "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "公式結果のページを results_links に追加"
         }
       ],
-      "review_notes": "男子の大会ページ（PPS）は開催施設が空欄。会場は女子の大会ページの記載（予選・本戦とも PADEL DOJO）と大会概要による。"
+      "review_notes": "男子の大会ページ（PPS）は開催施設が空欄。会場は女子の大会ページの記載（予選・本戦とも PADEL DOJO）と大会概要による。",
+      "results_links": [
+        {
+          "label": "公式結果（日本パデル協会 ニュース）",
+          "url": "https://www.japanpadel.com/2026/news/3355/"
+        }
+      ]
     },
     {
       "id": "jpc10-main-amagasaki",
@@ -607,9 +621,13 @@
         {
           "label": "日本パデル協会 ニュース",
           "url": "https://www.japanpadel.com/news/"
+        },
+        {
+          "label": "第10回ダンロップ全日本パデル選手権 公式結果",
+          "url": "https://www.japanpadel.com/2026/news/3355/"
         }
       ],
-      "checked_at": "2026-11-30",
+      "checked_at": "2026-12-17",
       "games": [
         {
           "division": "男子",
@@ -625,9 +643,19 @@
         {
           "date": "2026-11-30",
           "change": "掲載開始（公式の大会ページで日程・施設を確認）"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "公式結果のページを results_links に追加"
         }
       ],
-      "review_notes": "観戦は PPS の大会ページの「観客の観戦：あり」による。入場料・配信は未確認。"
+      "review_notes": "観戦は PPS の大会ページの「観客の観戦：あり」による。入場料・配信は未確認。",
+      "results_links": [
+        {
+          "label": "公式結果（日本パデル協会 ニュース）",
+          "url": "https://www.japanpadel.com/2026/news/3355/"
+        }
+      ]
     },
     {
       "id": "chigasaki-future2-w",
