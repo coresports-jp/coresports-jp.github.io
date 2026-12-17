@@ -31,12 +31,23 @@ jobs:
         run: scripts/x_state.sh prepare
       - name: 承認された文面を投稿
         env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_TOKEN_OUT: ${{ runner.temp }}/x_refresh_token
           ISSUE: ${{ github.event.issue.number }}
         run: python3 scripts/post_to_x.py approved --issue "$ISSUE" 2>&1 | tee x_post.log
+      - name: 新しい更新用トークンを Secrets に書き戻す
+        # 更新用トークンは使い捨て。更新したら必ず書き戻す（権限を絞った PAT：このリポジトリの Secrets の書き込みだけ）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.X_SECRETS_PAT }}
+          X_TOKEN_OUT: ${{ runner.temp }}/x_refresh_token
+        run: |
+          if [ -s "$X_TOKEN_OUT" ]; then
+            gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$X_TOKEN_OUT"
+            rm -f "$X_TOKEN_OUT"
+          fi
       - name: 投稿済みの記録を保存
         if: always()
         run: scripts/x_state.sh commit
