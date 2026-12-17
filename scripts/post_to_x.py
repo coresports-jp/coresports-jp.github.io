@@ -15,14 +15,12 @@
   weekend  金曜 20 時以降の実行だけ。その週の土日に開催の大会を最大4件
 1日の合計は最大4本（超えた分は翌日以降）。1回の実行では最大 --max-per-run 本（既定2）。23:00〜7:00（日本時間）は投稿しない。
 
-キーは環境変数 X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_TOKEN_SECRET。ログにも出さない。
+認証は OAuth 2.0。環境変数 X_CLIENT_ID / X_CLIENT_SECRET / X_REFRESH_TOKEN（更新後の値は X_TOKEN_OUT のファイルへ）。ログにも出さない。
 Issue の作成・更新には GITHUB_TOKEN と GITHUB_REPOSITORY を使う。
 """
 import argparse
 import base64
 import datetime as dt
-import hashlib
-import hmac
 import json
 import os
 import re
@@ -269,35 +267,63 @@ def count_today(entries, today):
     return total, single
 
 
-# ---------- X API v2（OAuth 1.0a・User context） ----------
+# ---------- X API v2（OAuth 2.0・User context） ----------
+# 2026-12-01 以降に作ったアプリは OAuth 1.0a が使えないので、更新用トークン（refresh token）で
+# アクセストークン（約2時間）を取り直して Bearer で投稿する。更新用トークンは使い捨てで、
+# 更新のたびに新しい値が返る。新しい値は X_TOKEN_OUT のファイルに書き出し、ワークフローが Secrets に書き戻す。
 
-def _pct(s):
-    return urllib.parse.quote(str(s), safe="~")
+TOKEN_URL = "https://api.x.com/2/oauth2/token"
 
 
-def oauth_header(method, url, creds, nonce=None, timestamp=None):
-    params = {"oauth_consumer_key": creds["X_API_KEY"], "oauth_nonce": nonce or secrets.token_hex(16),
-              "oauth_signature_method": "HMAC-SHA1", "oauth_timestamp": str(timestamp or int(time.time())),
-              "oauth_token": creds["X_ACCESS_TOKEN"], "oauth_version": "1.0"}
-    base = "&".join([method.upper(), _pct(url), _pct("&".join("%s=%s" % (_pct(k), _pct(v)) for k, v in sorted(params.items())))])
-    key = "%s&%s" % (_pct(creds["X_API_SECRET"]), _pct(creds["X_ACCESS_TOKEN_SECRET"]))
-    params["oauth_signature"] = base64.b64encode(hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join('%s="%s"' % (_pct(k), _pct(v)) for k, v in sorted(params.items()))
+_CREDS = {}
 
 
 def credentials():
-    names = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET")
-    missing = [n for n in names if not os.environ.get(n)]
-    if missing:
-        raise SystemExit("X のキーが未設定です（環境変数名: %s）" % ", ".join(missing))
-    return {n: os.environ[n] for n in names}
+    """1回の実行では同じ辞書を使い回す（更新用トークンは使い捨てなので、更新は1回だけにする）。"""
+    if not _CREDS:
+        names = ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN")
+        missing = [n for n in names if not os.environ.get(n)]
+        if missing:
+            raise SystemExit("X の認証情報が未設定です（環境変数名: %s）" % ", ".join(missing))
+        _CREDS.update({n: os.environ[n] for n in names})
+    return _CREDS
+
+
+def refresh_access_token(creds):
+    """更新用トークンでアクセストークンを取り直す。新しい更新用トークンは直ちにファイルへ書く（ログには出さない）。"""
+    basic = base64.b64encode(("%s:%s" % (creds["X_CLIENT_ID"], creds["X_CLIENT_SECRET"])).encode()).decode()
+    body = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": creds["X_REFRESH_TOKEN"],
+                                   "client_id": creds["X_CLIENT_ID"]}).encode()
+    req = urllib.request.Request(TOKEN_URL, data=body, method="POST",
+                                 headers={"Authorization": "Basic " + basic, "Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            tok = json.loads(r.read())
+    except urllib.error.HTTPError as ex:   # 本文のうちエラーの説明だけを出す（トークンは出さない）
+        try:
+            err = json.loads(ex.read().decode("utf-8", "replace"))
+            detail = "%s %s" % (err.get("error", ""), err.get("error_description", ""))
+        except ValueError:
+            detail = ""
+        raise RuntimeError("X のトークン更新が %d を返しました: %s" % (ex.code, detail.strip()[:300]))
+    creds["access_token"] = tok["access_token"]
+    new_refresh = tok.get("refresh_token")
+    if new_refresh:
+        creds["X_REFRESH_TOKEN"] = new_refresh
+        out = os.environ.get("X_TOKEN_OUT")
+        if out:
+            fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w") as f:
+                f.write(new_refresh)
+    return creds["access_token"]
 
 
 def post_tweet(text, creds):
     if weighted_len(text) > MAX_WEIGHT:
         raise RuntimeError("文字数が上限を超えています（%d/%d）" % (weighted_len(text), MAX_WEIGHT))
+    token = creds.get("access_token") or refresh_access_token(creds)   # 1回の実行で更新は1回だけ
     req = urllib.request.Request(TWEET_URL, data=json.dumps({"text": text}).encode(), method="POST",
-                                 headers={"Authorization": oauth_header("POST", TWEET_URL, creds), "Content-Type": "application/json"})
+                                 headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read())["data"]["id"]

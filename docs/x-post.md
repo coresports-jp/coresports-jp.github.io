@@ -36,10 +36,11 @@ CoreSports の新着（大会・記事・ガイド）を X に投稿する仕組
 
 ## 設定（最初に1回）
 
-1. X の開発者ポータルで、アプリの権限を **Read and write** にしてから、API Key・API Key Secret・Access Token・Access Token Secret を作る（権限を変えたあとにトークンを作り直す）。
-2. Settings → Secrets and variables → Actions → Secrets に `X_API_KEY`・`X_API_SECRET`・`X_ACCESS_TOKEN`・`X_ACCESS_TOKEN_SECRET`。
-3. Settings → Actions → General → Workflow permissions は「Read and write」、「Allow GitHub Actions to create and approve pull requests」は不要。
-4. 初回は、まず `dry-run` で手動実行して文面を確かめ、そのあと `approval` のまま（変数を作らなければ `approval`）にする。最初の定期実行（または `approval`/`auto` の手動実行）で、いまある全アイテムを投稿済みとして登録する。
+1. X の開発者ポータルで、アプリのユーザー認証を **OAuth 2.0・Web App（機密クライアント）・Read and write** にし、Callback URI に `http://127.0.0.1:8080/callback` を登録する。2026-12-01 以降に作ったアプリは OAuth 1.0a が使えないので、OAuth 2.0 を使う（Consumer Key / Access Token は使わない）。
+2. 手元で `python3 scripts/x_auth.py` を1回実行する。Client ID・Client Secret を入力（画面に出ない）→ ブラウザで許可 → 最初の更新用トークンを取り、Secrets の `X_CLIENT_ID`・`X_CLIENT_SECRET`・`X_REFRESH_TOKEN` に `gh secret set` で直接登録する。
+3. 更新用トークンは**使い捨て**（実行のたびに新しい値になり、古い値は無効）。ワークフローが更新後の値を Secrets の `X_REFRESH_TOKEN` に書き戻すため、**`X_SECRETS_PAT`** を Secrets に登録する：fine-grained PAT（対象はこのリポジトリのみ、Repository permissions は **Secrets: Read and write** だけ。有効期限を設けたら、切れる前に作り直す）。リポジトリが公開なので、トークンを `x-state` ブランチなどの git には置かない。
+4. Settings → Actions → General → Workflow permissions は「Read and write」、「Allow GitHub Actions to create and approve pull requests」は不要。
+5. 初回は、まず `dry-run` で手動実行して文面を確かめ、そのあと `approval` のまま（変数を作らなければ `approval`）にする。最初の定期実行（または `approval`/`auto` の手動実行）で、いまある全アイテムを投稿済みとして登録する。
 
 ## 投稿済みの記録
 
@@ -49,7 +50,7 @@ CoreSports の新着（大会・記事・ガイド）を X に投稿する仕組
 
 ## 失敗したとき
 
-実行が失敗すると、ログの末尾つきの Issue（ラベル `x-error`）ができる。ログにキーは出ない。X が 403 を返すのは、権限が Read のまま・同じ文面の重複・無料枠の上限などが多い。成功した投稿は失敗した回でも記録される。
+実行が失敗すると、ログの末尾つきの Issue（ラベル `x-error`）ができる。ログにキーは出ない。X が 401 を返すのは、更新用トークンが無効のとき（二重に使った・Secrets への書き戻しに失敗した・アプリで再生成した）。`python3 scripts/x_auth.py` をやり直す。X が 403 を返すのは、権限が Read のまま・同じ文面の重複・無料枠の上限などが多い。成功した投稿は失敗した回でも記録される。
 
 ## 注意
 

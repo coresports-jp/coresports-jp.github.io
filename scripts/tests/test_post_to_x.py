@@ -4,6 +4,8 @@
   python3 scripts/tests/test_post_to_x.py
 """
 import datetime as dt
+import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -213,23 +215,82 @@ class IssueTest(unittest.TestCase):
         self.assertEqual(X.parse_issue(body).text, "直した文")
 
 
-class OAuthTest(unittest.TestCase):
-    def test_header_fields(self):
-        creds = {"X_API_KEY": "ck", "X_API_SECRET": "cs", "X_ACCESS_TOKEN": "at", "X_ACCESS_TOKEN_SECRET": "ts"}
-        h = X.oauth_header("POST", "https://api.x.com/2/tweets", creds, nonce="n", timestamp=1)
-        self.assertTrue(h.startswith("OAuth "))
-        for part in ('oauth_consumer_key="ck"', 'oauth_token="at"', 'oauth_nonce="n"', 'oauth_timestamp="1"', 'oauth_signature_method="HMAC-SHA1"'):
-            self.assertIn(part, h)
-        self.assertNotIn("oauth_consumer_secret", h)   # 秘密は署名にだけ使い、ヘッダーには載せない
-        self.assertEqual(h, X.oauth_header("POST", "https://api.x.com/2/tweets", creds, nonce="n", timestamp=1))   # 同じ入力は同じ署名
+class OAuth2Test(unittest.TestCase):
+    """トークン更新と Bearer 投稿（HTTP は差し替え、ネットワークには出ない）。"""
 
-    def test_signature_value(self):
-        import base64, hashlib, hmac
-        creds = {"X_API_KEY": "ck", "X_API_SECRET": "cs", "X_ACCESS_TOKEN": "at", "X_ACCESS_TOKEN_SECRET": "ts"}
-        base = ("POST&https%3A%2F%2Fapi.x.com%2F2%2Ftweets&oauth_consumer_key%3Dck%26oauth_nonce%3Dn%26oauth_signature_method%3DHMAC-SHA1"
-                "%26oauth_timestamp%3D1%26oauth_token%3Dat%26oauth_version%3D1.0")
-        sig = base64.b64encode(hmac.new(b"cs&ts", base.encode(), hashlib.sha1).digest()).decode()
-        self.assertIn('oauth_signature="%s"' % X._pct(sig), X.oauth_header("POST", "https://api.x.com/2/tweets", creds, nonce="n", timestamp=1))
+    class Resp:
+        def __init__(self, data):
+            self.data = data
+
+        def read(self):
+            return json.dumps(self.data).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def setUp(self):
+        import tempfile
+        self.out = Path(tempfile.mkdtemp()) / "new_refresh"
+        self.reqs = []
+        self._open = X.urllib.request.urlopen
+        self._env = dict(os.environ)
+        os.environ["X_TOKEN_OUT"] = str(self.out)
+
+        def fake(req, timeout=0):
+            self.reqs.append(req)
+            if req.full_url == X.TOKEN_URL:
+                return self.Resp({"access_token": "AT1", "refresh_token": "RT2", "expires_in": 7200})
+            return self.Resp({"data": {"id": "t%d" % len(self.reqs)}})
+        X.urllib.request.urlopen = fake
+
+    def tearDown(self):
+        import shutil
+        X.urllib.request.urlopen = self._open
+        os.environ.clear()
+        os.environ.update(self._env)
+        shutil.rmtree(self.out.parent)
+
+    def creds(self):
+        return {"X_CLIENT_ID": "cid", "X_CLIENT_SECRET": "csec", "X_REFRESH_TOKEN": "RT1"}
+
+    def test_refresh_then_bearer_post(self):
+        c = self.creds()
+        self.assertEqual(X.post_tweet("こんにちは", c), "t2")
+        tok, tweet = self.reqs
+        import base64
+        self.assertEqual(tok.get_header("Authorization"), "Basic " + base64.b64encode(b"cid:csec").decode())
+        self.assertIn(b"grant_type=refresh_token", tok.data)
+        self.assertIn(b"refresh_token=RT1", tok.data)
+        self.assertEqual(tweet.get_header("Authorization"), "Bearer AT1")
+
+    def test_new_refresh_token_saved_and_private(self):
+        X.post_tweet("a", self.creds())
+        self.assertEqual(self.out.read_text(), "RT2")
+        self.assertEqual(self.out.stat().st_mode & 0o777, 0o600)
+
+    def test_refresh_only_once_per_run(self):
+        c = self.creds()
+        X.post_tweet("a", c)
+        X.post_tweet("b", c)
+        self.assertEqual(sum(r.full_url == X.TOKEN_URL for r in self.reqs), 1)
+
+    def test_credentials_are_cached(self):
+        X._CREDS.clear()
+        os.environ.update({"X_CLIENT_ID": "i", "X_CLIENT_SECRET": "s", "X_REFRESH_TOKEN": "r"})
+        a = X.credentials()
+        a["access_token"] = "x"
+        self.assertIs(X.credentials(), a)
+        X._CREDS.clear()
+
+    def test_missing_credentials(self):
+        X._CREDS.clear()
+        for n in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"):
+            os.environ.pop(n, None)
+        with self.assertRaises(SystemExit):
+            X.credentials()
 
 
 class FlowTest(unittest.TestCase):
