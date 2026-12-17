@@ -705,15 +705,20 @@
           "url": "https://japanpickleball.org/official/trial-events/#e-sakai"
         }
       ],
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-17",
       "summary": "主催は森ピックルの会。未経験の人・ビギナー向けに、ルールとマナーを基本から教える体験会。レンタルのパドルあり。",
       "beginner": true,
       "history": [
         {
           "date": "2026-12-03",
           "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "体験会ページ（最終更新2026-12-12）に掲載がなくなった。削除せず注記。主催者に要確認"
         }
-      ]
+      ],
+      "status_note": "体験会ページに掲載がなくなった（主催者に要確認）"
     },
     {
       "id": "nankai-osaka-open-2027",
