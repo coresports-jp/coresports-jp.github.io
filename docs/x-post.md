@@ -38,7 +38,7 @@ CoreSports の新着（大会・記事・ガイド）を X に投稿する仕組
 
 1. X の開発者ポータルで、アプリのユーザー認証を **OAuth 2.0・Web App（機密クライアント）・Read and write** にし、Callback URI に `http://127.0.0.1:8080/callback` を登録する。2026-12-01 以降に作ったアプリは OAuth 1.0a が使えないので、OAuth 2.0 を使う（Consumer Key / Access Token は使わない）。
 2. 手元で `python3 scripts/x_auth.py` を1回実行する。Client ID・Client Secret を入力（画面に出ない）→ ブラウザで許可 → 最初の更新用トークンを取り、Secrets の `X_CLIENT_ID`・`X_CLIENT_SECRET`・`X_REFRESH_TOKEN` に `gh secret set` で直接登録する。
-3. 更新用トークンは**使い捨て**（実行のたびに新しい値になり、古い値は無効）。ワークフローが更新後の値を Secrets の `X_REFRESH_TOKEN` に書き戻すため、**`X_SECRETS_PAT`** を Secrets に登録する：fine-grained PAT（対象はこのリポジトリのみ、Repository permissions は **Secrets: Read and write** だけ。有効期限を設けたら、切れる前に作り直す）。リポジトリが公開なので、トークンを `x-state` ブランチなどの git には置かない。
+3. 更新用トークンは**使い捨て**（実行のたびに新しい値になり、古い値は無効）。ワークフローが更新後の値を Secrets の `X_REFRESH_TOKEN` に書き戻すため、**`X_SECRETS_PAT`** を Secrets に登録する：fine-grained PAT（対象はこのリポジトリのみ、Repository permissions は **Secrets: Read and write** だけ。有効期限を設けたら、切れる前に作り直す）。リポジトリが公開なので、トークンを `x-state` ブランチなどの git には置かない。投稿の前に、この PAT で Secrets に書き込めるか（テスト用の Secret `X_PREFLIGHT`）を確かめ、書けなければ更新用トークンを使わずに止める（Resource owner・対象リポジトリ・権限の誤りで、新しいトークンを失わないため）。更新用トークンを失ったら、Developer Portal で OAuth 2.0 のアクセストークンを再発行し、出たリフレッシュトークンを `X_REFRESH_TOKEN` に登録し直す。
 4. Settings → Actions → General → Workflow permissions は「Read and write」、「Allow GitHub Actions to create and approve pull requests」は不要。
 5. 初回は、まず `dry-run` で手動実行して文面を確かめ、そのあと `approval` のまま（変数を作らなければ `approval`）にする。最初の定期実行（または `approval`/`auto` の手動実行）で、いまある全アイテムを投稿済みとして登録する。
 

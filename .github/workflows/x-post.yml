@@ -44,6 +44,20 @@ jobs:
           python-version: "3.12"
       - name: 投稿済みの記録（x-state ブランチ）を用意
         run: scripts/x_state.sh prepare
+      - name: Secrets への書き戻し権限を確認（更新用トークンを使う前に）
+        # 更新用トークンは使い捨て。書き戻せない状態で更新すると、新しいトークンが失われて投稿が止まる。
+        # PAT で Secrets に書けることを先に確かめ、書けなければ更新せずに止める。
+        if: ${{ (inputs.mode || vars.X_POST_MODE || 'approval') != 'dry-run' }}
+        env:
+          GH_TOKEN: ${{ secrets.X_SECRETS_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ] || ! gh secret set X_PREFLIGHT --repo "$GITHUB_REPOSITORY" --body ok >/dev/null 2>x_preflight.err; then
+            { echo "X_SECRETS_PAT で Secrets に書き込めません。投稿せず、更新用トークンも使わずに止めました。"
+              echo "PAT の対象（Resource owner・リポジトリ）と、権限 Secrets: Read and write を確認してください。"
+              [ -z "$GH_TOKEN" ] && echo "（X_SECRETS_PAT が空です）"
+              sed 's/github_pat_[A-Za-z0-9_]*/***/g' x_preflight.err 2>/dev/null | head -5; } | tee x_post.log
+            exit 1
+          fi
       - name: サイトをビルドして feed.json を作る
         run: python3 build.py
       - name: 投稿
