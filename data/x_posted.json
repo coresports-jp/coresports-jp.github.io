@@ -377,6 +377,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/orienteering/events/kaga2027-2/": {
+   "at": "2026-12-20T18:19:46+09:00",
+   "tweet_id": "2134579502030413865"
+  },
   "/orienteering/events/kaga2027/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -593,6 +597,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/parkour/notes/beginner-stay-safe/": {
+   "at": "2026-12-20T18:19:46+09:00",
+   "tweet_id": "2134579502936424547"
+  },
   "/parkour/notes/beginner-what-is-parkour/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -745,6 +753,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/squash/events/magic-open29-2027/": {
+   "at": "2026-12-20T18:19:46+09:00",
+   "tweet_id": "2134579502030413865"
+  },
   "/squash/events/mtj-cup-hiroshima-winter6/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -878,6 +890,23 @@
    ],
    "kind": "article",
    "tweet_id": "2134575660849086726"
+  },
+  {
+   "at": "2026-12-20T18:19:46+09:00",
+   "keys": [
+    "/squash/events/magic-open29-2027/",
+    "/orienteering/events/kaga2027-2/"
+   ],
+   "kind": "new",
+   "tweet_id": "2134579502030413865"
+  },
+  {
+   "at": "2026-12-20T18:19:46+09:00",
+   "keys": [
+    "/parkour/notes/beginner-stay-safe/"
+   ],
+   "kind": "article",
+   "tweet_id": "2134579502936424547"
   }
  ],
  "version": 1
