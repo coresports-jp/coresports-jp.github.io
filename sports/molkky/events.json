@@ -102,6 +102,12 @@
    "official_name": "月いちモルック 12月19日開催",
    "category": "体験会・練習会",
    "official_url": "https://molkky.jp/trial/16271/"
+  },
+  "ishigaki-molkky": {
+   "name": "2027石垣島モルック大会",
+   "official_name": "2027石垣島モルック大会",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34646/"
   }
  },
  "venues": [
@@ -188,6 +194,12 @@
    "name": "高松市国分寺B&G海洋センター",
    "region": "香川",
    "area": "香川県高松市"
+  },
+  {
+   "id": "ishigaki-chuo-park",
+   "name": "石垣市中央運動公園・屋内練習場",
+   "region": "沖縄",
+   "area": "沖縄県石垣市"
   }
  ],
  "teams": [],
@@ -755,6 +767,78 @@
     }
    ],
    "review_notes": "大会ページの英語の住所が日本語の住所と異なる。開催地の名称（ふれあいの森総合公園）だけを掲載。追加エントリーは2026-12-01〜12-13。"
+  },
+  {
+   "id": "seishin-taiken-0114",
+   "series": "seishin-taiken",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2027-01-14",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34658/"
+    }
+   ],
+   "checked_at": "2026-12-20",
+   "summary": "主催はカレッジ・ネクスト モルック部。参加無料の体験会で、当日の申込もできる。",
+   "history": [
+    {
+     "date": "2026-12-20",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "seishin-taiken-0128",
+   "series": "seishin-taiken",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2027-01-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/34659/"
+    }
+   ],
+   "checked_at": "2026-12-20",
+   "summary": "主催はカレッジ・ネクスト モルック部。参加無料の体験会で、当日の申込もできる。",
+   "history": [
+    {
+     "date": "2026-12-20",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "ishigaki-molkky-0228",
+   "series": "ishigaki-molkky",
+   "category": "一般大会",
+   "round": "チーム戦（3〜6名）",
+   "region": "沖縄",
+   "venue_id": "ishigaki-chuo-park",
+   "date": "2027-02-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34646/"
+    }
+   ],
+   "checked_at": "2026-12-20",
+   "summary": "主催はモルック石垣島（日本モルック協会の地域登録団体）。チーム戦で、1チーム3〜6人（試合に出るのは3〜4人）。申込は先着順で、募集は96チーム。",
+   "history": [
+    {
+     "date": "2026-12-20",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
   }
  ]
 }
