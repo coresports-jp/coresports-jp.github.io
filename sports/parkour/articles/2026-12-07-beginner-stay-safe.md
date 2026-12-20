@@ -2,7 +2,8 @@
 title: 安全に続けるために：許可・ルール・無断練習を勧めない理由
 slug: beginner-stay-safe
 date: 2026-12-07
-status: draft
+status: published
+reviewed_at: 2026-12-20
 type: feature
 author: editorial
 summary: パルクールを長く続けるための安全管理、場所の許可とルール、緊急時の動き方を、日本パルクール協会の「安全と倫理」にそって整理しました。
