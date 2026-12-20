@@ -74,6 +74,21 @@ def abs_url(ctx, path=""):
     return ctx["site"]["base_url"].rstrip("/") + "/" + path.lstrip("/")
 
 
+def x_account():
+    """公式の X アカウント（portal/site.json の x_url・x_handle）。(URL, ハンドル) を返す。"""
+    d = L.load_json(L.REPO / "portal" / "site.json")   # フォームの設定と違い、テストでも差し替えない
+    url, handle = d.get("x_url", ""), d.get("x_handle", "")
+    if not url.startswith("https://x.com/") or not handle.startswith("@"):
+        raise SystemExit("portal/site.json の x_url（https://x.com/…）と x_handle（@…）が必要です")
+    return url, handle
+
+
+def x_follow(url, handle):
+    """記事・ガイド・大会ページの末尾の「Xでフォロー」。リンクを押したときだけ X を開く。"""
+    return ('<section class="wrap narrow x-follow" aria-label="Xでフォロー"><p><a class="share-btn share-x" href="%s" target="_blank" rel="noopener noreferrer">Xでフォロー</a>'
+            '<span class="fine"> 新着の大会・記事を %s でお知らせしています。</span></p></section>\n') % (e(url), e(handle))
+
+
 def jsonld(obj):
     """構造化データ（JSON-LD）。ページに表示している内容だけを入れる。"""
     return '<script type="application/ld+json">%s</script>\n' % json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
@@ -97,7 +112,11 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     if site.get("base_url") and kind != "404":
         canonical = '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (e(url), e(url))
     img = image or site.get("hero_image", "static/img/hero.jpg")
-    canonical += '<meta property="og:image" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n' % e(abs_url(ctx, img))
+    xurl, xhandle = x_account()
+    canonical += ('<meta property="og:image" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n'
+                  '<meta name="twitter:site" content="%s">\n') % (e(abs_url(ctx, img)), e(xhandle))
+    if kind in ("article", "event", "guide"):
+        content += x_follow(xurl, xhandle)
     if noindex or kind == "404":
         canonical += '<meta name="robots" content="noindex">\n'
     canonical += "".join(jsonld(x) for x in ld if x)
@@ -118,6 +137,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     for k in ("brand", "sport_name", "sport_en", "governing_body", "org_url", "operator"):
         values[k] = e(site[k])
     values["site_title"] = e(site["title"])
+    values["x_url"], values["x_handle"] = e(xurl), e(xhandle)
     values["site_purpose"] = e(ctx["copy"].get("site_purpose", site["sport_name"] + "を知る・観る・プレーする人"))   # フッターの「〜のための独立系メディア」
     values["asset_v"] = ctx.setdefault("asset_v", asset_version())
     values["tracking_tags"] = tracking_tags(site)
@@ -1434,7 +1454,10 @@ def build_index(ctx):
     content = content.replace("HEROHTML", C(ctx, "hero_html"))
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": ctx["site"]["title"], "url": abs_url(ctx),
            "publisher": {"@type": "Organization", "name": ctx["site"]["operator"]}, "inLanguage": "ja"}
-    page("index.html", "%s｜%s" % (ctx["site"]["title"], ctx["site"]["tagline"]), content, ctx, kind="home", nav="home", ld=[org])
+    xurl, _ = x_account()
+    brand_org = {"@context": "https://schema.org", "@type": "Organization", "name": ctx["site"]["brand"], "alternateName": "コアスポ",
+                 "url": ctx["site"]["org_url"], "sameAs": [xurl]}
+    page("index.html", "%s｜%s" % (ctx["site"]["title"], ctx["site"]["tagline"]), content, ctx, kind="home", nav="home", ld=[org, brand_org])
 
 
 def build_calendar(ctx):
