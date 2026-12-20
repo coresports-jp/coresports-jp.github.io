@@ -1,6 +1,8 @@
 {
   "_comment": "運営者情報と全ページ共通の設定。ここを直して python3 build.py を実行する。",
   "brand": "CoreSports",
+  "x_url": "https://x.com/coresports_jp",
+  "x_handle": "@coresports_jp",
   "base_url": "https://coresports.jp/",
   "operator": "株式会社オクノテ",
   "representative": "清水覚",

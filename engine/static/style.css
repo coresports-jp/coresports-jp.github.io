@@ -721,3 +721,5 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .hero-video{opacity:0;transition:opacity .8s ease;pointer-events:none;animation:none!important}
 .hero-video.is-playing{opacity:1}
 .hero.has-video img.hero-bg{animation:none}
+.share-x{background:#000}
+.x-follow{margin:8px auto 28px}
