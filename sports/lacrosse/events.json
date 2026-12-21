@@ -4351,6 +4351,10 @@
           "teams": [
             "nittai-u",
             "kwansei-gakuin-u"
+          ],
+          "score": [
+            7,
+            5
           ]
         },
         {
@@ -4360,6 +4364,10 @@
           "teams": [
             "keio-u",
             "waseda-u"
+          ],
+          "score": [
+            9,
+            3
           ]
         }
       ],
@@ -4380,6 +4388,14 @@
       "summary": "各地区を勝ち抜いた大学チームが日本一を争う決勝。",
       "sources": [
         {
+          "label": "決勝戦男子 試合結果（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/64263/"
+        },
+        {
+          "label": "決勝戦女子 試合結果（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/64241/"
+        },
+        {
           "label": "準決勝 東京会場 試合結果・決勝の対戦カード（日本ラクロス協会）",
           "url": "https://www.lacrosse.gr.jp/news/64097/"
         },
@@ -4392,7 +4408,7 @@
           "url": "https://www.lacrosse.gr.jp/news/64181/"
         }
       ],
-      "checked_at": "2026-12-14",
+      "checked_at": "2026-12-21",
       "history": [
         {
           "date": "2026-11-28",
@@ -4409,6 +4425,10 @@
         {
           "date": "2026-12-14",
           "change": "公式の開催案内で男女それぞれの配信ページを確認して更新"
+        },
+        {
+          "date": "2026-12-21",
+          "change": "決勝の試合結果を追加（公式の試合結果ページ）"
         }
       ]
     },
@@ -4427,12 +4447,20 @@
         {
           "division": "男子",
           "start": "12:15",
-          "matchup": "KAWASAKI FALCONS vs 全日本大学選手権 優勝校"
+          "matchup": "KAWASAKI FALCONS vs 慶應義塾大学",
+          "teams": [
+            "kawasaki-falcons",
+            "keio-u"
+          ]
         },
         {
           "division": "女子",
           "start": "17:15",
-          "matchup": "NeO vs 全日本大学選手権 優勝校"
+          "matchup": "NeO vs 日本体育大学",
+          "teams": [
+            "neo",
+            "nittai-u"
+          ]
         }
       ],
       "tickets": {
@@ -4442,6 +4470,14 @@
       "streaming": [],
       "summary": "大学日本一と社会人クラブ日本一が男女各1試合で対戦する1日開催の決勝。開始時刻は予定です。",
       "sources": [
+        {
+          "label": "大学選手権 決勝戦男子 試合結果・A1の日程（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/64263/"
+        },
+        {
+          "label": "大学選手権 決勝戦女子 試合結果・A1の日程（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/64241/"
+        },
         {
           "label": "クラブ選手権 決勝戦男子 試合結果・A1の日程（日本ラクロス協会）",
           "url": "https://www.lacrosse.gr.jp/news/64072/"
@@ -4455,7 +4491,7 @@
           "url": "https://www.lacrosse.gr.jp/national_top/"
         }
       ],
-      "checked_at": "2026-12-10",
+      "checked_at": "2026-12-21",
       "history": [
         {
           "date": "2026-11-28",
@@ -4468,9 +4504,13 @@
         {
           "date": "2026-12-10",
           "change": "クラブ選手権の優勝チームが決まり対戦を更新。男子の開始時刻を公式の表記（12:15・予定）に合わせて修正"
+        },
+        {
+          "date": "2026-12-21",
+          "change": "大学選手権の優勝校が決まり対戦を更新（公式の試合結果ページ）"
         }
       ],
-      "review_notes": "配信の個別案内は未確認（ページ内に Japan Lacrosse Live トップへのリンクのみ）。出場チームは12/5・12/20の決勝後に確定。 男子の開始時刻は従来データ12:10、公式の大会ページ・試合結果ページは12:15で、公式に合わせた。大学の優勝校は12/20の決勝後に確定。"
+      "review_notes": "配信の個別案内は未確認（ページ内に Japan Lacrosse Live トップへのリンクのみ）。開始時刻は公式の表記どおり予定（男子12:15・女子17:15）。"
     }
   ]
 }
