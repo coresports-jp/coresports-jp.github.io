@@ -1,0 +1,39 @@
+name: sns-stats
+# X 投稿の件数（確認待ち・投稿待ち・直近7日の公開）を、Notion のプロジェクト台帳の CoreSports の行に書き込む。
+# オクノテの自社事業ダッシュボードがこの値を読む。投稿はしない（読むだけ）。
+# 必要な設定：Secrets の NOTION_TOKEN、リポジトリ変数の NOTION_PAGE_ID。未設定なら件数を表示するだけで終わる。手順は docs/x-post.md。
+on:
+  schedule:
+    - cron: "0 22 * * *"    # 毎日 7:00（日本時間）
+    - cron: "45 10 * * *"   # 毎日 19:45（日本時間。夕方の投稿のあと）
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      X_STATE_FILE: state/data/x_posted.json
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_PAGE_ID: ${{ vars.NOTION_PAGE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 投稿済みの記録（x-state ブランチ）を読む
+        run: |
+          mkdir -p state/data
+          git fetch -q --depth 1 origin x-state 2>/dev/null && git show FETCH_HEAD:data/x_posted.json > state/data/x_posted.json || echo "x-state ブランチの記録がありません（直近7日の公開は0になります）"
+      - name: 件数を数えて Notion に書き込む
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$NOTION_PAGE_ID" ]; then
+            echo "NOTION_TOKEN または NOTION_PAGE_ID が未設定のため、件数を表示するだけにします"
+            python3 scripts/sns_stats_to_notion.py --dry-run
+          else
+            python3 scripts/sns_stats_to_notion.py
+          fi
