@@ -108,6 +108,12 @@
    "official_name": "2027石垣島モルック大会",
    "category": "一般大会",
    "official_url": "https://molkky.jp/tournament/34646/"
+  },
+  "seishin-taikai11": {
+   "name": "第11回 西神中央モルック大会",
+   "official_name": "第11回 西神中央モルック大会",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34966/"
   }
  },
  "venues": [
@@ -836,6 +842,30 @@
    "history": [
     {
      "date": "2026-12-20",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "seishin-taikai11",
+   "series": "seishin-taikai11",
+   "category": "一般大会",
+   "round": "チーム戦（2〜4名）",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2027-02-11",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34966/"
+    }
+   ],
+   "checked_at": "2026-12-21",
+   "summary": "主催はカレッジ・ネクスト モルック部。一般向けの大会で、申込は先着順（24チーム）。",
+   "history": [
+    {
+     "date": "2026-12-21",
      "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
     }
    ]
