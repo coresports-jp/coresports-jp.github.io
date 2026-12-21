@@ -56,3 +56,22 @@ CoreSports の新着（大会・記事・ガイド）を X に投稿する仕組
 
 - 定期実行は `main` をビルドして feed.json を作る。`main` にマージした直後は、公開（deploy）が終わるまで URL が開けないことがある。
 - 同じ文面は X が重複として拒否する。
+
+## 件数を Notion に送る（自社事業ダッシュボード用）
+
+`.github/workflows/sns-stats.yml` が毎日 7:00 と 19:45（日本時間）に、X 投稿の件数を Notion の「プロジェクト台帳」の CoreSports の行（`SNS確認待ち`・`SNS投稿待ち`・`SNS直近7日の公開`・`SNS集計日時`）に書き込む。本体は `scripts/sns_stats_to_notion.py`（標準ライブラリのみ。投稿はしない）。
+
+| 項目 | 数え方 |
+|---|---|
+| 確認待ち | 開いている Issue（ラベル `x-draft`）のうち `approved` が付いていないもの |
+| 投稿待ち | 開いている Issue（ラベル `x-draft`）のうち `approved` が付いているもの |
+| 直近7日の公開 | `x-state` ブランチの `data/x_posted.json` の `posts` のうち、`tweet_id` があり、いまから7日以内のもの |
+
+設定（1回だけ）：
+
+1. https://www.notion.so/profile/integrations で内部インテグレーションを作り、トークンをコピーする（機能は「コンテンツを更新」だけでよい）。
+2. Notion の「プロジェクト台帳」を開き、右上「…」→「接続」から、そのインテグレーションを追加する。
+3. このリポジトリの Settings → Secrets and variables → Actions で、Secret `NOTION_TOKEN`（手順1のトークン）と、Variable `NOTION_PAGE_ID`（台帳の CoreSports の行のページID）を登録する。
+4. Actions の「sns-stats」を「Run workflow」で一度動かし、台帳に数字が入ることを確かめる。
+
+どちらかが未設定のあいだは、件数をログに出すだけで終わる（失敗にはしない）。
