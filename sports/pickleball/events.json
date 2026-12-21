@@ -307,6 +307,12 @@
       "name": "みやき町北茂安体育館",
       "region": "佐賀",
       "area": "佐賀県三養基郡みやき町"
+    },
+    {
+      "id": "muraoka-civic-center",
+      "name": "村岡市民センター",
+      "region": "神奈川",
+      "area": "神奈川県藤沢市"
     }
   ],
   "teams": [],
@@ -770,12 +776,16 @@
           "url": "https://japanpickleball.org/news/detail-kumamoto-open-2027/"
         }
       ],
-      "checked_at": "2026-12-03",
-      "summary": "PJ 主催のオープン大会。熊本県立総合体育館で3日間の開催が予定されている。種目・エントリーの期間は、公式の大会ページで発表される。",
+      "checked_at": "2026-12-21",
+      "summary": "PJ 主催のオープン大会。熊本県立総合体育館で3日間の開催が予定されている。エントリーは12月28日18時から受付開始。種目は、公式の大会ページで発表される。",
       "history": [
         {
           "date": "2026-12-03",
           "change": "掲載開始（公式の大会ページで日程・会場を確認）"
+        },
+        {
+          "date": "2026-12-21",
+          "change": "公式の大会一覧・大会ページでエントリー受付開始（12月28日18時）を確認。種目は未発表"
         }
       ],
       "review_notes": "2026-12-03 時点で大会ページは「開催予定」。種目・申込期間は未発表。"
@@ -795,15 +805,20 @@
           "url": "https://japanpickleball.org/official/trial-events/#e-saga"
         }
       ],
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-21",
       "summary": "主催は佐賀ピックルボールクラブ。未経験の人・ビギナー向けに、基礎知識と基礎練習を行うみやき町民向けの体験会。参加費は無料。",
       "beginner": true,
       "history": [
         {
           "date": "2026-12-03",
           "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        },
+        {
+          "date": "2026-12-21",
+          "change": "体験会ページ（最終更新2026-12-19）に掲載がなくなった。削除せず注記。主催者に要確認"
         }
-      ]
+      ],
+      "status_note": "体験会ページに掲載がなくなった（主催者に要確認）"
     },
     {
       "id": "pj-niigata-open-2027",
@@ -834,6 +849,56 @@
         }
       ],
       "review_notes": "2026-12-03 時点で大会ページは「開催予定」。種目・申込期間は未発表。燕市民体育館の公式サイトは確認できず、リンクなし。"
+    },
+    {
+      "id": "trial-fujisawa-20270110",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "神奈川",
+      "venue_id": "muraoka-civic-center",
+      "date": "2027-01-10",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-fujisawa1"
+        }
+      ],
+      "checked_at": "2026-12-21",
+      "summary": "主催は一般社団法人 湘南横浜ピックルボール（Ocean Pickleball Club）。小学4年生以上の子どもと保護者の親子向けの体験会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
+    },
+    {
+      "id": "trial-fujisawa-20270124",
+      "series": "pj-trial-events",
+      "category": "体験会",
+      "round": "体験会",
+      "region": "神奈川",
+      "venue_id": "muraoka-civic-center",
+      "date": "2027-01-24",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "体験会の案内（ピックルボール日本連盟）",
+          "url": "https://japanpickleball.org/official/trial-events/#e-fujisawa2"
+        }
+      ],
+      "checked_at": "2026-12-21",
+      "summary": "主催は一般社団法人 湘南横浜ピックルボール（Ocean Pickleball Club）。小学4年生以上の子どもと保護者の親子向けの体験会。レンタルのパドルあり。",
+      "beginner": true,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "change": "掲載開始（ピックルボール日本連盟の体験会ページで日程・会場・主催を確認）"
+        }
+      ]
     }
   ]
 }
