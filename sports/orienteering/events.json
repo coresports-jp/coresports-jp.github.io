@@ -306,6 +306,12 @@
    "official_name": "加賀オリエンテーリング大会2027・石川県民大会Day2",
    "category": "一般大会",
    "official_url": "https://japan-o-entry.com/event/view/2832"
+  },
+  "okayama-kenmin-park": {
+   "name": "岡山県民パークオリエンテーリング大会",
+   "official_name": "令和8年度岡山県民パークオリエンテーリング大会(吉備中央公園)",
+   "category": "パークO",
+   "official_url": "https://japan-o-entry.com/event/view/2834"
   }
  },
  "venues": [
@@ -578,6 +584,12 @@
    "name": "幸岡",
    "region": "栃木",
    "area": "栃木県矢板市"
+  },
+  {
+   "id": "kibichuo-park",
+   "name": "吉備中央公園",
+   "region": "岡山",
+   "area": "岡山県"
   }
  ],
  "teams": [],
@@ -1931,6 +1943,35 @@
      "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
     }
    ]
+  },
+  {
+   "id": "okayama-kenmin-park",
+   "series": "okayama-kenmin-park",
+   "category": "パークO",
+   "round": "パークO",
+   "region": "岡山",
+   "venue_id": "kibichuo-park",
+   "date": "2027-03-07",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2834"
+    },
+    {
+     "label": "大会の公式サイト",
+     "url": "https://okayama-pref-olc.sakura.ne.jp/site/"
+    }
+   ],
+   "checked_at": "2026-12-21",
+   "summary": "主催は岡山県オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-21",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
   }
  ]
 }
