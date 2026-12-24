@@ -114,6 +114,12 @@
    "official_name": "第11回 西神中央モルック大会",
    "category": "一般大会",
    "official_url": "https://molkky.jp/tournament/34966/"
+  },
+  "seishin-kids13": {
+   "name": "第13回 西神中央モルック キッズ春休み大会",
+   "official_name": "第13回 西神中央モルック キッズ春休み大会",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/34969/"
   }
  },
  "venues": [
@@ -866,6 +872,30 @@
    "history": [
     {
      "date": "2026-12-21",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "seishin-kids13",
+   "series": "seishin-kids13",
+   "category": "一般大会",
+   "round": "キッズ（チーム戦）",
+   "region": "兵庫",
+   "venue_id": "seishin-plenty",
+   "date": "2027-03-22",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/34969/"
+    }
+   ],
+   "checked_at": "2026-12-24",
+   "summary": "主催はカレッジ・ネクスト モルック部。全員が中学生以下のチーム（2〜4名）で出る、子ども向けの大会。申込は先着順（24チーム）。",
+   "history": [
+    {
+     "date": "2026-12-24",
      "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
     }
    ]
