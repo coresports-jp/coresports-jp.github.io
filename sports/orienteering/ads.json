@@ -25,7 +25,13 @@
     "event-detail": {
       "size": "rect",
       "note": "大会ページ：詳細の下（道具・宿泊など）",
-      "items": []
+      "items": [
+        {
+          "kind": "affiliate",
+          "advertiser": "エルブレス",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1MCI2A+4ABU+I1NCH\" rel=\"nofollow sponsored noopener\" target=\"_blank\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"エルブレス（広告）\" src=\"https://www28.a8.net/svt/bgt?aid=261202435098&wid=001&eno=01&mid=s00000020001003031000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIH37+1MCI2A+4ABU+I1NCH\" alt=\"\">"
+        }
+      ]
     },
     "article-side": {
       "size": "rect",
