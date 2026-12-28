@@ -9,6 +9,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/archery/events/all-japan-shakaijin-60/": {
+   "at": "2026-12-28T20:24:57+09:00",
+   "tweet_id": "2137510110792384708"
+  },
   "/archery/guide/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -445,6 +449,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/orienteering/events/miyazaki2027/": {
+   "at": "2026-12-28T20:24:57+09:00",
+   "tweet_id": "2137510110792384708"
+  },
   "/orienteering/events/nagoya-parko/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -468,6 +476,10 @@
   "/orienteering/events/okayama-kenmin-yuga/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
+  },
+  "/orienteering/events/okazaki-shimin25/": {
+   "at": "2026-12-28T20:24:57+09:00",
+   "tweet_id": "2137510110792384708"
   },
   "/orienteering/events/okinawa2027-1/": {
    "at": "2026-12-17T01:35:04+09:00",
@@ -496,6 +508,10 @@
   "/orienteering/events/sugadaira2027/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
+  },
+  "/orienteering/events/takasaki35/": {
+   "at": "2026-12-28T20:24:57+09:00",
+   "tweet_id": "2137510110792384708"
   },
   "/orienteering/events/tohoku-univ50/": {
    "at": "2026-12-17T01:35:04+09:00",
@@ -801,6 +817,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/squash/events/rit-and-aim-open4/": {
+   "at": "2026-12-28T20:24:57+09:00",
+   "tweet_id": "2137510110792384708"
+  },
   "/squash/events/shizuoka-open10/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -808,6 +828,10 @@
   "/squash/events/the-squash-open-2026-winter/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
+  },
+  "/squash/events/tokyo-grade-tournament5/": {
+   "at": "2026-12-28T20:24:57+09:00",
+   "tweet_id": "2137510110792384708"
   },
   "/squash/events/yokohama-open5/": {
    "at": "2026-12-17T01:35:04+09:00",
@@ -973,6 +997,19 @@
    ],
    "kind": "new",
    "tweet_id": "2136043586869424201"
+  },
+  {
+   "at": "2026-12-28T20:24:57+09:00",
+   "keys": [
+    "/squash/events/rit-and-aim-open4/",
+    "/orienteering/events/takasaki35/",
+    "/squash/events/tokyo-grade-tournament5/",
+    "/orienteering/events/okazaki-shimin25/",
+    "/archery/events/all-japan-shakaijin-60/",
+    "/orienteering/events/miyazaki2027/"
+   ],
+   "kind": "new",
+   "tweet_id": "2137510110792384708"
   }
  ],
  "version": 1
