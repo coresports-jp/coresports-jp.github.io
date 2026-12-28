@@ -234,16 +234,16 @@ def article_cards(feeds, root, limit=None):
     arts = []
     for f in feeds:
         for a in f["articles"]:
-            arts.append(dict(a, sport=f["sport_name"], slug_sport=f["slug"]))
+            arts.append(dict(a, sport=f["sport_name"], slug_sport=f["slug"], path=a.get("path") or "notes/%s/" % a["slug"]))
     arts.sort(key=lambda a: (a["date"], a["slug"]), reverse=True)
     arts = arts[:limit] if limit else arts
     return "".join("""<article class="post">
-  <a class="post-cover" href="%s%s/notes/%s/" tabindex="-1" aria-hidden="true"><img src="%s%s/%s" alt="" loading="lazy" width="640" height="400">%s</a>
+  <a class="post-cover" href="%s%s/%s" tabindex="-1" aria-hidden="true"><img src="%s%s/%s" alt="" loading="lazy" width="640" height="400">%s</a>
   <div class="post-body"><p class="post-meta"><span class="chip chip-sport">%s</span><span>%s</span><time datetime="%s">%s</time></p>
-  <h3><a href="%s%s/notes/%s/" data-track="click_related_content">%s</a></h3><p>%s</p></div>
-</article>""" % (root, a["slug_sport"], a["slug"], root, a["slug_sport"], e(a["cover"]),
+  <h3><a href="%s%s/%s" data-track="click_related_content">%s</a></h3><p>%s</p></div>
+</article>""" % (root, a["slug_sport"], a["path"], root, a["slug_sport"], e(a["cover"]),
                  ('<small class="img-credit">%s</small>' % e(a["credit"])) if a.get("credit") else "", e(a["sport"]), e(a["label"]), a["date"],
-                 "%d.%02d.%02d" % tuple(int(x) for x in a["date"].split("-")), root, a["slug_sport"], a["slug"], e(a["title"]), e(a["summary"]))
+                 "%d.%02d.%02d" % tuple(int(x) for x in a["date"].split("-")), root, a["slug_sport"], a["path"], e(a["title"]), e(a["summary"]))
                    for a in arts), len(arts)
 
 

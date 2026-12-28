@@ -33,6 +33,7 @@
 - 文言は `copy.json`（メニューの表示名「カーリング場」、タブは「施設」「ガイド」）。ツールは「カーリング場の比較」（`venue_compare`）と「体験・観戦の持ち物チェックリスト」（`checklist`。項目は施設の公式サイトの案内にある服装・持ち物だけ）。
 - ガイドは `guide.html`（観戦の確認・カーリング場の探し方・服装・ルールの基本）、ルール解説は `rules.html`。イラストは `static/illust/`。
 - 画像は `docs/image-prompts.json`（顔・ロゴ・文字・数字なし）。画像生成AIの画像であることはフッターの脚注で説明する。
+- 特集ページ `/curling/watch-and-try/`（観る・体験する 2027）：本文は `watch-and-try.html`、題名・説明・掲載日は `copy.json` の `features`。大会の日程・会場と施設の表は `events.json` から入る。図は `python3 scripts/make_curling_feature_images.py` で作る（`docs/press/` は2倍の大きさのプレスリリース用）。体験のある施設の数・名称が変わったら図を作り直し、プレスリリース原稿の数字も確かめる。チケットの価格・販売状況は書かない。X の自動投稿（`feed.json`）の対象には入れていない。
 
 ## 定期確認と記事
 

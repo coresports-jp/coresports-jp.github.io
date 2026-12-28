@@ -723,3 +723,8 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .hero.has-video img.hero-bg{animation:none}
 .share-x{background:#000}
 .x-follow{margin:8px auto 28px}
+
+/* ---------- 特集ページ（copy.json の features） ---------- */
+.feature-fig{width:100%;height:auto;border-radius:var(--radius);margin:0 0 20px}
+.feature-page h2:first-child{margin-top:0}
+.feature-table{margin-top:-24px}

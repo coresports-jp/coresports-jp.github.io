@@ -555,6 +555,19 @@ def validate_copy(path, data):
         for x in rec.get("official", []):
             if not str(x.get("url", "")).startswith("https://"):
                 err("sport.json records.official: リンクは https だけにしてください")
+    trial = {v["id"] for v in data.get("venues", []) if (v.get("facility") or {}).get("trial")}
+    for f in c.get("features", []):
+        for k in ("slug", "file", "name", "title", "description", "summary", "date", "image", "event"):
+            if not f.get(k):
+                err("copy.json features: %s が必要です（%r）" % (k, f.get("slug")))
+        for k in ("file", "image"):
+            if f.get(k) and not (L.ROOT / f[k]).exists():
+                err("copy.json features %s: %s がありません" % (f.get("slug"), f[k]))
+        if f.get("event") not in {ev["id"] for ev in data.get("events", [])}:
+            err("copy.json features %s: 大会 %s がありません" % (f.get("slug"), f.get("event")))
+        if "venue_order" in f and set(f["venue_order"]) != trial:
+            warn("copy.json features %s: 体験のある施設が venue_order と違います（図の画像と施設数の記載を作り直してください）: %s" % (
+                f.get("slug"), "、".join(sorted(set(f["venue_order"]) ^ trial))))
     rules = L.ROOT / "rules.html"
     if any("rules" in c.get(m, []) for m in ("nav", "tabbar")) and not rules.exists():
         err("copy.json: メニューに rules がありますが rules.html（ルール解説）がありません")

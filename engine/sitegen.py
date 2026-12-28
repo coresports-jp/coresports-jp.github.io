@@ -115,7 +115,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     xurl, xhandle = x_account()
     canonical += ('<meta property="og:image" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n'
                   '<meta name="twitter:site" content="%s">\n') % (e(abs_url(ctx, img)), e(xhandle))
-    if kind in ("article", "event", "guide"):
+    if kind in ("article", "event", "guide", "feature"):
         content += x_follow(xurl, xhandle)
     if noindex or kind == "404":
         canonical += '<meta name="robots" content="noindex">\n'
@@ -1635,7 +1635,7 @@ def build_event_pages(ctx):
   <p class="fine">{fine}</p>
   <p class="fine contrib">大会の主催者・関係者の方へ：掲載内容の追加・訂正は<a href="{{{{org_url}}}}submit/" data-track="click_submit_content">情報掲載について</a>からお知らせください。</p>
 </section>""".format(caltitle=e(ctx["copy"].get("calendar_title", "大会日程")), done=done_html, provided=provided_html, reports=rep_html, prov=provider_chip(ev["provided_by"]) if ev.get("provided_by") else "", next_first=next_html if when == "finished" else "", next_last="" if when == "finished" else next_html,
-            cal=cal_btns, guide=guide_html_, fav=fav_button(ctx, "event", ev["id"], title, "events/%s/" % ev["id"], ev["date"]),
+            cal=cal_btns, guide=feature_links(ctx, [f for f in features(ctx) if f["event"] == ev["id"]]) + guide_html_, fav=fav_button(ctx, "event", ev["id"], title, "events/%s/" % ev["id"], ev["date"]),
             status=ev["status"], when=when, date=ev["date"], end_attr=end_attr(ev), cat=e(ev["category"]), region=e(ev["region"]),
             badges=status_badges(ev, when), title=e(title), summary=e(ev.get("summary", "")),
             status_line=status_line(ev),
@@ -1844,9 +1844,9 @@ def build_venues(ctx):
   <h1>VENUESTITLE</h1>
   <p class="lead">%s</p>
 </section>
-<section class="wrap section">%s%s
+<section class="wrap section">%s%s%s
   <p class="fine contrib">施設・会場の方へ：掲載内容の追加・訂正は<a href="{{org_url}}submit/#venue" data-track="click_submit_content">情報掲載について</a>からお知らせください。</p>
-</section>""" % (C(ctx, "venues_lead"), jump, "".join(groups))
+</section>""" % (C(ctx, "venues_lead"), feature_links(ctx, features(ctx)), jump, "".join(groups))
     page("venues/index.html", "%s｜%s" % (VT(ctx), ctx["site"]["title"]), content, ctx, kind="venues", nav="venues",
          description=C(ctx, "venues_description"), ld=[breadcrumb_ld(ctx, [(VT(ctx), "venues/")])])
 
@@ -2059,6 +2059,49 @@ def build_rules(ctx):
     page("rules/index.html", "%sのルール｜%s" % (name, ctx["site"]["title"]), text, ctx, kind="rules", nav="rules",
          description=ctx["copy"].get("rules_description", "%sのルールを、公式の競技規則をもとにわかりやすく解説します。" % name),
          ld=[breadcrumb_ld(ctx, [("ルール", "rules/")])])
+
+
+def features(ctx):
+    """特集ページ（copy.json の features。1ページ＝競技フォルダの HTML 1つ）。"""
+    return ctx["copy"].get("features", [])
+
+
+def feature_links(ctx, items, heading="特集"):
+    """大会ページ・施設一覧に置く、特集ページへの案内。"""
+    return "".join('<section class="related guide-link"><h2>%s</h2><p>%s</p><a class="btn btn-ghost" href="{{root}}%s/" data-track="click_related_content">%s</a></section>' % (
+        e(heading), e(f["summary"]), e(f["slug"]), e(f["name"])) for f in items)
+
+
+def feature_table(vs):
+    """体験の案内がある施設の表。施設のデータ（venues[].facility）から作る。"""
+    mark = lambda v: '<span class="yes">あり</span>' if v is True else '<span class="unk">–</span>'
+    rows = []
+    for v in vs:
+        f = v["facility"]
+        src = next((x for x in f["sources"] if "体験" in x["label"]), f["sources"][0])
+        rows.append('<tr><td data-label="施設"><a href="{{root}}venues/%s/">%s</a></td><td data-label="所在地">%s</td><td data-label="レッスン">%s</td><td data-label="レンタル">%s</td>'
+                    '<td data-label="公式"><span>%s<br>%s</span></td><td data-label="確認日">%s</td></tr>' % (
+                        v["id"], e(v["name"]), e(v.get("area") or v["region"]), mark(f.get("lessons")), mark(f.get("rental")),
+                        ext_link(src["url"], "体験の案内"), ext_link(v["url"], "公式サイト"), e(f["checked_at"])))
+    return ('<div class="table-wrap"><table class="data stack"><thead><tr><th>施設</th><th>所在地</th><th>レッスン</th><th>レンタル</th><th>公式の案内</th><th>確認日</th></tr></thead>'
+            '<tbody>%s</tbody></table></div>') % "".join(rows)
+
+
+def build_features(ctx):
+    for f in features(ctx):
+        ev = ctx["events_by_id"][f["event"]]
+        order = f.get("venue_order", [])
+        vs = [v for v in ctx["venues"] if (v.get("facility") or {}).get("trial")]
+        vs.sort(key=lambda v: order.index(v["id"]) if v["id"] in order else len(order))
+        values = {"event_date": e(L.fmt_event_date(ev)), "event_venue": e(vname(ev, ctx)), "event_checked": e(ev["checked_at"]),
+                  "trial_count": str(len(vs)), "trial_names": e("、".join(v["name"] for v in vs)), "trial_table": feature_table(vs)}
+        text = (ROOT / f["file"]).read_text(encoding="utf-8").rstrip("\n")
+        for k, v in values.items():
+            text = text.replace("{{%s}}" % k, v)
+        desc = f["description"].format(event_date=L.fmt_event_date(ev), event_venue=vname(ev, ctx), trial_count=len(vs))
+        path = f["slug"] + "/"
+        page(path + "index.html", "%s｜%s" % (f["title"], ctx["site"]["title"]), text, ctx, kind="feature", description=desc, image=f["image"],
+             ld=[breadcrumb_ld(ctx, [(f["name"], path)])])
 
 
 def recruit_card(s, ctx):
@@ -2341,6 +2384,9 @@ def build_feed(ctx):
     arts = [{"slug": a["slug"], "title": a["title"], "date": a["date"], "label": type_of(a)["label"], "summary": a.get("summary", ""),
              "cover": cover_image(a),
              "credit": photo_credit(a)} for a in ctx["articles"][:8]]
+    # 特集ページも、入口の「新着記事」と記事の一覧に出す（path＝競技サイト内の場所）
+    arts += [{"slug": f["slug"], "path": f["slug"] + "/", "title": f["name"], "date": f["date"], "label": "特集", "summary": f["summary"],
+              "cover": f["image"], "credit": ""} for f in features(ctx)]
     data = {"slug": L.SPORT_SLUG, "sport_name": ctx["site"]["sport_name"], "sport_en": ctx["site"]["sport_en"], "title": ctx["site"]["title"],
             "pitch": c.get("portal_pitch", ctx["site"]["description"]), "theme": c.get("portal_theme", ""),
             "guide_title": C(ctx, "guide_title"), "guide_description": C(ctx, "guide_description"),
@@ -2392,6 +2438,7 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
     build_notes(ctx)
     build_guide(ctx)
     build_rules(ctx)
+    build_features(ctx)
     build_community(ctx)
     build_recruit(ctx)
     build_records(ctx)
