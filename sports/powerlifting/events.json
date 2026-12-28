@@ -119,15 +119,23 @@
         {
           "label": "日本パワーリフティング協会 大会情報",
           "url": "https://www.jpa-powerlifting.or.jp/championships.php"
+        },
+        {
+          "label": "大会要項（PDF）",
+          "url": "https://ros-cdn.s3.ap-northeast-1.amazonaws.com/hp/img/ros_keiyaku/18309/jeb39_yoko_270220.pdf"
         }
       ],
-      "checked_at": "2026-11-30",
+      "checked_at": "2026-12-28",
       "summary": "補助ギアを着用するエクイップ部門のベンチプレスの全国大会。主管は岡山県パワーリフティング協会。",
-      "review_notes": "大会要項は 2026-11-30 時点で未掲載。",
+      "review_notes": "公式の大会情報の会場名は「シゲトーアリーナ岡山サブアリーナ」。掲載中の会場名（ジップアリーナ岡山）との関係を編集者が確認する。",
       "history": [
         {
           "date": "2026-11-30",
           "change": "掲載開始（公式の大会情報で日程・会場を確認）"
+        },
+        {
+          "date": "2026-12-28",
+          "change": "大会要項（PDF）が公開されたため出典に追加（日程は変更なし）"
         }
       ]
     }
