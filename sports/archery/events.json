@@ -12,6 +12,12 @@
       "official_name": "第56回全日本フィールドアーチェリー選手権大会",
       "category": "全日本選手権",
       "official_url": "https://www.archery.or.jp/tournament/details/56_1.html"
+    },
+    "all-japan-shakaijin-60": {
+      "name": "第60回全日本社会人ターゲットアーチェリー選手権大会・第2回全日本ベアボウアーチェリー選手権大会",
+      "official_name": "第60回 全日本社会人ターゲットアーチェリー選手権大会・第2回全日本ベアボウアーチェリー選手権大会",
+      "category": "全日本選手権",
+      "official_url": "https://www.archery.or.jp/tournament/details/60_2.html"
     }
   },
   "venues": [
@@ -61,6 +67,12 @@
       "name": "グランスノー奥伊吹 特設会場",
       "region": "滋賀",
       "area": "滋賀県米原市"
+    },
+    {
+      "id": "kuga-sogo-koen",
+      "name": "玖珂総合公園人工芝グランド",
+      "region": "山口",
+      "area": "山口県岩国市"
     }
   ],
   "teams": [],
@@ -153,6 +165,50 @@
         }
       ],
       "review_notes": "大会ページの情報は2026年12月1日時点と明記されており、変更されることがある。一般の観戦の案内は大会ページに見当たらない。"
+    },
+    {
+      "id": "all-japan-shakaijin-60",
+      "series": "all-japan-shakaijin-60",
+      "category": "全日本選手権",
+      "round": "ターゲット",
+      "region": "山口",
+      "venue_id": "kuga-sogo-koen",
+      "date": "2027-06-25",
+      "date_end": "2027-06-27",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "全日本アーチェリー連盟 大会ページ",
+          "url": "https://www.archery.or.jp/tournament/details/60_2.html"
+        },
+        {
+          "label": "全日本アーチェリー連盟 大会情報",
+          "url": "https://www.archery.or.jp/tournament/"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "games": [
+        {
+          "division": "リカーブ",
+          "matchup": "リカーブ部門 オリンピックラウンド（予選ラウンドは70mラウンド）"
+        },
+        {
+          "division": "コンパウンド",
+          "matchup": "コンパウンド部門 コンパウンドマッチラウンド（予選ラウンドは50mラウンド）"
+        },
+        {
+          "division": "ベアボウ",
+          "matchup": "ベアボウ部門 ベアボウマッチラウンド（予選ラウンドはベアボウ50mラウンド）"
+        }
+      ],
+      "summary": "全日本アーチェリー連盟が主催するターゲットアーチェリーの全国大会。主管は山口県アーチェリー協会。第2回全日本ベアボウ選手権大会を併催する。",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "change": "掲載開始（全日本アーチェリー連盟の大会ページで日程・会場・部門を確認。掲載の情報は2026年11月時点と明記）"
+        }
+      ],
+      "review_notes": "一般の観戦についての案内は大会ページに見当たらない（取材申請の案内のみ）。観戦できるかは主催者に確認。"
     }
   ]
 }
