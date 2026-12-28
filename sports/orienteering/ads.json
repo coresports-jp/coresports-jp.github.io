@@ -57,12 +57,17 @@
     "guide-gear": {
       "size": "text",
       "note": "ガイド：チェックリストの下（用品のテキスト広告）",
-      "lead": "走りやすいシューズや、雨具などのアウトドア用品を探すなら",
+      "lead": "走りやすいシューズや、コンパスを探すなら",
       "items": [
         {
           "kind": "affiliate",
           "advertiser": "エルブレス",
-          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1MCI2A+4ABU+HXSGI\" rel=\"nofollow sponsored noopener\" target=\"_blank\">アウトドア用品【L-Breath】</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BIH37+1MCI2A+4ABU+HXSGI\" alt=\"\">"
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1MCI2A+4ABU+NSWRM&a8ejpredirect=https%3A%2F%2Fwww.supersports.com%2Fja-jp%2Flbreath%2Fcategories%2Ftrekking%2Fshoes%2Ftrail-running%2F\" rel=\"nofollow sponsored noopener\" target=\"_blank\">エルブレスでトレイルランニングシューズを見る</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIH37+1MCI2A+4ABU+NSWRM\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "エルブレス",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIH37+1MCI2A+4ABU+NSWRM&a8ejpredirect=https%3A%2F%2Fwww.supersports.com%2Fja-jp%2Flbreath%2Fproducts%2F%3Fkeyword%3D%25E3%2582%25B3%25E3%2583%25B3%25E3%2583%2591%25E3%2582%25B9\" rel=\"nofollow sponsored noopener\" target=\"_blank\">エルブレスでコンパスを見る</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIH37+1MCI2A+4ABU+NSWRM\" alt=\"\">"
         }
       ]
     }

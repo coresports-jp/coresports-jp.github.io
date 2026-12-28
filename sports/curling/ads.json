@@ -62,7 +62,7 @@
     "guide-gear": {
       "size": "text",
       "note": "ガイド：チェックリストの下（用品のテキスト広告）",
-      "lead": "体験会や観戦に着ていく防寒ウェア・手袋を探すなら",
+      "lead": "体験会や観戦に着ていくフリース・防寒ウェアを探すなら",
       "items": [
         {
           "kind": "affiliate",
@@ -72,7 +72,12 @@
         {
           "kind": "affiliate",
           "advertiser": "ヴィクトリアサーフ＆スノー",
-          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIHVT+B72HBM+4ABU+NWC82\" rel=\"nofollow sponsored noopener\" target=\"_blank\">ウィンタースポーツ用品ならヴィクトリアサーフアンドスノー</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIHVT+B72HBM+4ABU+NWC82\" alt=\"\">"
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIHVT+B72HBM+4ABU+TR8TE&a8ejpredirect=https%3A%2F%2Fwww.supersports.com%2Fja-jp%2Fvictoria%2Fcategories%2Fmens-wear%2Ffleece%2F\" rel=\"nofollow sponsored noopener\" target=\"_blank\">ヴィクトリアでフリース（メンズ）を見る</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIHVT+B72HBM+4ABU+TR8TE\" alt=\"\">"
+        },
+        {
+          "kind": "affiliate",
+          "advertiser": "ヴィクトリアサーフ＆スノー",
+          "html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIHVT+B72HBM+4ABU+TR8TE&a8ejpredirect=https%3A%2F%2Fwww.supersports.com%2Fja-jp%2Fvictoria%2Fcategories%2Fladies-wear%2Ffleece%2F\" rel=\"nofollow sponsored noopener\" target=\"_blank\">ヴィクトリアでフリース（レディース）を見る</a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIHVT+B72HBM+4ABU+TR8TE\" alt=\"\">"
         }
       ]
     }
