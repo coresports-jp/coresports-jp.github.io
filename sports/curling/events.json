@@ -439,14 +439,28 @@
         {
           "label": "日本カーリング協会 シーズンスケジュール",
           "url": "https://www.curling.or.jp/schedule"
+        },
+        {
+          "label": "日本カーリング協会 過去の大会記録（小学生）",
+          "url": "https://www.curling.or.jp/competitions/jecc/results"
         }
       ],
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-28",
       "summary": "小学生のチームによる全国大会。",
       "history": [
         {
           "date": "2026-12-03",
           "change": "掲載開始（日本カーリング協会のシーズンスケジュールで日程・会場を確認）"
+        },
+        {
+          "date": "2026-12-28",
+          "change": "結果ページ（日本カーリング協会の過去の大会記録）へのリンクを追加"
+        }
+      ],
+      "results_links": [
+        {
+          "label": "過去の大会記録（日本カーリング協会）",
+          "url": "https://www.curling.or.jp/competitions/jecc/results"
         }
       ]
     },
