@@ -312,6 +312,24 @@
    "official_name": "令和8年度岡山県民パークオリエンテーリング大会(吉備中央公園)",
    "category": "パークO",
    "official_url": "https://japan-o-entry.com/event/view/2834"
+  },
+  "takasaki35": {
+   "name": "第35回オリエンテーリング高崎大会",
+   "official_name": "第35回オリエンテーリング高崎大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2845"
+  },
+  "okazaki-shimin25": {
+   "name": "第25回岡崎市民オリエンテーリング大会",
+   "official_name": "第25回岡崎市民オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2835"
+  },
+  "miyazaki2027": {
+   "name": "宮崎県オリエンテーリング大会",
+   "official_name": "宮崎県オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2842"
   }
  },
  "venues": [
@@ -590,6 +608,24 @@
    "name": "吉備中央公園",
    "region": "岡山",
    "area": "岡山県"
+  },
+  {
+   "id": "kannonyama",
+   "name": "観音山丘陵",
+   "region": "群馬",
+   "area": "群馬県"
+  },
+  {
+   "id": "okazaki-chuo-park",
+   "name": "岡崎中央総合公園",
+   "region": "愛知",
+   "area": "愛知県"
+  },
+  {
+   "id": "miyazaki-city",
+   "name": "宮崎市",
+   "region": "宮崎",
+   "area": "宮崎県宮崎市"
   }
  ],
  "teams": [],
@@ -1968,6 +2004,81 @@
    "history": [
     {
      "date": "2026-12-21",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "takasaki35",
+   "series": "takasaki35",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "群馬",
+   "venue_id": "kannonyama",
+   "date": "2027-03-14",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2845"
+    }
+   ],
+   "checked_at": "2026-12-28",
+   "summary": "主催は高崎オリエンテーリングクラブ。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "okazaki-shimin25",
+   "series": "okazaki-shimin25",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "愛知",
+   "venue_id": "okazaki-chuo-park",
+   "date": "2027-05-09",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2835"
+    }
+   ],
+   "checked_at": "2026-12-28",
+   "summary": "主催は岡崎市・岡崎市教育委員会・岡崎市スポーツ協会（主管は岡崎オリエンテーリング協会）。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "miyazaki2027",
+   "series": "miyazaki2027",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "宮崎",
+   "venue_id": "miyazaki-city",
+   "date": "2027-12-18",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2842"
+    }
+   ],
+   "checked_at": "2026-12-28",
+   "summary": "主催は宮崎県オリエンテーリング大会実行委員会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-28",
      "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
     }
    ],
