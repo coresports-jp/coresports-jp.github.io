@@ -66,6 +66,18 @@
       "official_name": "みぎたクリニック杯 第29回スカッシュマジックオープン大会",
       "category": "団体会員主催大会・その他",
       "official_url": "https://squash.or.jp/game/other/detail/?pid=24349"
+    },
+    "rit-and-aim-open4": {
+      "name": "第4回RITAndAIMオープン選手権大会",
+      "official_name": "第4回RITAndAIMオープン選手権大会",
+      "category": "団体会員主催大会・その他",
+      "official_url": "https://squash.or.jp/game/other/detail/?pid=24530"
+    },
+    "tokyo-grade-tournament5": {
+      "name": "第5回東京都スカッシュグレードトーナメント",
+      "official_name": "第5回東京都スカッシュグレードトーナメント",
+      "category": "団体会員主催大会・その他",
+      "official_url": "https://squash.or.jp/game/other/detail/?pid=24515"
     }
   },
   "venues": [
@@ -180,6 +192,17 @@
       "name": "Squash Magic Academy Squash&Golf",
       "region": "神奈川",
       "area": "神奈川県海老名市"
+    },
+    {
+      "id": "rit-and-aim-amagasaki",
+      "name": "RITAndAIM尼崎",
+      "region": "兵庫",
+      "area": "兵庫県尼崎市"
+    },
+    {
+      "id": "tokyo-american-club",
+      "name": "東京アメリカンクラブ",
+      "region": "東京"
     }
   ],
   "teams": [],
@@ -535,6 +558,64 @@
       "certification": "unverified",
       "ranking_eligible": "unknown",
       "review_notes": "JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）で日程・会場・主催（スカッシュマジック有限会社）を確認。JSA公認・ランキング対象は記載がなく未確認。会場の所在地（海老名市）はJSA資料と大会エントリーサイトの掲載による。"
+    },
+    {
+      "id": "rit-and-aim-open4",
+      "series": "rit-and-aim-open4",
+      "category": "団体会員主催大会・その他",
+      "round": "個人戦",
+      "region": "兵庫",
+      "venue_id": "rit-and-aim-amagasaki",
+      "date": "2027-03-06",
+      "date_end": "2027-03-07",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会情報（日本スカッシュ協会）",
+          "url": "https://squash.or.jp/game/other/detail/?pid=24530"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：RITAndAIM尼崎）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        }
+      ],
+      "organizer_type": "団体会員・その他",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催はRITAndAIM尼崎。JSA公認・ランキング対象としての位置づけは、ページに記載がなく確認できていない。"
+    },
+    {
+      "id": "tokyo-grade-tournament5",
+      "series": "tokyo-grade-tournament5",
+      "category": "団体会員主催大会・その他",
+      "round": "個人戦",
+      "region": "東京",
+      "venue_id": "tokyo-american-club",
+      "date": "2027-03-20",
+      "date_end": "2027-03-21",
+      "status": "scheduled",
+      "sources": [
+        {
+          "label": "大会情報（日本スカッシュ協会）",
+          "url": "https://squash.or.jp/game/other/detail/?pid=24515"
+        }
+      ],
+      "checked_at": "2026-12-28",
+      "summary": "日本スカッシュ協会のサイトに掲載された大会（主催：日本スカッシュ協会 東京都支部）。クラス・参加資格・申込方法・締切は、募集要項で確認してください。",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "change": "掲載開始（日本スカッシュ協会の大会掲載ページで日程・会場・主催を確認）"
+        }
+      ],
+      "organizer_type": "JSA支部",
+      "certification": "unverified",
+      "ranking_eligible": "unknown",
+      "review_notes": "JSA公式の掲載ページ（大会情報＞団体会員主催大会・その他）を確認。主催は日本スカッシュ協会 東京都支部。JSA公認・ランキング対象としての位置づけは、ページに記載がなく確認できていない。"
     }
   ]
 }
