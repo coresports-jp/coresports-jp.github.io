@@ -31,7 +31,7 @@ REQUIRED_TEAM = ["id", "name", "kind"]
 REQUIRED_LEAGUE = ["id", "name", "category", "division", "region", "standings", "sources", "checked_at"]
 COLLECTIONS = ("venues", "teams", "leagues")
 REQUIRED_ARTICLE = ["title", "slug", "date", "status", "summary"]
-ARTICLE_AUTHORS = {"editorial", "ai"}
+ARTICLE_AUTHORS = {"editorial", "ai", "ai-guide"}   # ai＝大会データだけから、ai-guide＝公式サイトの情報からAIが下書き
 ARTICLE_STATUSES = {"draft", "published"}
 
 errors, warnings = [], []
@@ -354,17 +354,19 @@ def validate_articles(articles, events_by_id, data=None):
             check_date(where + ".date", a["date"])
         if a.get("status") and a["status"] not in ARTICLE_STATUSES:
             err("%s: status は draft / published: %r" % (where, a["status"]))
-        if not a.get("events") and not a.get("leagues") and a.get("author") != "editorial":
+        if not a.get("events") and not a.get("leagues") and a.get("author") == "ai":
             err("%s: 前付け events（大会ID）か leagues（リーグID）のどちらかが必要です（大会のない競技の解説記事は author: editorial なら不要）" % where)
         if a.get("type") not in L.ARTICLE_TYPES:
             err("%s: type は %s のいずれか: %r" % (where, " / ".join(L.ARTICLE_TYPES), a.get("type")))
         if a.get("author") not in ARTICLE_AUTHORS:
-            err("%s: author は editorial / ai: %r" % (where, a.get("author")))
+            err("%s: author は editorial / ai / ai-guide: %r" % (where, a.get("author")))
         if a.get("image") and not (L.ROOT / a["image"]).exists():
             err("%s: 画像 %s がありません" % (where, a["image"]))
         if a.get("image") and not a.get("image_credit"):
             err("%s: image を使う記事は image_credit が必要です（画像生成AIなら「AI生成イメージ」）" % where)
-        if a.get("author") == "ai" and a.get("status") == "published":
+        if a.get("author") == "ai-guide" and not L.article_sources(a):
+            err("%s: author: ai-guide の記事には、先頭の <!-- 出典 --> に「- ページ名 URL （確認 YYYY-MM-DD）: メモ」の行が必要です" % where)
+        if a.get("author") in ("ai", "ai-guide") and a.get("status") == "published":
             # 人の承認なしにAIの原稿が公開されないよう、承認日の記録を必須にする
             if not a.get("reviewed_at"):
                 err("%s: AI記事を公開するには、編集者が承認した日を reviewed_at に記録してください" % where)

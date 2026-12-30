@@ -1065,7 +1065,10 @@ def cover(a, cls="cover"):
 
 
 def ai_badge(a):
-    return '<span class="chip chip-ai" title="大会データをもとにAIが下書きし、編集部が確認">AI×編集部</span>' if a.get("author") == "ai" else ""
+    if a.get("author") not in ("ai", "ai-guide"):
+        return ""
+    src = "大会データ" if a["author"] == "ai" else "公式サイトの情報"
+    return '<span class="chip chip-ai" title="%sをもとにAIが下書きし、編集部が確認">AI×編集部</span>' % src
 
 
 def article_card(a, ctx, cls="post-card"):
@@ -1962,6 +1965,15 @@ def latest_results(ctx, limit=4):
     return out[:limit]
 
 
+def sources_section(sources):
+    """記事の「出典」。先頭の HTML コメントに書いた公式ページの名前・URL・確認日だけを出す（メモの部分は出さない）。"""
+    if not sources:
+        return ""
+    return '<section class="related article-sources"><h2>出典</h2><ul class="plain">%s</ul></section>' % "".join(
+        '<li><a href="%s" rel="noopener" target="_blank">%s</a> <small>確認 %s</small></li>' % (e(x["url"]), e(x["name"]), e(x["checked_at"]))
+        for x in sources)
+
+
 def build_notes(ctx):
     arts = ctx["articles"]
     types = [k for k in L.ARTICLE_TYPES if any(a.get("type", "memo") == k for a in arts)]
@@ -1978,23 +1990,27 @@ def build_notes(ctx):
 <section class="wrap section">
   <div class="tabs type-tabs" role="group" aria-label="記事の種類">%s</div>
   <div class="post-grid" id="posts">%s</div>
-  <p class="fine ai-note">「AI×編集部」の記事は、公式発表から確認した大会データだけを材料にAIが下書きし、編集部が承認したものだけを公開しています。取材にもとづく記事ではありません。本文のスコアと2桁以上の数字は、公開の処理の中で大会データと自動で照合しています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p>
+  <p class="fine ai-note">「AI×編集部」の記事は、公式発表から確認した大会データや、公式サイトで確かめた情報をもとにAIが下書きし、編集部が承認したものだけを公開しています。取材にもとづく記事ではありません。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p>
 </section>""" % (ctx["copy"].get("notes_lead", NOTES_LEAD), chips if len(types) > 1 else "", items)
     page("notes/index.html", "記事｜%s" % ctx["site"]["title"], content, ctx, kind="notes", nav="notes",
          description=C(ctx, "notes_description"), noindex=not arts)
     for a in arts:
         t = type_of(a)
         body = render_markdown(a["_body"], ctx)
+        sources = L.article_sources(a)
+        updated = a.get("updated") if a.get("updated", "") > a["date"] else ""
         evs = [ctx["events_by_id"][i] for i in a["events"]]
         lgs = [ctx["leagues_by_id"][i] for i in a.get("leagues", [])]
         evlist = "".join('<li><a href="{{root}}events/%s/">%s（%s）</a></li>' % (
             ev["id"], e(event_title(ev, ctx["series"])), e(L.fmt_event_date(ev, with_year=False))) for ev in evs)
         evlist += "".join('<li><a href="{{root}}leagues/%s/">%s</a></li>' % (lg["id"], e(lg["name"])) for lg in lgs)
         draft = '<p class="status-note postponed">下書きプレビュー（公開版には含まれません）</p>' if a["status"] == "draft" else ""
-        author = "{{site_title}} 編集部" if a.get("author") != "ai" else "AI下書き・{{site_title}} 編集部承認"
+        author = "{{site_title}} 編集部" if a.get("author") not in ("ai", "ai-guide") else "AI下書き・{{site_title}} 編集部承認"
         disclosure = ""
         if a.get("author") == "ai":
             disclosure = '<aside class="ai-disclosure"><b>この記事のつくり方</b><p>{{site_title}} の大会データ（公式発表から編集部が確認した日程・対戦・スコア・順位表）だけを材料にAIが下書きし、編集部が承認して公開しました（承認日 %s）。取材にもとづく記事ではなく、試合内容の描写や選手個人の情報は含みません。本文のスコアと2桁以上の数字は、公開の処理の中で大会データと自動で照合しています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p></aside>' % e(a.get("reviewed_at", ""))
+        elif a.get("author") == "ai-guide":
+            disclosure = '<aside class="ai-disclosure"><b>この記事のつくり方</b><p>競技団体や施設などの公式サイトで確かめた情報をもとにAIが下書きし、編集部が内容を確認して公開しました（承認日 %s）。取材にもとづく記事ではありません。もとにしたページは「出典」に載せています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p></aside>' % e(a.get("reviewed_at", ""))
         rel = related_articles(ctx, events=a["events"], teams=a.get("teams", []), leagues=a.get("leagues", []), exclude=a, limit=4)
         if len(rel) < 4:   # 関連が少ないときは同じ種類の記事、次に新しい記事で埋める
             rel += [x for x in ctx["articles"] if x is not a and x not in rel and x.get("type") == a.get("type")]
@@ -2009,12 +2025,13 @@ def build_notes(ctx):
     %s
     <p class="pc-meta"><span class="chip">%s</span>%s</p>
     <h1>%s</h1>
-    <p class="byline"><time datetime="%s">%s</time> 公開 · %s</p>
+    <p class="byline"><time datetime="%s">%s</time> 公開%s · %s</p>
     %s
   </header>
   <div class="article-body">
     <p class="lead">%s</p>
     <div class="prose">%s</div>
+    %s
     %s
     SHAREBAR
     <section class="related"><h2>この記事のデータ</h2><ul class="plain">%s</ul>
@@ -2026,14 +2043,18 @@ def build_notes(ctx):
   %s
   %s
 </aside>
-</div>""" % (e(t["label"]), draft, e(t["label"]), ai_badge(a), e(a["title"]), a["date"], e(L.fmt_date(a["date"])), e(author),
-                 cover(a, "article-cover"), e(a.get("summary", "")), body, disclosure, evlist, comment_section(ctx, a), ad_slot("article-side", ctx), rel_html)
+</div>""" % (e(t["label"]), draft, e(t["label"]), ai_badge(a), e(a["title"]), a["date"], e(L.fmt_date(a["date"])),
+                 (' · <time datetime="%s">%s</time> 更新' % (updated, e(L.fmt_date(updated)))) if updated else "", e(author),
+                 cover(a, "article-cover"), e(a.get("summary", "")), body, sources_section(sources), disclosure, evlist, comment_section(ctx, a), ad_slot("article-side", ctx), rel_html)
         art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"],
                   "image": [abs_url(ctx, cover_image(a))],
                   "author": {"@type": "Organization", "name": "%s 編集部" % ctx["site"]["title"]},
                   "publisher": {"@type": "Organization", "name": ctx["site"]["operator"]}, "mainEntityOfPage": abs_url(ctx, "notes/%s/" % a["slug"])}
         if a.get("summary"):
             art_ld["description"] = a["summary"]
+        art_ld["dateModified"] = updated or a["date"]
+        if sources:
+            art_ld["citation"] = [x["url"] for x in sources]
         page("notes/%s/index.html" % a["slug"], "%s｜%s" % (a["title"], ctx["site"]["title"]), content, ctx,
              description=a.get("summary"), kind="article", nav="notes", og_type="article",
              image=a.get("image") or (a.get("status") == "published" and og_image(
@@ -2312,11 +2333,11 @@ def feed_items(ctx):
                       "description": ev.get("summary") or "",
                       "published_at": jst(first) if first else (events_commit or "")})
     for a in ctx["articles"]:
-        if a.get("status") != "published":
+        if not L.is_public_article(a):
             continue
         items.append({"id": "/%s/notes/%s/" % (slug, a["slug"]), "type": "article", "sport": slug, "sport_ja": name,
                       "title": a["title"], "url": base + "notes/%s/" % a["slug"], "description": a.get("summary", ""),
-                      "published_at": L.first_commit_iso(a["_path"]) or jst(str(a["date"]))})
+                      "published_at": max(L.first_commit_iso(a["_path"]) or "", jst(str(a["date"])))})
     guide = ROOT / "guide.html"
     if guide.exists():
         items.append({"id": "/%s/guide/" % slug, "type": "guide", "sport": slug, "sport_ja": name,
@@ -2365,7 +2386,8 @@ def build(today=None, drafts=False, events_path=None, ads_preview=False, submiss
     subs = L.load_submissions(submissions_path)
     apply_event_listings(data, subs)
     events = sorted(data["events"], key=lambda ev: (ev["date"], ev["id"]))
-    articles = [a for a in L.load_articles() if a.get("status") == "published" or (drafts and a.get("status") == "draft")]
+    # date が先の日付の記事は、その日の再ビルド（毎日 0:05 JST）まで出さない（まとめて承認して1本ずつ公開するため）
+    articles = [a for a in L.load_articles() if L.is_public_article(a) or (drafts and a.get("status") in ("draft", "published"))]
     articles.sort(key=lambda a: (a["date"], a["slug"]), reverse=True)
     ctx = {"site": site, "series": data["series"], "events": events,
            "events_by_id": {ev["id"]: ev for ev in events}, "articles": articles,

@@ -180,6 +180,39 @@ def load_articles(directory=ARTICLES_DIR):
     return articles
 
 
+def is_public_article(article, today=None):
+    """公開してよい記事か。status が published で、公開日（date）が日本時間の今日以前のもの。"""
+    return article.get("status") == "published" and str(article.get("date", "")) <= (today or today_jst()).isoformat()
+
+
+SOURCE_LINE_RE = re.compile(r"^- (?P<name>[^\n]+?)\s*(?P<url>https?://[^\s（）]+)\s*（確認 (?P<date>\d{4}-\d{2}-\d{2})）", re.M)
+
+
+def article_sources(article):
+    """記事の先頭の「<!-- 出典 … -->」から、公開してよい項目（ページ名・URL・確認日）だけを取り出す。
+    「同「○○」」は直前の団体名を補う。本文ですでにリンクしているページは除く。形の合わない行は出さない。"""
+    m = re.match(r"\s*<!--\s*出典.*?-->", article["_body"], re.S)
+    if not m:
+        return []
+    rest = article["_body"][m.end():]
+    out, seen, org = [], set(), ""
+    for x in SOURCE_LINE_RE.finditer(m.group(0)):
+        name, url = x.group("name").strip(), x.group("url")
+        if "http" in name:
+            continue
+        if name.startswith("同"):
+            if not org:
+                continue
+            name = org + name[1:].lstrip()
+        elif "「" in name:
+            org = name.split("「", 1)[0].strip()
+        if url in seen or "](%s)" % url in rest:
+            continue
+        seen.add(url)
+        out.append({"name": name, "url": url, "checked_at": x.group("date")})
+    return out
+
+
 _FIRST_COMMIT = {}
 
 

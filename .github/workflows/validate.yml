@@ -26,6 +26,8 @@ jobs:
         run: python3 engine/tests/test_submissions.py
       - name: X 自動投稿のテスト（文字数カウント・文面・投稿の選び方）
         run: python3 scripts/tests/test_post_to_x.py
+      - name: 定常記事のテスト（題材選び・公開日の予約・出典の表示）
+        run: python3 scripts/tests/test_evergreen.py
       - name: ビルド
         run: python3 build.py
       - name: 生成ページの検証（リンク・タイトル・置き換え漏れ）
