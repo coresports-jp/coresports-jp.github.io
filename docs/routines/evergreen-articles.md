@@ -2,7 +2,7 @@
 
 大会の日程に左右されない記事を、毎週3本下書きし、1つの下書きPRにまとめる。運営者が1回承認すると、火・木・土に1本ずつ公開される（`date` が先の記事は、その日の 0:05 の再ビルドまで出ない）。
 
-読む順番：ルートの `CLAUDE.md` → `docs/routines/beginner-articles.md` の「守ること」（この手順でも全部守る）→ このファイル → 書く競技の `CLAUDE.md`・`sources.json`・`rules.html`・`guide.html`・`events.json` と公開中の記事。
+読む順番：ルートの `CLAUDE.md` → `docs/routines/beginner-articles.md` の「守ること」（この手順でも全部守る。ただし `author` は `ai-guide`）→ このファイル → 書く競技の `CLAUDE.md`・`sources.json`・`rules.html`・`guide.html`・`events.json` と公開中の記事。
 
 ## 始める前に止まる条件
 
@@ -15,7 +15,7 @@
 2. `python3 scripts/evergreen_pick.py --json` で3本の題材と公開日を決める。開いているPRで書いた題材・公開日と重なるときは次の候補にする。
 3. 1本ずつ、公式ページで事実を確かめる。確かめられない題材は書かず、次の候補に替える。3本そろわなければ、書けた分だけでよい（本数を埋めるために薄い記事を書かない）。
 4. 公開中の記事・ルール・ガイドと答えが同じになる題材は、新しい記事にせず、もとの記事に足す（下の「更新」）。
-5. `sports/<競技>/articles/<公開日>-<slug>.md` に書く。`status: draft`・`author: editorial`・`type: feature`・`date: <公開日>`。
+5. `sports/<競技>/articles/<公開日>-<slug>.md` に書く。`status: draft`・`author: ai-guide`・`type: feature`・`date: <公開日>`。
 6. `python3 build.py --drafts && python3 validate.py`、続けて `python3 build.py && python3 validate.py && python3 scripts/check.py`。エラーが0になるまで直す。
 7. 下書きPRを1つ作る（題：`定常記事 YYYY-MM-DD（競技・競技・競技）`）。マージ・自動マージの設定・`status` の変更はしない。
 
@@ -36,7 +36,7 @@
 
 ## PRの本文
 
-記事ごとに、題・公開日・答え（最初の段落）・CoreSports だけの情報・出典のURL・確かめられず書かなかったこと。最後に「承認するとき：3本とも `status: published` にしてマージ。公開日を過ぎていたら、次の火・木・土に直す」と書く。
+記事ごとに、題・公開日・答え（最初の段落）・CoreSports だけの情報・出典のURL・確かめられず書かなかったこと。最後に「承認するとき：3本とも `status: published` にし、`reviewed_at: <承認日>` を足してマージ（承認日がないと検証で止まる）。公開日を過ぎていたら、次の火・木・土に直す」と書く。
 
 ## 続けるかの見直し（4週ごと）
 

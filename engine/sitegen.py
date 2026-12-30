@@ -1065,7 +1065,10 @@ def cover(a, cls="cover"):
 
 
 def ai_badge(a):
-    return '<span class="chip chip-ai" title="大会データをもとにAIが下書きし、編集部が確認">AI×編集部</span>' if a.get("author") == "ai" else ""
+    if a.get("author") not in ("ai", "ai-guide"):
+        return ""
+    src = "大会データ" if a["author"] == "ai" else "公式サイトの情報"
+    return '<span class="chip chip-ai" title="%sをもとにAIが下書きし、編集部が確認">AI×編集部</span>' % src
 
 
 def article_card(a, ctx, cls="post-card"):
@@ -1987,7 +1990,7 @@ def build_notes(ctx):
 <section class="wrap section">
   <div class="tabs type-tabs" role="group" aria-label="記事の種類">%s</div>
   <div class="post-grid" id="posts">%s</div>
-  <p class="fine ai-note">「AI×編集部」の記事は、公式発表から確認した大会データだけを材料にAIが下書きし、編集部が承認したものだけを公開しています。取材にもとづく記事ではありません。本文のスコアと2桁以上の数字は、公開の処理の中で大会データと自動で照合しています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p>
+  <p class="fine ai-note">「AI×編集部」の記事は、公式発表から確認した大会データや、公式サイトで確かめた情報をもとにAIが下書きし、編集部が承認したものだけを公開しています。取材にもとづく記事ではありません。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p>
 </section>""" % (ctx["copy"].get("notes_lead", NOTES_LEAD), chips if len(types) > 1 else "", items)
     page("notes/index.html", "記事｜%s" % ctx["site"]["title"], content, ctx, kind="notes", nav="notes",
          description=C(ctx, "notes_description"), noindex=not arts)
@@ -2002,10 +2005,12 @@ def build_notes(ctx):
             ev["id"], e(event_title(ev, ctx["series"])), e(L.fmt_event_date(ev, with_year=False))) for ev in evs)
         evlist += "".join('<li><a href="{{root}}leagues/%s/">%s</a></li>' % (lg["id"], e(lg["name"])) for lg in lgs)
         draft = '<p class="status-note postponed">下書きプレビュー（公開版には含まれません）</p>' if a["status"] == "draft" else ""
-        author = "{{site_title}} 編集部" if a.get("author") != "ai" else "AI下書き・{{site_title}} 編集部承認"
+        author = "{{site_title}} 編集部" if a.get("author") not in ("ai", "ai-guide") else "AI下書き・{{site_title}} 編集部承認"
         disclosure = ""
         if a.get("author") == "ai":
             disclosure = '<aside class="ai-disclosure"><b>この記事のつくり方</b><p>{{site_title}} の大会データ（公式発表から編集部が確認した日程・対戦・スコア・順位表）だけを材料にAIが下書きし、編集部が承認して公開しました（承認日 %s）。取材にもとづく記事ではなく、試合内容の描写や選手個人の情報は含みません。本文のスコアと2桁以上の数字は、公開の処理の中で大会データと自動で照合しています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p></aside>' % e(a.get("reviewed_at", ""))
+        elif a.get("author") == "ai-guide":
+            disclosure = '<aside class="ai-disclosure"><b>この記事のつくり方</b><p>競技団体や施設などの公式サイトで確かめた情報をもとにAIが下書きし、編集部が内容を確認して公開しました（承認日 %s）。取材にもとづく記事ではありません。もとにしたページは「出典」に載せています。<a href="{{org_url}}editorial/">編集方針・AIの利用</a></p></aside>' % e(a.get("reviewed_at", ""))
         rel = related_articles(ctx, events=a["events"], teams=a.get("teams", []), leagues=a.get("leagues", []), exclude=a, limit=4)
         if len(rel) < 4:   # 関連が少ないときは同じ種類の記事、次に新しい記事で埋める
             rel += [x for x in ctx["articles"] if x is not a and x not in rel and x.get("type") == a.get("type")]
