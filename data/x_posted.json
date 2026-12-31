@@ -245,6 +245,14 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/molkky/events/nishitokyo-kiratto-2702a/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
+  },
+  "/molkky/events/nishitokyo-kiratto-2702b/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
+  },
   "/molkky/events/nishitokyo-koyo-1206/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -305,6 +313,10 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/molkky/events/yubari-baribari-winter27/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
+  },
   "/molkky/guide/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -352,6 +364,10 @@
   "/orienteering/events/fuefukigawa-sprint/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
+  },
+  "/orienteering/events/fukuoka-kyokai2027/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
   },
   "/orienteering/events/hanshinna7/": {
    "at": "2026-12-17T01:35:04+09:00",
@@ -425,6 +441,14 @@
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
   },
+  "/orienteering/events/kinokuni4days-day1/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
+  },
+  "/orienteering/events/kinokuni4days-day23/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
+  },
   "/orienteering/events/kitakyushu-mini/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
@@ -448,6 +472,10 @@
   "/orienteering/events/miespo2026/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
+  },
+  "/orienteering/events/miyako-gion-middle/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
   },
   "/orienteering/events/miyazaki2027/": {
    "at": "2026-12-28T20:24:57+09:00",
@@ -492,6 +520,10 @@
   "/orienteering/events/parko-kansai-hyogo/": {
    "at": "2026-12-17T01:35:04+09:00",
    "note": "初回登録（投稿していない）"
+  },
+  "/orienteering/events/saitama-satoyama-taiken2703/": {
+   "at": "2026-12-31T19:49:46+09:00",
+   "tweet_id": "2138588418951045288"
   },
   "/orienteering/events/sans-souci45/": {
    "at": "2026-12-17T01:35:04+09:00",
@@ -1010,6 +1042,21 @@
    ],
    "kind": "new",
    "tweet_id": "2137510110792384708"
+  },
+  {
+   "at": "2026-12-31T19:49:46+09:00",
+   "keys": [
+    "/molkky/events/nishitokyo-kiratto-2702a/",
+    "/molkky/events/nishitokyo-kiratto-2702b/",
+    "/molkky/events/yubari-baribari-winter27/",
+    "/orienteering/events/fukuoka-kyokai2027/",
+    "/orienteering/events/saitama-satoyama-taiken2703/",
+    "/orienteering/events/kinokuni4days-day1/",
+    "/orienteering/events/kinokuni4days-day23/",
+    "/orienteering/events/miyako-gion-middle/"
+   ],
+   "kind": "new",
+   "tweet_id": "2138588418951045288"
   }
  ],
  "version": 1
