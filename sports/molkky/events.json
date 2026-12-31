@@ -120,6 +120,12 @@
    "official_name": "第13回 西神中央モルック キッズ春休み大会",
    "category": "一般大会",
    "official_url": "https://molkky.jp/tournament/34969/"
+  },
+  "yubari-baribari-winter27": {
+   "name": "バリバリ杯 Winter’27",
+   "official_name": "バリバリ杯 Winter’27",
+   "category": "一般大会",
+   "official_url": "https://molkky.jp/tournament/35073/"
   }
  },
  "venues": [
@@ -212,6 +218,12 @@
    "name": "石垣市中央運動公園・屋内練習場",
    "region": "沖縄",
    "area": "沖縄県石垣市"
+  },
+  {
+   "id": "yubari-bunka-sports",
+   "name": "ゆうばり文化スポーツセンター",
+   "region": "北海道",
+   "area": "北海道夕張市"
   }
  ],
  "teams": [],
@@ -899,6 +911,80 @@
      "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
     }
    ]
+  },
+  {
+   "id": "yubari-baribari-winter27",
+   "series": "yubari-baribari-winter27",
+   "category": "一般大会",
+   "round": "チーム戦",
+   "region": "北海道",
+   "venue_id": "yubari-bunka-sports",
+   "date": "2027-02-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "大会情報（日本モルック協会）",
+     "url": "https://molkky.jp/tournament/35073/"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催はゆうばりモルック俱楽部 YMCÄ。2名以上のチームで出る大会で、定員は24チーム（先着順）。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（日本モルック協会の大会情報で日程・開催地・主催を確認）"
+    }
+   ]
+  },
+  {
+   "id": "nishitokyo-kiratto-2702a",
+   "series": "nishitokyo-kiratto",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "東京",
+   "venue_id": "kiratto",
+   "date": "2027-02-10",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/35077/"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催は西東京モルックくらぶ。室内で開く活動日で、誰でも参加でき、初めての人にはルールの説明があると案内されている。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "nishitokyo-kiratto-2702b",
+   "series": "nishitokyo-kiratto",
+   "category": "体験会・練習会",
+   "round": "体験会",
+   "region": "東京",
+   "venue_id": "kiratto",
+   "date": "2027-02-24",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "体験会情報（日本モルック協会）",
+     "url": "https://molkky.jp/trial/35079/"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催は西東京モルックくらぶ。室内で開く活動日で、誰でも参加でき、初めての人にはルールの説明があると案内されている。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（日本モルック協会の体験会情報で日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
   }
  ]
 }
