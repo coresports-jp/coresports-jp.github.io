@@ -77,6 +77,7 @@
   "site_purpose": "カーリングを観る人・体験する人",
   "home_sections": [
     "upcoming",
+    "block:watch-and-try",
     "venues",
     "stories",
     "community",
@@ -91,6 +92,28 @@
   "portal_theme": "観て、体験する",
   "join_heading": "カーリング場の情報を掲載しませんか",
   "join_text": "施設の紹介、体験会・初心者教室の案内、予約ページなど、カーリング場からの情報をお待ちしています。料金・営業期間は公式サイトで確認できる内容だけを掲載します。",
+  "home_blocks": {
+    "watch-and-try": {
+      "eyebrow": "( FEATURE )",
+      "heading_html": "カーリングを観る・体験する 2027<span>横浜の日本選手権から、近くのカーリング場へ</span>",
+      "body_html": "<p>日本カーリング選手権 横浜2027の観戦の案内と、体験の案内があるカーリング場を1ページにまとめました。</p>",
+      "links": [["特集を読む", "watch-and-try/"]]
+    }
+  },
+  "features": [
+    {
+      "slug": "watch-and-try",
+      "file": "watch-and-try.html",
+      "name": "カーリングを観る・体験する 2027",
+      "title": "日本カーリング選手権 横浜2027の観戦と体験ガイド",
+      "description": "日本カーリング選手権 横浜2027（{event_date}・{event_venue}）の観戦案内と、体験できるカーリング場{trial_count}施設の一覧。チケットと配信の公式案内、服装もまとめています。",
+      "summary": "日本カーリング選手権 横浜2027の観戦の案内と、体験の案内があるカーリング場を1ページにまとめました。",
+      "date": "2027-01-14",
+      "image": "static/img/watch-and-try-main.png",
+      "event": "jcc2027",
+      "venue_order": ["dogin-curling-stadium", "argo-kitami-curling-hall", "sunpillar-park-curling", "wakkanai-midori-sports-park", "sorachigawa-sports-links", "morioka-ice-rink", "curlplex-fuji", "karuizawa-ice-park"]
+    }
+  ],
   "tools": [
     {
       "id": "compare",

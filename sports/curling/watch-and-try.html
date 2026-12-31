@@ -1,0 +1,47 @@
+<section class="wrap section page-head">
+  <p class="eyebrow">( WATCH &amp; TRY 2027 )</p>
+  <h1>カーリングを観る・<wbr>体験する 2027</h1>
+  <p class="lead">横浜で開かれる日本カーリング選手権を観て、気になったら自分でも投げてみる。大会の観戦案内と、体験の案内がある{{trial_count}}つのカーリング場をまとめました。</p>
+</section>
+<section class="wrap section narrow prose feature-page">
+  <img class="feature-fig" src="{{root}}static/img/watch-and-try-main.png" width="1200" height="630" fetchpriority="high" alt="図解：カーリングを観る・体験する 2027。観るのは日本カーリング選手権 横浜2027（{{event_date}}、{{event_venue}}）、体験するのは体験の案内があるカーリング場{{trial_count}}施設。">
+  <nav class="rules-toc" aria-label="目次"><ol><li><a href="#watch">観る：日本選手権 横浜2027</a></li><li><a href="#know">知る：得点と4人の役割</a></li><li><a href="#try">体験する：{{trial_count}}施設の一覧</a></li><li><a href="#wear">服装・持ち物</a></li><li><a href="#about">このページについて</a></li></ol></nav>
+
+  <h2 id="watch">観る：日本カーリング選手権 横浜2027</h2>
+  <p>日本カーリング選手権大会は、男子と女子の日本一を決める大会です。今回の会場は横浜で、リーグ戦から決勝までを8日間かけて行います。</p>
+  <dl class="detail">
+    <div><dt>日程</dt><dd>{{event_date}}</dd></div>
+    <div><dt>会場</dt><dd><a href="{{root}}venues/yokohama-buntai/">{{event_venue}}</a>（神奈川県横浜市）</dd></div>
+    <div><dt>チケット</dt><dd><a href="https://japan-curling.yokohama/tickets/" rel="noopener" target="_blank">大会公式のチケットページ</a>から購入します。<small>席の種類・価格・販売の状況は変わるため、公式ページで確認してください。</small></dd></div>
+    <div><dt>ライブ配信</dt><dd><a href="https://www.youtube.com/@CurlingJapan/streams" rel="noopener" target="_blank">日本カーリング協会のYouTube</a><small>大会公式サイトから案内されているチャンネルです。配信する試合は公式の発表で確認してください。</small></dd></div>
+    <div><dt>確認日</dt><dd>{{event_checked}}</dd></div>
+  </dl>
+  <div class="actions"><a class="btn" href="{{root}}events/jcc2027/">大会ページを見る</a><a class="btn btn-ghost" href="https://japan-curling.yokohama/" rel="noopener" target="_blank">大会公式サイト</a></div>
+
+  <h2 id="know">知る：これだけで試合を追える</h2>
+  <h3>得点は、中心に近い側だけに入る</h3>
+  <p>両チームが投げ終えたら、円の中心にいちばん近いストーンを探します。点が入るのは、そのストーンのチームだけです。相手の最も近いストーンより内側に何個あるかを数えると、それが得点になります。</p>
+  <h3>4人は、投げる順番で呼び名が変わる</h3>
+  <p>リード、セカンド、サード、スキップの順に投げます。スキップは作戦を決める司令塔です。仲間が投げるときは、反対側の円のそばから狙う場所を示します。</p>
+  <p>くわしくは<a href="{{root}}notes/beginner-what-is-curling/">「カーリングとは？」の記事</a>と<a href="{{root}}rules/">ルール解説</a>で紹介しています。</p>
+
+  <h2 id="try">体験する：案内がある{{trial_count}}施設</h2>
+  <p>各施設の公式サイトで、カーリング体験の案内を確認できた施設です。開催日が決まっている施設や、冬だけ営業する施設もあります。行く日を決める前に、体験の案内で受付方法と対象年齢を確かめてください。</p>
+  <img class="feature-fig" src="{{root}}static/img/watch-and-try-venues.png" width="1200" height="900" loading="lazy" alt="体験できるカーリング場{{trial_count}}施設の一覧図。{{trial_names}}。">
+</section>
+<section class="wrap feature-table">
+  {{trial_table}}
+  <p class="fine">「–」は公式サイトで確認できていない項目で、「ない」という意味ではありません。レッスンは、初心者向けの教室などです。料金・空き状況は各施設の公式サイトで確認してください。</p>
+  <div class="actions"><a class="btn btn-ghost" href="{{root}}venues/">すべてのカーリング場を見る</a><a class="btn btn-ghost" href="{{root}}tools/compare/">条件で絞り込んで比べる</a></div>
+</section>
+<section class="wrap section narrow prose feature-page">
+  <h2 id="wear">服装・持ち物</h2>
+  <p>体験するなら、動きやすい防寒着と手袋を用意します。靴やブラシは施設で借りられることが多いので、予約のときに確かめましょう。観戦だけの日も、羽織れる上着があると安心です。</p>
+  <p>予約のしかたと当日の流れは、<a href="{{root}}notes/beginner-first-try/">はじめてカーリングを体験するまで</a>で紹介しています。</p>
+
+  <h2 id="about">このページについて</h2>
+  <p>{{site_title}} は、株式会社オクノテが運営する独立系のメディアです。日本カーリング選手権の主催者、日本カーリング協会、掲載している各施設とは関係ありません。</p>
+  <p>大会と施設の情報は、公式サイトの案内をもとに掲載しています。予定は変わることがあります。このページと公式の案内が違うときは、公式の案内を優先してください。</p>
+  <p class="fine">このページの2つの図は、写真や画像生成AIを使わず、図形と文字で作った図解です。</p>
+</section>
+<section class="wrap narrow">SHAREBAR</section>
