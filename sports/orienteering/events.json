@@ -330,6 +330,36 @@
    "official_name": "宮崎県オリエンテーリング大会",
    "category": "一般大会",
    "official_url": "https://japan-o-entry.com/event/view/2842"
+  },
+  "fukuoka-kyokai2027": {
+   "name": "福岡県協会東平尾公園大会",
+   "official_name": "令和8年度福岡県協会オリエンテーリング大会",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2830"
+  },
+  "saitama-satoyama-taiken2703": {
+   "name": "春の里山OL体験会併設練習会",
+   "official_name": "春の里山OL体験会併設練習会",
+   "category": "体験会・練習会",
+   "official_url": "https://japan-o-entry.com/event/view/2855"
+  },
+  "kinokuni4days-day1": {
+   "name": "紀の国4days Day1",
+   "official_name": "紀の国4daysオリエンテーリング大会Day1",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2859"
+  },
+  "kinokuni4days-day23": {
+   "name": "紀の国4days Day2/Day3",
+   "official_name": "紀の国4daysオリエンテーリング大会Day2/Day3",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2860"
+  },
+  "miyako-gion-middle": {
+   "name": "みやこOLC初夏の祇園ミドル",
+   "official_name": "みやこOLC初夏の祇園ミドル(京都市民オリエンテーリング大会)",
+   "category": "一般大会",
+   "official_url": "https://japan-o-entry.com/event/view/2858"
   }
  },
  "venues": [
@@ -626,6 +656,36 @@
    "name": "宮崎市",
    "region": "宮崎",
    "area": "宮崎県宮崎市"
+  },
+  {
+   "id": "fukuoka-higashi",
+   "name": "福岡市東区",
+   "region": "福岡",
+   "area": "福岡県福岡市東区"
+  },
+  {
+   "id": "takaya-toride",
+   "name": "高谷砦",
+   "region": "埼玉",
+   "area": "埼玉県"
+  },
+  {
+   "id": "saikazaki",
+   "name": "雑賀崎",
+   "region": "和歌山",
+   "area": "和歌山県和歌山市"
+  },
+  {
+   "id": "enjugahama",
+   "name": "煙樹ヶ浜",
+   "region": "和歌山",
+   "area": "和歌山県美浜町"
+  },
+  {
+   "id": "maruyama-shogunzuka",
+   "name": "円山公園・将軍塚",
+   "region": "京都",
+   "area": "京都府"
   }
  ],
  "teams": [],
@@ -2083,6 +2143,134 @@
     }
    ],
    "beginner": true
+  },
+  {
+   "id": "fukuoka-kyokai2027",
+   "series": "fukuoka-kyokai2027",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "福岡",
+   "venue_id": "fukuoka-higashi",
+   "date": "2027-02-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2830"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催は福岡県オリエンテーリング協会。申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true,
+   "review_notes": "申込ページの開催地は「福岡県福岡市東区」のみ。要項は主催者が調整中と記載。"
+  },
+  {
+   "id": "saitama-satoyama-taiken2703",
+   "series": "saitama-satoyama-taiken2703",
+   "category": "体験会・練習会",
+   "round": "練習会",
+   "region": "埼玉",
+   "venue_id": "takaya-toride",
+   "date": "2027-03-28",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2855"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催は埼玉県オリエンテーリング協会。体験会に併設された練習会で、申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "kinokuni4days-day1",
+   "series": "kinokuni4days-day1",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "和歌山",
+   "venue_id": "saikazaki",
+   "date": "2027-05-01",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2859"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催は和歌山県オリエンテーリング協会（主管は紀の国4days実行委員会）。申込ページで「初心者歓迎」「ランキング対象」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true
+  },
+  {
+   "id": "kinokuni4days-day23",
+   "series": "kinokuni4days-day23",
+   "category": "一般大会",
+   "round": "フットO",
+   "region": "和歌山",
+   "venue_id": "enjugahama",
+   "date": "2027-05-02",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2860"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催は和歌山県オリエンテーリング協会（主管は紀の国4days実行委員会）。2日間の大会で、申込ページで「初心者歓迎」「ランキング対象」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "date_end": "2027-05-03",
+   "beginner": true
+  },
+  {
+   "id": "miyako-gion-middle",
+   "series": "miyako-gion-middle",
+   "category": "一般大会",
+   "round": "ミドル",
+   "region": "京都",
+   "venue_id": "maruyama-shogunzuka",
+   "date": "2027-05-30",
+   "status": "scheduled",
+   "sources": [
+    {
+     "label": "申込ページ（Japan-O-entrY）",
+     "url": "https://japan-o-entry.com/event/view/2858"
+    }
+   ],
+   "checked_at": "2026-12-31",
+   "summary": "主催はみやこオリエンテーリングクラブ。京都市民オリエンテーリング大会で、申込ページで「初心者歓迎」と案内されている。",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "change": "掲載開始（申込ページで日程・開催地・主催を確認）"
+    }
+   ],
+   "beginner": true,
+   "review_notes": "申込ページに午前のオリエンテーリング教室と午後の大会の案内あり。詳細は申込ページへ。"
   }
  ]
 }
